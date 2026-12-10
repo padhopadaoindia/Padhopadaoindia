@@ -313,6 +313,36 @@
     paintNav(); paint();
   }
 
+  /* ---------- visitor counter (footer) ----------
+     Free counting service: countapi.mileshilliard.com
+     Ek browser session me sirf ek baar +1 hota hai (refresh se count nahi badhta). */
+  var VC_KEY = 'padhopadaoindia_com_visits', VC_API = 'https://countapi.mileshilliard.com/api/v1/';
+  var VT = { a: ['👀 Ab tak', '👀 अब तक', '👀 So far'], b: ['visits', 'विज़िट', 'visits'], c: ['Dhanyavaad aane ke liye! 🙏', 'आने के लिए धन्यवाद! 🙏', 'Thanks for visiting! 🙏'] };
+  var vcCount = null, vcImg = null;
+  function vcPaint() {
+    var ft = document.getElementById('ft'); if (!ft) return;
+    var box = ft.querySelector('.fx-vc');
+    if (vcCount === null && !vcImg) { if (box) box.remove(); return }
+    if (!box) { box = el('div', 'fx-vc'); ft.appendChild(box) }
+    if (vcCount !== null) box.innerHTML = '<span>' + t(VT.a) + '</span><b>' + vcCount.toLocaleString('en-IN') + '</b><span>' + t(VT.b) + '</span><small>' + t(VT.c) + '</small>';
+    else box.innerHTML = '<span>' + t(VT.a) + '</span><img alt="visits" height="20" src="' + vcImg + '"><small>' + t(VT.c) + '</small>';
+  }
+  function vcStart() {
+    var first = true;
+    try { first = !sessionStorage.getItem('ppiVc'); sessionStorage.setItem('ppiVc', '1') } catch (e) { }
+    var act = first ? 'hit/' : 'get/';
+    fetch(VC_API + act + VC_KEY, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (j) {
+      var n = parseInt(j.value, 10); if (isNaN(n)) throw 0; vcCount = n; vcPaint();
+    }).catch(function () {
+      // agar JSON na mile to badge image se dikhao (isme CORS ki zarurat nahi)
+      // (hit request server tak pahunch chuki hoti hai, isliye yahan sirf 'get' – double count nahi)
+      vcImg = VC_API + 'get/' + VC_KEY + '/shield?text=visits&bgcolor=2f8a1f&style=flat'; vcPaint();
+    });
+    var ft = document.getElementById('ft');
+    if (ft) new MutationObserver(function () { if (!ft.querySelector('.fx-vc')) vcPaint() }).observe(ft, { childList: true });
+    document.getElementById('lang') && document.getElementById('lang').addEventListener('click', function () { setTimeout(vcPaint, 50) });
+  }
+
   /* ---------- start ---------- */
   function start() {
     makeChip(); makeNav();
@@ -321,6 +351,7 @@
     var p5 = document.getElementById('p5');
     if (p5) new MutationObserver(function () { if (!p5.querySelector('.fx-home')) ensureHome() }).observe(p5, { childList: true });
     onTabs(); visit(); checkBadges(); paint();
+    try { vcStart() } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
