@@ -255,12 +255,14 @@
         var b = e.target.closest('button'); if (!b) return;
         if (b.dataset.fx === 'prog') { openProg(); return }
         if (b.dataset.fx === 'langs') { openLangs(); return }
+        if (b.dataset.fx === 'yt') { closeSheet(); window.open(YT, '_blank', 'noopener'); return }
         closeSheet(); goTab(+b.dataset.t);
       });
     }
     var bs = [].slice.call(document.querySelectorAll('#tabs button'));
     sheet.innerHTML = '<div class="fx-sh"><div class="fx-grab"></div><h3>' + t(TX.allSec) + '</h3><div class="fx-shg">' +
       '<button type="button" data-fx="prog" class="star"><span>⭐</span>' + t(TX.prog) + '</button>' +
+      '<button type="button" data-fx="yt" class="yt"><span>' + YT_ICON + '</span>YouTube</button>' +
       '<button type="button" data-fx="langs" class="star"><span>🌐</span>' + t(LT.btn).replace('🌐 ', '') + '</button>' +
       bs.map(function (b) { var s = b.textContent.trim(), m = s.match(/^(\S+)\s+(.*)$/); return '<button type="button" data-t="' + b.dataset.t + '"' + (b.getAttribute('aria-pressed') === 'true' ? ' class="on"' : '') + '><span>' + esc(m ? m[1] : '•') + '</span>' + esc(m ? m[2] : s) + '</button>' }).join('') +
       '</div></div>';
@@ -403,6 +405,47 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLangs() });
 
+  /* ---------- YouTube channel ---------- */
+  var YT = 'https://www.youtube.com/@padhopadaoindia', YT_SUB = YT + '?sub_confirmation=1';
+  var YTX = {
+    h: ['Hamara YouTube channel', 'हमारा YouTube चैनल', 'Our YouTube channel'],
+    p: ['Quality ke video lessons aasan bhasha me. Naye video sabse pehle dekhne ke liye Subscribe karo!',
+      'क्वालिटी के वीडियो लेसन आसान भाषा में। नए वीडियो सबसे पहले देखने के लिए Subscribe करें!',
+      'Quality video lessons in simple language. Subscribe to see new videos first!'],
+    w: ['Channel dekho', 'चैनल देखें', 'Visit channel'],
+    s: ['Subscribe karo', 'Subscribe करें', 'Subscribe'],
+    f: ['YouTube par judo', 'YouTube पर जुड़ें', 'Join us on YouTube']
+  };
+  var YT_ICON = '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="5" fill="#ff0000"/><path d="M11 5.5v9l8-4.5z" fill="#fff"/></svg>';
+  function ytCard() {
+    return '<div class="fx-yt-top">' + YT_ICON.replace(/28" height="20"/, '44" height="32"') + '<div><div class="fx-yt-h">' + t(YTX.h) + '</div><div class="fx-yt-n" translate="no">@padhopadaoindia</div></div></div>' +
+      '<p>' + t(YTX.p) + '</p><div class="fx-yt-btns"><a class="fx-yt-sub" href="' + YT_SUB + '" target="_blank" rel="noopener">🔔 ' + t(YTX.s) + '</a>' +
+      '<a class="fx-yt-go" href="' + YT + '" target="_blank" rel="noopener">▶ ' + t(YTX.w) + '</a></div>';
+  }
+  function ytPaint() {
+    // Home: progress card ke baad
+    var p5 = document.getElementById('p5');
+    if (p5) {
+      var c = p5.querySelector('.fx-yt');
+      if (!c) { c = el('div', 'c2 fx-yt no-print'); var after = p5.querySelector('.fx-home') || p5.querySelector('.hero'); if (after && after.parentNode === p5) after.insertAdjacentElement('afterend', c); else p5.insertBefore(c, p5.firstChild) }
+      c.innerHTML = ytCard();
+    }
+    // Videos section: sabse upar
+    var p19 = document.getElementById('p19');
+    if (p19) { var v = p19.querySelector('.fx-yt'); if (!v) { v = el('div', 'c2 fx-yt no-print'); p19.insertBefore(v, p19.firstChild) } v.innerHTML = ytCard() }
+    // Footer
+    var ft = document.getElementById('ft');
+    if (ft) { var f = ft.querySelector('.fx-ytf'); if (!f) { f = el('a', 'fx-ytf no-print'); f.href = YT_SUB; f.target = '_blank'; f.rel = 'noopener'; var vc = ft.querySelector('.fx-vc'); vc ? ft.insertBefore(f, vc) : ft.appendChild(f) } f.innerHTML = YT_ICON + '<span>' + t(YTX.f) + '</span>' }
+  }
+  function ytStart() {
+    ['p5', 'p19', 'ft'].forEach(function (id) {
+      var n = document.getElementById(id); if (!n) return;
+      new MutationObserver(function () { if (!n.querySelector(id === 'ft' ? '.fx-ytf' : '.fx-yt')) ytPaint() }).observe(n, { childList: true });
+    });
+    var lg = document.getElementById('lang'); if (lg) lg.addEventListener('click', function () { setTimeout(ytPaint, 60) });
+    ytPaint();
+  }
+
   /* ---------- start ---------- */
   function start() {
     makeChip(); makeNav();
@@ -413,6 +456,7 @@
     onTabs(); visit(); checkBadges(); paint();
     try { vcStart() } catch (e) { }
     try { langStart() } catch (e) { }
+    try { ytStart() } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
