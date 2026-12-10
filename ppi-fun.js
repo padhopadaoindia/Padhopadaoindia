@@ -243,7 +243,7 @@
   function paintNav() {
     if (!nav) return; var c = curTab(), inNav = NAV.some(function (x) { return x[0] === c });
     nav.innerHTML = NAV.map(function (x) {
-      var lb = tabLabel(x[0]).replace(/^\S+\s*/, '') || x[2];
+      var lb = x[0] === 10 ? t(['Library', 'लाइब्रेरी', 'Library']) : (tabLabel(x[0]).replace(/^\S+\s*/, '') || x[2]);
       return '<button type="button" data-t="' + x[0] + '" aria-current="' + (c === x[0] ? 'page' : 'false') + '"><span>' + x[1] + '</span><small>' + esc(lb) + '</small></button>'
     }).join('') + '<button type="button" data-more="1" aria-current="' + (!inNav ? 'page' : 'false') + '"><span>☰</span><small>' + t(TX.more) + '</small></button>';
   }
@@ -446,6 +446,37 @@
     ytPaint();
   }
 
+  /* ---------- Quality Library = Library (lessons) + Terms ---------- */
+  var QL = {
+    h: ['📚 Quality Library', '📚 क्वालिटी लाइब्रेरी', '📚 Quality Library'],
+    s: ['Saare lessons aur quality terms ek hi jagah', 'सारे लेसन और क्वालिटी टर्म्स एक ही जगह', 'All lessons and quality terms in one place'],
+    a: ['📘 Lessons', '📘 लेसन', '📘 Lessons'],
+    b: ['📖 Terms A–Z', '📖 टर्म्स A–Z', '📖 Terms A–Z']
+  };
+  function qlGo(n) {
+    try { if (S.tab === n) return; S.tab = n; if (typeof save2 === 'function') save2(); render(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }) } catch (e) { }
+  }
+  function qlPaint() {
+    [['p10', 10], ['p0', 0]].forEach(function (x) {
+      var p = document.getElementById(x[0]); if (!p) return;
+      var c = p.querySelector('.fx-ql');
+      if (!c) c = el('div', 'fx-ql no-print');
+      if (p.firstElementChild !== c) p.insertBefore(c, p.firstChild);
+      c.innerHTML = '<div class="fx-ql-h">' + t(QL.h) + '</div><div class="fx-ql-s">' + t(QL.s) + '</div>' +
+        '<div class="fx-seg" role="tablist"><button type="button" role="tab" data-ql="10" aria-selected="' + (x[1] === 10) + '">' + t(QL.a) + '</button>' +
+        '<button type="button" role="tab" data-ql="0" aria-selected="' + (x[1] === 0) + '">' + t(QL.b) + '</button></div>';
+    });
+  }
+  function qlStart() {
+    ['p10', 'p0'].forEach(function (id) {
+      var n = document.getElementById(id); if (!n) return;
+      new MutationObserver(function () { var f = n.firstElementChild; if (!f || !f.classList.contains('fx-ql')) qlPaint() }).observe(n, { childList: true });
+    });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-ql]'); if (b) qlGo(+b.dataset.ql) });
+    var lg = document.getElementById('lang'); if (lg) lg.addEventListener('click', function () { setTimeout(qlPaint, 60) });
+    qlPaint();
+  }
+
   /* ---------- start ---------- */
   function start() {
     makeChip(); makeNav();
@@ -457,6 +488,7 @@
     try { vcStart() } catch (e) { }
     try { langStart() } catch (e) { }
     try { ytStart() } catch (e) { }
+    try { qlStart() } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

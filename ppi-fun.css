@@ -155,6 +155,14 @@ body.fx-lock{overflow:hidden}
 @media (hover:hover){.fx-langs a:hover{border-color:var(--fx-g1);background:#fff8ee}}
 .fx-orig{display:block;margin-top:12px;padding:12px;border-radius:14px;background:#eef7ea;border:1px solid #bfe0b0;text-align:center;font-weight:800;color:var(--green);text-decoration:none}
 
+/* ---------- Quality Library switch ---------- */
+.fx-ql{grid-column:1/-1;margin:0 0 14px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#14202e,#0b4a78);color:#fff}
+.fx-ql-h{font:800 22px 'Sora',system-ui,sans-serif;line-height:1.2}
+.fx-ql-s{font-size:15px;color:#cfe2f5;margin:4px 0 12px}
+.fx-seg{display:flex;gap:6px;padding:5px;border-radius:14px;background:rgba(255,255,255,.12)}
+.fx-seg button{flex:1;padding:11px 8px;border:0;border-radius:10px;background:transparent;color:#e6f0fa;font-weight:800;font-size:16px;cursor:pointer;transition:background .2s ease,color .2s ease}
+.fx-seg button[aria-selected=true]{background:linear-gradient(135deg,var(--fx-g1),var(--fx-g2));color:#fff;box-shadow:0 4px 12px rgba(255,138,0,.35)}
+
 /* ---------- YouTube ---------- */
 .fx-yt{grid-column:1/-1;background:linear-gradient(135deg,#fff 0%,#fff3f3 100%);border:2px solid #ffc9c9}
 .fx-yt-top{display:flex;gap:12px;align-items:center}

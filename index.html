@@ -1127,7 +1127,7 @@ ls:['Manufacturing quality ke 360 terms: meaning, kahan use hota hai, step-by-st
 lq:['Term, full form ya meaning search karo…','टर्म, फुल फॉर्म या मतलब खोजो…','Search term, full form or meaning…'],
 la:['Sab','सब','All'],lm:['Aur dikhao','और दिखाओ','Show more'],lx:['360-Term Index CSV download karo','360-टर्म इंडेक्स CSV डाउनलोड करो','Download 360-term index CSV'],
 lsw:['Dikha rahe hain','दिखा रहे हैं','Showing'],lof:['me se','में से','of'],tk:['Knowledge Today, Leader Tomorrow','Knowledge Today, Leader Tomorrow','Knowledge Today, Leader Tomorrow']});
-U.tl[10]=['📚 Library','📚 लाइब्रेरी','📚 Library'];
+U.tl[10]=['📚 Quality Library','📚 क्वालिटी लाइब्रेरी','📚 Quality Library'];
 function lbul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
 function lDetail(t){const category=t.category;
  const isSheet=/Sheet Metal|GD&T|Welding|Painting|Material/.test(category);
@@ -1987,7 +1987,7 @@ else if(b.dataset.iqa==='next'){if(INQZ.i>=INQZ.qs.length-1)INQZ.done=true;else{
 else if(b.dataset.iqk!==undefined&&INQZ.a<0){var q=INQZ.qs[INQZ.i];INQZ.a=+b.dataset.iqk;if(INQZ.a===q.ans)INQZ.sc++;inqR()}});
 var _inMount=inMount;inMount=function(){var f=!INM;_inMount();if(f)inqInject();if(INQZ.on)inqR()};
 
-function renderX(){if(S.tab===11){S.tab=9;CRS='spc'}if(S.tab===13){S.tab=9;CRS='zbc'}if(TORD.indexOf(S.tab)<0)S.tab=5;document.getElementById('tabs').innerHTML=TORD.map(function(i){return '<button type="button" data-t="'+i+'" aria-pressed="'+(S.tab===i)+'">'+U.tl[i][S.l].replace(' ',' <br>')+'</button>'}).join('');
+function renderX(){if(S.tab===11){S.tab=9;CRS='spc'}if(S.tab===13){S.tab=9;CRS='zbc'}if(TORD.indexOf(S.tab)<0)S.tab=5;document.getElementById('tabs').innerHTML=TORD.filter(function(i){return i!==0}).map(function(i){return '<button type="button" data-t="'+i+'" aria-pressed="'+(S.tab===i||(i===10&&S.tab===0))+'">'+U.tl[i][S.l].replace(' ',' <br>')+'</button>'}).join('');
 if(S.tab===11){S.tab=9;CRS='spc'}if(S.tab===13){S.tab=9;CRS='zbc'}
 [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19].forEach(function(i){var v=i===19?(S.tab===19):i===18?(S.tab===18):i===17?(S.tab===9&&CRS==='fmt'):i===16?(S.tab===16):i===15?(S.tab===9&&CRS==='qc'):i===14?(S.tab===9&&CRS==='hub'):i===9?(S.tab===9&&CRS==='gdt'):i===11?(S.tab===9&&CRS==='spc'):i===13?(S.tab===9&&CRS==='zbc'):S.tab===i;document.getElementById('p'+i).hidden=!v});if(S.tab!==9)document.getElementById('cnav').hidden=true;
 document.getElementById('ft').innerHTML='<b>Quality Gyan</b><p><b style="font-size:16px;color:var(--green);margin:0">Learn, Grow, and Succeed</b></p><p>'+u('ft1')+'</p><p>'+u('tk')+'</p><p>© 2026 Padhopadao India. Ajay Yadav.</p>';
@@ -3055,7 +3055,7 @@ window.addEventListener('message',function(e){var f=document.getElementById('mfg
 render();
 })();
 </script>
-<link rel="stylesheet" href="ppi-fun.css?v=5">
-<script src="ppi-fun.js?v=5"></script>
+<link rel="stylesheet" href="ppi-fun.css?v=6">
+<script src="ppi-fun.js?v=6"></script>
 </body>
 </html>
