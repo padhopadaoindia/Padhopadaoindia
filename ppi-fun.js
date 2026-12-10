@@ -1,0 +1,326 @@
+/* =====================================================================
+   Padhopadao India – "Fun layer" for students
+   XP points, levels, daily streak, badges, Mera Progress, confetti,
+   and a mobile bottom menu. Sab data student ke browser me hi save hota hai.
+   Is file ko hatane se website pehle jaisi ho jaati hai.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var KEY = 'ppiFun';
+  var GOAL = 30; // daily XP goal
+  var RM = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- language ---------- */
+  function L() { try { return (window.S && typeof S.l === 'number') ? S.l : 0 } catch (e) { return 0 } }
+  function t(a) { return a[L()] || a[0] }
+  var TX = {
+    hi: ['Namaste! 👋', 'नमस्ते! 👋', 'Hello! 👋'],
+    lvl: ['Level', 'लेवल', 'Level'],
+    xp: ['XP', 'XP', 'XP'],
+    next: ['Agle level tak', 'अगले लेवल तक', 'To next level'],
+    goal: ['Aaj ka goal', 'आज का गोल', 'Today’s goal'],
+    goalDone: ['Goal poora! 🎉', 'गोल पूरा! 🎉', 'Goal done! 🎉'],
+    streak: ['din ki streak', 'दिन की स्ट्रीक', 'day streak'],
+    best: ['Best', 'बेस्ट', 'Best'],
+    prog: ['Mera Progress', 'मेरा प्रोग्रेस', 'My Progress'],
+    open: ['Mera Progress dekho', 'मेरा प्रोग्रेस देखो', 'See my progress'],
+    play: ['Quiz khelo +XP', 'क्विज़ खेलो +XP', 'Play quiz +XP'],
+    ok: ['Sahi jawab', 'सही जवाब', 'Correct answers'],
+    acc: ['Accuracy', 'सटीकता', 'Accuracy'],
+    les: ['Lessons padhe', 'पढ़े गए लेसन', 'Lessons read'],
+    exp: ['Sections dekhe', 'देखे गए सेक्शन', 'Sections explored'],
+    week: ['Pichhle 7 din', 'पिछले 7 दिन', 'Last 7 days'],
+    badges: ['Badges', 'बैज', 'Badges'],
+    locked: ['Abhi locked', 'अभी लॉक्ड', 'Locked'],
+    close: ['Band karo', 'बंद करो', 'Close'],
+    tipT: ['XP kaise milega?', 'XP कैसे मिलेंगे?', 'How to earn XP?'],
+    tip: ['Sahi jawab +10 (lagatar sahi par bonus) · Galat jawab bhi +2 · Naya lesson +5 · Naya section +3 · Roz aane par +5',
+      'सही जवाब +10 (लगातार सही पर बोनस) · गलत जवाब भी +2 · नया लेसन +5 · नया सेक्शन +3 · रोज़ आने पर +5',
+      'Correct answer +10 (bonus for a streak) · Wrong answer still +2 · New lesson +5 · New section +3 · Daily visit +5'],
+    lvlUp: ['Level up! 🚀', 'लेवल अप! 🚀', 'Level up! 🚀'],
+    badge: ['Naya badge!', 'नया बैज!', 'New badge!'],
+    combo: ['lagatar sahi!', 'लगातार सही!', 'in a row!'],
+    more: ['Aur', 'और', 'More'],
+    allSec: ['Saare sections', 'सारे सेक्शन', 'All sections'],
+    saved: ['Progress sirf is phone/browser me save hota hai.', 'प्रोग्रेस सिर्फ इस फोन/ब्राउज़र में सेव होता है।', 'Progress is saved only on this phone/browser.']
+  };
+  var LEVELS = [
+    [0, 'Beginner', '🌱'], [50, 'Learner', '📘'], [150, 'Inspector', '🔍'], [300, 'Analyst', '📊'],
+    [500, 'Quality Engineer', '⚙️'], [800, 'Green Belt', '🟢'], [1200, 'Black Belt', '⚫'],
+    [1700, 'Master Black Belt', '🥋'], [2300, 'Quality Guru', '🧠'], [3000, 'Quality Legend', '👑']
+  ];
+  var BADGES = [
+    ['first', '🎯', ['Pehla sahi jawab', 'पहला सही जवाब', 'First correct answer'], function (d) { return d.ok >= 1 }],
+    ['ok10', '✅', ['10 sahi jawab', '10 सही जवाब', '10 correct answers'], function (d) { return d.ok >= 10 }],
+    ['ok50', '🏅', ['50 sahi jawab', '50 सही जवाब', '50 correct answers'], function (d) { return d.ok >= 50 }],
+    ['combo5', '⚡', ['5 lagatar sahi', '5 लगातार सही', '5 correct in a row'], function (d) { return d.bestCombo >= 5 }],
+    ['streak3', '🔥', ['3 din ki streak', '3 दिन की स्ट्रीक', '3-day streak'], function (d) { return d.best >= 3 }],
+    ['streak7', '🌟', ['7 din ki streak', '7 दिन की स्ट्रीक', '7-day streak'], function (d) { return d.best >= 7 }],
+    ['les5', '📖', ['5 lessons padhe', '5 लेसन पढ़े', '5 lessons read'], function (d) { return Object.keys(d.les).length >= 5 }],
+    ['explorer', '🧭', ['8 sections dekhe', '8 सेक्शन देखे', '8 sections explored'], function (d) { return Object.keys(d.tabs).length >= 8 }],
+    ['goal', '🏆', ['Daily goal poora', 'डेली गोल पूरा', 'Daily goal reached'], function (d) { return d.goalHit }]
+  ];
+
+  /* ---------- storage ---------- */
+  function today(off) { var d = new Date(); if (off) d.setDate(d.getDate() + off); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2) }
+  var D = { xp: 0, days: {}, streak: 0, best: 0, last: '', ok: 0, tot: 0, combo: 0, bestCombo: 0, les: {}, tabs: {}, got: {}, goalHit: false };
+  try { var raw = JSON.parse(localStorage.getItem(KEY) || 'null'); if (raw && typeof raw === 'object') for (var k in raw) D[k] = raw[k] } catch (e) { }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(D)) } catch (e) { } }
+
+  function levelOf(xp) { var i = 0; while (i < LEVELS.length - 1 && xp >= LEVELS[i + 1][0]) i++; return i }
+  function todayXP() { return D.days[today()] || 0 }
+
+  /* ---------- XP engine ---------- */
+  function addXP(n, x, y) {
+    var before = levelOf(D.xp);
+    D.xp += n; D.days[today()] = todayXP() + n;
+    // keep only last 30 days
+    var ks = Object.keys(D.days).sort(); while (ks.length > 30) delete D.days[ks.shift()];
+    var goalNow = todayXP() >= GOAL && todayXP() - n < GOAL;
+    if (goalNow) D.goalHit = true;
+    save();
+    float('+' + n + ' XP', x, y);
+    var after = levelOf(D.xp);
+    if (after > before) { celebrate(t(TX.lvlUp), LEVELS[after][2] + ' ' + LEVELS[after][1], true) }
+    else if (goalNow) { celebrate(t(TX.goalDone), todayXP() + ' / ' + GOAL + ' XP', true) }
+    checkBadges();
+    paint();
+  }
+  function checkBadges() {
+    BADGES.forEach(function (b) {
+      if (!D.got[b[0]] && b[3](D)) { D.got[b[0]] = today(); save(); setTimeout(function () { celebrate(t(TX.badge), b[1] + ' ' + t(b[2]), true) }, 900) }
+    })
+  }
+  function visit() {
+    var td = today();
+    if (D.last === td) return;
+    D.streak = (D.last === today(-1)) ? D.streak + 1 : 1;
+    if (D.streak > D.best) D.best = D.streak;
+    D.last = td; save();
+    setTimeout(function () { addXP(5) }, 1200);
+  }
+
+  /* ---------- UI helpers ---------- */
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+
+  function float(txt, x, y) {
+    var f = el('div', 'fx-float no-print', esc(txt));
+    if (x == null) { x = window.innerWidth / 2; y = window.innerHeight * 0.4 }
+    f.style.left = x + 'px'; f.style.top = y + 'px';
+    document.body.appendChild(f); setTimeout(function () { f.remove() }, 1300);
+  }
+  var queue = [], busy = false;
+  function celebrate(title, sub, conf) { queue.push([title, sub, conf]); if (!busy) nextToast() }
+  function nextToast() {
+    var q = queue.shift(); if (!q) { busy = false; return } busy = true;
+    var tt = el('div', 'fx-toast no-print', '<b>' + esc(q[0]) + '</b><span>' + esc(q[1]) + '</span>');
+    tt.setAttribute('role', 'status');
+    document.body.appendChild(tt);
+    if (q[2]) confetti(window.innerWidth / 2, window.innerHeight * 0.3, 90);
+    setTimeout(function () { tt.classList.add('out'); setTimeout(function () { tt.remove(); nextToast() }, 380) }, 2400);
+  }
+
+  /* ---------- confetti (no library) ---------- */
+  var cv, cx, parts = [], raf = 0;
+  function confetti(x, y, n) {
+    if (RM) return;
+    if (!cv) { cv = el('canvas', 'fx-cv no-print'); document.body.appendChild(cv); cx = cv.getContext('2d') }
+    cv.width = window.innerWidth; cv.height = window.innerHeight;
+    var cols = ['#2f8a1f', '#f4b400', '#0b78b0', '#cf2f35', '#8b3fc2', '#ff7a00'];
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2, s = 3 + Math.random() * 7;
+      parts.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4, r: 4 + Math.random() * 5, c: cols[i % cols.length], rot: Math.random() * 6, life: 70 + Math.random() * 30 });
+    }
+    if (!raf) raf = requestAnimationFrame(step);
+  }
+  function step() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    parts = parts.filter(function (p) { return p.life > 0 });
+    parts.forEach(function (p) {
+      p.vy += 0.25; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.rot += 0.2; p.life--;
+      cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.globalAlpha = Math.min(1, p.life / 30);
+      cx.fillStyle = p.c; cx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); cx.restore();
+    });
+    raf = parts.length ? requestAnimationFrame(step) : (cx.clearRect(0, 0, cv.width, cv.height), 0);
+  }
+
+  /* ---------- header chip ---------- */
+  var chip;
+  function makeChip() {
+    var plan = document.getElementById('plan'); if (!plan || chip) return;
+    chip = el('button', 'fx-chip no-print'); chip.type = 'button';
+    chip.addEventListener('click', openProg);
+    plan.parentNode.insertBefore(chip, plan);
+  }
+
+  /* ---------- home card ---------- */
+  function homeCard() {
+    var lv = levelOf(D.xp), cur = LEVELS[lv], nx = LEVELS[lv + 1];
+    var pct = nx ? Math.round((D.xp - cur[0]) / (nx[0] - cur[0]) * 100) : 100;
+    var g = Math.min(100, Math.round(todayXP() / GOAL * 100));
+    return '<div class="fx-hc-top"><div class="fx-ring" style="--p:' + g + '"><div><b>' + Math.min(todayXP(), GOAL) + '</b><small>/' + GOAL + '</small></div></div>' +
+      '<div class="fx-hc-mid"><div class="fx-hc-hi">' + t(TX.hi) + '</div>' +
+      '<div class="fx-hc-lv">' + cur[2] + ' ' + t(TX.lvl) + ' ' + (lv + 1) + ' · <b>' + cur[1] + '</b></div>' +
+      '<div class="fx-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="fx-hc-sub">' + D.xp + ' XP' + (nx ? ' · ' + t(TX.next) + ': ' + (nx[0] - D.xp) + ' XP' : '') + '</div></div></div>' +
+      '<div class="fx-hc-row"><span class="fx-pill fire">🔥 ' + D.streak + ' ' + t(TX.streak) + '</span><span class="fx-pill">' + (g >= 100 ? t(TX.goalDone) : '🎯 ' + t(TX.goal) + ': ' + GOAL + ' XP') + '</span><span class="fx-pill">🏅 ' + Object.keys(D.got).length + '/' + BADGES.length + '</span></div>' +
+      '<div class="fx-hc-btns"><button class="btn" type="button" data-fx="quiz">🧠 ' + t(TX.play) + '</button><button class="btn alt" type="button" data-fx="prog">⭐ ' + t(TX.open) + '</button></div>';
+  }
+  function ensureHome() {
+    var p5 = document.getElementById('p5'); if (!p5 || p5.hidden) return;
+    var c = p5.querySelector('.fx-home');
+    if (!c) {
+      c = el('div', 'c2 fx-home no-print');
+      var hero = p5.querySelector('.hero');
+      if (hero && hero.parentNode === p5) hero.insertAdjacentElement('afterend', c); else p5.insertBefore(c, p5.firstChild);
+    }
+    c.innerHTML = homeCard();
+  }
+  function paint() {
+    if (chip) chip.innerHTML = '<span>🔥' + D.streak + '</span><span>⭐' + D.xp + '</span>';
+    ensureHome();
+    var m = document.querySelector('.fx-ov'); if (m && !m.hidden) fillProg(m.querySelector('.fx-dlg'));
+  }
+
+  /* ---------- progress modal ---------- */
+  function fillProg(box) {
+    var lv = levelOf(D.xp), cur = LEVELS[lv], nx = LEVELS[lv + 1];
+    var pct = nx ? Math.round((D.xp - cur[0]) / (nx[0] - cur[0]) * 100) : 100;
+    var acc = D.tot ? Math.round(D.ok / D.tot * 100) : 0;
+    var wk = [], mx = GOAL, dn = t([['Ravi', 'Som', 'Mangal', 'Budh', 'Guru', 'Shukra', 'Shani'], ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']]);
+    for (var i = -6; i <= 0; i++) { var k = today(i), v = D.days[k] || 0; if (v > mx) mx = v; var dd = new Date(); dd.setDate(dd.getDate() + i); wk.push([v, dn[dd.getDay()], i === 0]) }
+    box.innerHTML = '<div class="fx-dh"><h2>⭐ ' + t(TX.prog) + '</h2><button class="fx-x" type="button" data-fx="close" aria-label="' + esc(t(TX.close)) + '">✕</button></div>' +
+      '<div class="fx-lvcard"><div class="fx-lvic">' + cur[2] + '</div><div style="flex:1"><div class="fx-lvn">' + t(TX.lvl) + ' ' + (lv + 1) + ' · ' + cur[1] + '</div><div class="fx-bar big"><i style="width:' + pct + '%"></i></div><div class="fx-hc-sub">' + D.xp + ' XP' + (nx ? ' · ' + t(TX.next) + ' (' + nx[2] + ' ' + nx[1] + '): ' + (nx[0] - D.xp) + ' XP' : '') + '</div></div></div>' +
+      '<div class="fx-tiles">' +
+      '<div><b>🔥 ' + D.streak + '</b><span>' + t(TX.streak) + ' · ' + t(TX.best) + ' ' + D.best + '</span></div>' +
+      '<div><b>✅ ' + D.ok + '</b><span>' + t(TX.ok) + '</span></div>' +
+      '<div><b>🎯 ' + acc + '%</b><span>' + t(TX.acc) + '</span></div>' +
+      '<div><b>📖 ' + Object.keys(D.les).length + '</b><span>' + t(TX.les) + '</span></div>' +
+      '</div>' +
+      '<h3 class="fx-h3">📅 ' + t(TX.week) + '</h3><div class="fx-week">' + wk.map(function (w) { return '<div class="' + (w[2] ? 'now' : '') + '"><i style="height:' + Math.max(4, Math.round(w[0] / mx * 100)) + '%" class="' + (w[0] >= GOAL ? 'hit' : '') + '"></i><small>' + w[0] + '</small><span>' + w[1] + '</span></div>' }).join('') + '</div>' +
+      '<h3 class="fx-h3">🏅 ' + t(TX.badges) + ' (' + Object.keys(D.got).length + '/' + BADGES.length + ')</h3><div class="fx-badges">' +
+      BADGES.map(function (b) { var g = D.got[b[0]]; return '<div class="' + (g ? 'on' : '') + '" title="' + esc(t(b[2])) + '"><span>' + (g ? b[1] : '🔒') + '</span><small>' + esc(t(b[2])) + '</small></div>' }).join('') + '</div>' +
+      '<div class="fx-tip"><b>💡 ' + t(TX.tipT) + '</b><br>' + t(TX.tip) + '</div>' +
+      '<p class="fx-note">' + t(TX.saved) + '</p>';
+  }
+  function openProg() {
+    var ov = document.querySelector('.fx-ov');
+    if (!ov) {
+      ov = el('div', 'fx-ov no-print'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+      ov.appendChild(el('div', 'fx-dlg'));
+      ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('[data-fx=close]')) closeProg() });
+      document.body.appendChild(ov);
+    }
+    closeSheet();
+    fillProg(ov.querySelector('.fx-dlg')); ov.hidden = false; document.body.classList.add('fx-lock');
+    var x = ov.querySelector('.fx-x'); if (x) x.focus();
+  }
+  function closeProg() { var ov = document.querySelector('.fx-ov'); if (ov) ov.hidden = true; document.body.classList.remove('fx-lock') }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeProg(); closeSheet() } });
+
+  /* ---------- tab helpers ---------- */
+  function goTab(n) {
+    var b = document.querySelector('#tabs button[data-t="' + n + '"]');
+    if (b) { b.click(); window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }) }
+  }
+  function curTab() { var b = document.querySelector('#tabs button[aria-pressed="true"]'); return b ? +b.dataset.t : 5 }
+  function tabLabel(n) { var b = document.querySelector('#tabs button[data-t="' + n + '"]'); return b ? b.textContent.trim() : '' }
+
+  /* ---------- mobile bottom nav ---------- */
+  var NAV = [[5, '🏠', 'Home'], [1, '🧠', 'Quiz'], [18, '🏆', 'Tests'], [10, '📚', 'Library']];
+  var nav, sheet;
+  function makeNav() {
+    nav = el('nav', 'fx-nav no-print'); nav.setAttribute('aria-label', 'Quick menu');
+    document.body.appendChild(nav);
+    nav.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.more) { sheet && !sheet.hidden ? closeSheet() : openSheet(); return }
+      closeSheet(); goTab(+b.dataset.t);
+    });
+    document.body.classList.add('fx-hasnav');
+  }
+  function paintNav() {
+    if (!nav) return; var c = curTab(), inNav = NAV.some(function (x) { return x[0] === c });
+    nav.innerHTML = NAV.map(function (x) {
+      var lb = tabLabel(x[0]).replace(/^\S+\s*/, '') || x[2];
+      return '<button type="button" data-t="' + x[0] + '" aria-current="' + (c === x[0] ? 'page' : 'false') + '"><span>' + x[1] + '</span><small>' + esc(lb) + '</small></button>'
+    }).join('') + '<button type="button" data-more="1" aria-current="' + (!inNav ? 'page' : 'false') + '"><span>☰</span><small>' + t(TX.more) + '</small></button>';
+  }
+  function openSheet() {
+    if (!sheet) {
+      sheet = el('div', 'fx-sheet no-print'); sheet.hidden = true; document.body.appendChild(sheet);
+      sheet.addEventListener('click', function (e) {
+        if (e.target === sheet) { closeSheet(); return }
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.fx === 'prog') { openProg(); return }
+        closeSheet(); goTab(+b.dataset.t);
+      });
+    }
+    var bs = [].slice.call(document.querySelectorAll('#tabs button'));
+    sheet.innerHTML = '<div class="fx-sh"><div class="fx-grab"></div><h3>' + t(TX.allSec) + '</h3><div class="fx-shg">' +
+      '<button type="button" data-fx="prog" class="star"><span>⭐</span>' + t(TX.prog) + '</button>' +
+      bs.map(function (b) { var s = b.textContent.trim(), m = s.match(/^(\S+)\s+(.*)$/); return '<button type="button" data-t="' + b.dataset.t + '"' + (b.getAttribute('aria-pressed') === 'true' ? ' class="on"' : '') + '><span>' + esc(m ? m[1] : '•') + '</span>' + esc(m ? m[2] : s) + '</button>' }).join('') +
+      '</div></div>';
+    sheet.hidden = false;
+  }
+  function closeSheet() { if (sheet) sheet.hidden = true }
+
+  /* ---------- watch answers & navigation ---------- */
+  var ANS = ['k', 'nlq', 'iqk'];
+  document.addEventListener('click', function (e) {
+    var fx = e.target.closest('[data-fx]');
+    if (fx && !e.target.closest('.fx-ov,.fx-sheet')) {
+      if (fx.dataset.fx === 'prog') openProg(); else if (fx.dataset.fx === 'quiz') goTab(1);
+      return;
+    }
+    var b = e.target.closest('button.opt');
+    if (b && !b.disabled) {
+      var panel = b.closest('.wrap > div[id^="p"]'); if (!panel) return;
+      var attr = null; ANS.forEach(function (a) { if (b.dataset[a] !== undefined && attr === null) attr = a });
+      if (attr === null) return;
+      var val = b.dataset[attr], r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top;
+      var dn = 'data-' + attr.replace(/[A-Z]/g, function (c) { return '-' + c.toLowerCase() });
+      setTimeout(function () {
+        var nb = panel.querySelector('button.opt[' + dn + '="' + val + '"]'); if (!nb) return;
+        if (nb.classList.contains('ok')) {
+          D.ok++; D.tot++; D.combo++; if (D.combo > D.bestCombo) D.bestCombo = D.combo;
+          var bonus = Math.min(10, (D.combo - 1) * 2);
+          if (!RM) confetti(x, y, 28);
+          nb.classList.add('fx-pop');
+          if (D.combo >= 3) setTimeout(function () { float('🔥 ' + D.combo + ' ' + t(TX.combo), x, y - 40) }, 350);
+          addXP(10 + bonus, x, y);
+        } else if (nb.classList.contains('bad')) {
+          D.tot++; D.combo = 0; nb.classList.add('fx-shake'); addXP(2, x, y);
+        }
+      }, 60);
+      return;
+    }
+    var ls = e.target.closest('[data-nll]');
+    if (ls) { var id = ls.dataset.nll; if (!D.les[id]) { D.les[id] = 1; var rr = ls.getBoundingClientRect(); setTimeout(function () { addXP(5, rr.left + rr.width / 2, Math.max(80, rr.top)) }, 100) } }
+  }, true);
+
+  var lastTab = null;
+  function onTabs() {
+    var c = curTab();
+    if (c !== lastTab) {
+      if (lastTab !== null) {
+        var p = document.getElementById('p' + c); if (p && !RM) { p.classList.remove('fx-enter'); void p.offsetWidth; p.classList.add('fx-enter') }
+        if (!D.tabs[c]) { D.tabs[c] = 1; addXP(3) }
+      } else if (!D.tabs[c]) { D.tabs[c] = 1; save() }
+      lastTab = c;
+    }
+    paintNav(); paint();
+  }
+
+  /* ---------- start ---------- */
+  function start() {
+    makeChip(); makeNav();
+    var tabs = document.getElementById('tabs');
+    if (tabs) new MutationObserver(onTabs).observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+    var p5 = document.getElementById('p5');
+    if (p5) new MutationObserver(function () { if (!p5.querySelector('.fx-home')) ensureHome() }).observe(p5, { childList: true });
+    onTabs(); visit(); checkBadges(); paint();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
