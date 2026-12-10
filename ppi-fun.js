@@ -254,12 +254,14 @@
         if (e.target === sheet) { closeSheet(); return }
         var b = e.target.closest('button'); if (!b) return;
         if (b.dataset.fx === 'prog') { openProg(); return }
+        if (b.dataset.fx === 'langs') { openLangs(); return }
         closeSheet(); goTab(+b.dataset.t);
       });
     }
     var bs = [].slice.call(document.querySelectorAll('#tabs button'));
     sheet.innerHTML = '<div class="fx-sh"><div class="fx-grab"></div><h3>' + t(TX.allSec) + '</h3><div class="fx-shg">' +
       '<button type="button" data-fx="prog" class="star"><span>⭐</span>' + t(TX.prog) + '</button>' +
+      '<button type="button" data-fx="langs" class="star"><span>🌐</span>' + t(LT.btn).replace('🌐 ', '') + '</button>' +
       bs.map(function (b) { var s = b.textContent.trim(), m = s.match(/^(\S+)\s+(.*)$/); return '<button type="button" data-t="' + b.dataset.t + '"' + (b.getAttribute('aria-pressed') === 'true' ? ' class="on"' : '') + '><span>' + esc(m ? m[1] : '•') + '</span>' + esc(m ? m[2] : s) + '</button>' }).join('') +
       '</div></div>';
     sheet.hidden = false;
@@ -343,6 +345,62 @@
     document.getElementById('lang') && document.getElementById('lang').addEventListener('click', function () { setTimeout(vcPaint, 50) });
   }
 
+  /* ---------- Indian languages (Google Translate) ----------
+     Website ko Google Translate ke through kisi bhi Indian bhasha me kholta hai.
+     Translate ke liye site pehle English me set hoti hai (sabse achha translation). */
+  var SITE = 'www.padhopadaoindia.com';
+  var INL = [
+    ['bn', 'বাংলা', 'Bengali'], ['mr', 'मराठी', 'Marathi'], ['te', 'తెలుగు', 'Telugu'],
+    ['ta', 'தமிழ்', 'Tamil'], ['gu', 'ગુજરાતી', 'Gujarati'], ['ur', 'اردو', 'Urdu'], ['kn', 'ಕನ್ನಡ', 'Kannada'],
+    ['or', 'ଓଡ଼ିଆ', 'Odia'], ['ml', 'മലയാളം', 'Malayalam'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['as', 'অসমীয়া', 'Assamese'],
+    ['mai', 'मैथिली', 'Maithili'], ['mni-Mtei', 'ꯃꯩꯇꯩꯂꯣꯟ', 'Manipuri (Meitei)'], ['bho', 'भोजपुरी', 'Bhojpuri'],
+    ['sa', 'संस्कृतम्', 'Sanskrit'], ['ne', 'नेपाली', 'Nepali'], ['gom', 'कोंकणी', 'Konkani'], ['doi', 'डोगरी', 'Dogri'],
+    ['sd', 'سنڌي', 'Sindhi'], ['lus', 'Mizo ṭawng', 'Mizo']
+  ];
+  var LT = {
+    btn: ['🌐 Aur bhashayein', '🌐 और भाषाएँ', '🌐 More languages'],
+    h: ['Apni bhasha chuno', 'अपनी भाषा चुनें', 'Choose your language'],
+    note: ['Ye translation Google Translate se automatic hota hai. Technical shabdon me kabhi-kabhi galti ho sakti hai.',
+      'यह अनुवाद Google Translate से अपने-आप होता है। तकनीकी शब्दों में कभी-कभी गलती हो सकती है।',
+      'Translation is done automatically by Google Translate. Technical words may sometimes be imperfect.'],
+    orig: ['↩ Original website (Hinglish / हिन्दी / English)', '↩ मूल वेबसाइट (Hinglish / हिन्दी / English)', '↩ Original website (Hinglish / हिन्दी / English)']
+  };
+  var onTr = /\.translate\.goog$/.test(location.hostname) || /[?&]_x_tr_tl=/.test(location.search);
+  function trUrl(code) {
+    var host = SITE.replace(/-/g, '--').replace(/\./g, '-') + '.translate.goog';
+    return 'https://' + host + '/?_x_tr_sl=en&_x_tr_tl=' + encodeURIComponent(code) + '&_x_tr_hl=' + encodeURIComponent(code) + '&_x_tr_pto=wapp';
+  }
+  var lsh;
+  function openLangs() {
+    if (!lsh) {
+      lsh = el('div', 'fx-ov fx-langov no-print'); lsh.setAttribute('role', 'dialog'); lsh.setAttribute('aria-modal', 'true');
+      lsh.appendChild(el('div', 'fx-dlg'));
+      lsh.addEventListener('click', function (e) { if (e.target === lsh || e.target.closest('[data-fx=close]')) closeLangs() });
+      document.body.appendChild(lsh);
+    }
+    closeSheet();
+    var cur = (location.search.match(/_x_tr_tl=([^&]+)/) || [])[1];
+    lsh.querySelector('.fx-dlg').innerHTML = '<div class="fx-dh"><h2>🌐 ' + t(LT.h) + '</h2><button class="fx-x" type="button" data-fx="close" aria-label="Close">✕</button></div>' +
+      '<div class="fx-langs">' + INL.map(function (x) {
+        return '<a href="' + trUrl(x[0]) + '" rel="noopener"' + (cur === x[0] ? ' class="on"' : '') + ' lang="' + x[0] + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></a>'
+      }).join('') + '</div>' +
+      (onTr ? '<a class="fx-orig" href="https://' + SITE + '/">' + t(LT.orig) + '</a>' : '') +
+      '<p class="fx-note">' + t(LT.note) + '</p>';
+    lsh.hidden = false; document.body.classList.add('fx-lock');
+  }
+  function closeLangs() { if (lsh) lsh.hidden = true; document.body.classList.remove('fx-lock') }
+  function langStart() {
+    var lg = document.getElementById('lang'); if (!lg) return;
+    var b = el('button', 'fx-lbtn no-print', t(LT.btn)); b.type = 'button';
+    b.setAttribute('translate', 'no');
+    b.addEventListener('click', openLangs);
+    lg.insertAdjacentElement('afterend', b);
+    lg.addEventListener('click', function () { setTimeout(function () { b.textContent = t(LT.btn) }, 30) });
+    // Google Translate par site ko English me rakho (Hinglish ka translation achha nahi hota)
+    if (onTr && L() !== 2) { var en = lg.querySelector('button[data-l="2"]'); if (en) en.click() }
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLangs() });
+
   /* ---------- start ---------- */
   function start() {
     makeChip(); makeNav();
@@ -352,6 +410,7 @@
     if (p5) new MutationObserver(function () { if (!p5.querySelector('.fx-home')) ensureHome() }).observe(p5, { childList: true });
     onTabs(); visit(); checkBadges(); paint();
     try { vcStart() } catch (e) { }
+    try { langStart() } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
