@@ -355,7 +355,9 @@
     ['or', 'ଓଡ଼ିଆ', 'Odia'], ['ml', 'മലയാളം', 'Malayalam'], ['pa', 'ਪੰਜਾਬੀ', 'Punjabi'], ['as', 'অসমীয়া', 'Assamese'],
     ['mai', 'मैथिली', 'Maithili'], ['mni-Mtei', 'ꯃꯩꯇꯩꯂꯣꯟ', 'Manipuri (Meitei)'], ['bho', 'भोजपुरी', 'Bhojpuri'],
     ['sa', 'संस्कृतम्', 'Sanskrit'], ['ne', 'नेपाली', 'Nepali'], ['gom', 'कोंकणी', 'Konkani'], ['doi', 'डोगरी', 'Dogri'],
-    ['sd', 'سنڌي', 'Sindhi'], ['lus', 'Mizo ṭawng', 'Mizo']
+    ['sd', 'سنڌي', 'Sindhi'], ['lus', 'Mizo ṭawng', 'Mizo'],
+    ['brx', 'बड़ो', 'Bodo'], ['sat-Latn', 'Santali', 'Santali'], ['tcy', 'ತುಳು', 'Tulu'], ['kha', 'Khasi', 'Khasi'],
+    ['trp', 'Kokborok', 'Kokborok'], ['awa', 'अवधी', 'Awadhi'], ['mwr', 'मारवाड़ी', 'Marwadi']
   ];
   var LT = {
     btn: ['🌐 Aur bhashayein', '🌐 और भाषाएँ', '🌐 More languages'],
