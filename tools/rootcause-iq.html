@@ -73,6 +73,7 @@ th{background:#eef6ea;color:#0f1b2d}td{background:#fff}
 .section{border-top-color:var(--line)}
 .footer{color:#54677d;border-top:1px solid var(--line)}
 .good{color:#2f8a1f}.warn{color:#b86a00}.bad{color:#cf2f35}
+.ppi-pick{margin:0 0 6px;padding:8px 10px;font-size:13px;background:#f3f8f1!important;border:1px dashed #9cc98d!important;color:#2f6f1f!important;cursor:pointer}.ppi-auto{margin:8px 0 0;font-size:13px}
 </style>
 </head><body>
 <div class="ppi-wm" aria-hidden="true">© Padhopadao India</div>
@@ -286,4 +287,90 @@ function exportLibrary(){saveBlob(JSON.stringify(getLibrary(),null,2),'Padhopada
 function clearLibrary(){if(confirm('Delete all locally saved case snapshots from this browser? Export a backup first if needed.')){localStorage.removeItem('padhopadao_case_library_v5');renderLibrary()}}
 updateMsa();renderTrials();renderControls();renderLibrary();
 (function(){function h(){var id=location.hash.slice(1);if(id&&document.querySelector('[data-page="'+id+'"]'))go(id)}h();window.addEventListener('hashchange',h)})();
+
+// ===== Padhopadao India: quick-pick dropdowns (less typing for students) =====
+(function(){
+const P={
+ part:['Bracket','Shaft','Housing','Cover / panel','Frame / chassis','Flange','Gear','Bush / sleeve','Pipe / tube','Plastic cover','Weld assembly','Fastener / bolt'],
+ machine:['Press Brake 1','Press Brake 2','Power Press 1','Laser Cutting M/C 1','CNC Turret Punch 1','CNC Lathe 1','VMC 1','MIG Welding Station 1','Spot Welding M/C 1','Paint / Powder Booth 1','Injection Moulding M/C 1','Assembly Line 1','Supplier – incoming lot'],
+ operation:['OP-10 Cutting / blanking','OP-20 Punching / piercing','OP-30 Bending / forming','OP-40 Welding','OP-50 Machining','OP-60 Pre-treatment','OP-70 Painting / coating','OP-80 Assembly','OP-90 Final inspection','OP-100 Packing / dispatch','Incoming inspection'],
+ detection:['In-process inspection','First-off / setup approval','Final inspection','Incoming inspection','PDI / dispatch audit','Customer line / assembly','Field / warranty return','Internal audit'],
+ spec:['As per drawing, rev __','25.0 ±0.5 mm','Ø10.0 +0.1/-0 mm','Angle 90° ±1°','DFT 60–80 µm','Torque 25 ±2 Nm','Weld size 5 mm min','Visual: no scratch > 0.5 mm','Ra ≤ 1.6 µm'],
+ actual:['Out of tolerance: + __ mm','Out of tolerance: − __ mm','Undersize','Oversize','Missing feature','Wrong orientation','Crack observed','Porosity observed','Low DFT','Surface scratch / dent'],
+ is:['Only one machine / line affected','Only night shift affected','Only one material lot affected','Only one tool / die / cavity affected','Only after setup / changeover','Only one operator / welder','Only one customer / model','Defect at one location on the part','Started from a specific date'],
+ isnot:['Other machines / lines are OK','Day shift parts are OK','Previous lots are OK','Other tool / cavity is OK','Before the change parts were OK','Other operators OK','Other models OK','Other locations on the part OK'],
+ changes:['New tool / die / punch installed','Tool regrind / maintenance done','Machine breakdown & repair','New operator / welder','Shift / manpower change','New material lot / heat number','Supplier change','CNC program / parameter changed','Drawing revision changed','Fixture / jig modified','Gauge changed / re-calibrated','Process sequence changed','No known change (to verify)'],
+ known:['Inspection report / check sheet','First-off approval record','Machine parameter log','Tool life / change record','Material test certificate (MTC)','Gauge calibration record','Retained good & bad samples','Customer complaint report / photos','Maintenance log','Control plan & PFMEA','Operator training record'],
+ rootCause:['Tool / die wear beyond limit','Wrong machine setting / offset','Back-gauge / stopper setting error','Fixture locator worn / loose','Program error / wrong revision','Material thickness / hardness variation','Contamination (oil / rust / moisture)','Process parameter outside window','Work instruction unclear / missing','No first-off check after setup','Preventive maintenance not done','Design / tolerance stack issue'],
+ proof:['Defect reproduced with old setting, removed with correct setting','Good vs bad part comparison done','Measurement before & after the operation','Trial run of __ pcs: 0 defects','Machine / parameter log reviewed','Material lab test result','Tool measured: wear __ mm','CMM / independent re-measurement'],
+ escapeCause:['Inspection frequency too low','No gauge / wrong gauge at station','Characteristic not in control plan','First-off check not done','Visual standard / limit sample missing','Sampling plan not followed','Reaction plan not followed','Inspector not trained on this defect'],
+ escapeProof:['Control plan audit shows gap','Inspection records missing for the lot','Challenge test: defect not detected','Gauge study (MSA) failed','Interview + record review'],
+ ruledOut:['Material ruled out – MTC & lab test OK','Operator ruled out – other operator same result','Gauge ruled out – calibration & re-measure OK','Machine ruled out – other machine same result','Environment ruled out – no change in conditions','Design ruled out – drawing & stack-up verified'],
+ contain:['Stop production / shipment','Quarantine suspect stock (red tag)','100% sorting of WIP, FG & stores','Check stock in transit & at customer','Inform customer immediately','Add extra inspection until fixed','Hold the lot / machine'],
+ containCheck:['Lot range: __ to __','Quantity sorted: __ ; rejected: __','Locations checked: WIP / FG / stores / transit / customer','Sorting done with approved gauge','Customer confirmed: no further rejection'],
+ correct:['Replace / regrind tool, define tool life','Correct and lock machine setting','Update CNC program and release new revision','Repair / modify fixture, add locator','Change material spec / supplier action','Update work instruction with photos','Add poka-yoke / error-proofing','Add PM checklist point'],
+ detectFix:['Add in-process gauge check every __ pcs','Add characteristic to control plan','Introduce go / no-go gauge','Add first-off & last-off approval','Create limit sample / visual standard','Add sensor / interlock','Train inspectors on this defect'],
+ implement:['Trial report attached','ECN / change note issued','New program revision released','Training record signed','Updated WI displayed at station','PFMEA & control plan updated'],
+ prevent:['Horizontal deployment to similar machines / parts','Update PFMEA (cause, O & D rating)','Update control plan','Update SOP / work instruction','Add to PM checklist','Supplier corrective action (SCAR)','Add to lessons learned register'],
+ effectiveness:['Zero defects in next 3 lots','Zero recurrence for 30 days','Cpk ≥ 1.33 on next __ pcs','No customer complaint for 3 months','Audit after 1 month: action sustained'],
+ lesson:['Always do first-off after tool change','Define tool life & change frequency','Keep good / bad samples at station','Include this failure in PFMEA of similar parts','Train all shifts on the new method'],
+ owner:['Production Head','Quality Engineer','Process Engineer','Maintenance In-charge','Tool Room In-charge','Supplier Quality Engineer','Shift Supervisor'],
+ trialFactor:['Back-gauge offset','Bend sequence','Welding current','Wire feed speed','Cutting speed / feed','Tool / insert','Clamping pressure','Material lot','Oven temperature','Line speed'],
+ trialObs:['All parts within tolerance','Defect reduced but not eliminated','No change observed','Defect reproduced','Measured with CMM, report attached'],
+ cpStep:['Bending / hole position','Bending / angle','Cutting / blank size','Welding / weld size','Machining / diameter','Painting / DFT','Assembly / torque'],
+ cpMethod:['Vernier caliper','Height gauge','Go / no-go gauge','Checking fixture','CMM','DFT gauge','Torque wrench','Visual vs limit sample'],
+ cpFreq:['First-off + last-off','First-off + 1 per 50 pcs','5 pcs every 2 hours','100% inspection','1 per lot','Every shift start'],
+ cpReact:['Stop, segregate since last OK check, inform QA','Adjust setting, re-check 5 pcs','Change tool, re-do first-off','Escalate to supervisor & quarantine','Sort 100% and record'],
+ cpOwner:['Operator','Line inspector','Shift supervisor','Quality engineer','Setter']
+};
+const FISH={
+ 'Man / People':['New / untrained operator','Skill variation between shifts','Work instruction not followed','Fatigue / overtime','Wrong handling method'],
+ 'Machine / Tooling':['Tool / die wear','Machine setting / offset error','Fixture / locator worn','Machine breakdown / vibration','Back-gauge / stopper error','Calibration of machine'],
+ 'Method / Process':['Wrong process sequence','Parameter outside window','No first-off check','Unclear SOP / WI','Wrong program / revision'],
+ 'Material / Supplier':['Thickness variation','Hardness / grade variation','Contamination / rust / oil','New supplier / lot','Wrong material issued'],
+ 'Measurement':['Gauge not calibrated','Wrong gauge used','Measurement method unclear','Datum / reference wrong','Poor resolution of gauge'],
+ 'Mother Nature / Environment':['Temperature variation','Humidity / moisture','Dust / dirt','Poor lighting at inspection','Air draft near welding'],
+ 'Design / Engineering':['Tolerance too tight','Drawing revision mismatch','Tolerance stack-up issue','Unclear acceptance criteria'],
+ 'Management / Maintenance':['PM not done','Spare parts shortage','No tool life control','Production pressure','Change not communicated']
+};
+const WHY=['Machine / tool setting was wrong','Setting was not checked after setup','No first-off approval in the process','Work instruction does not require it','PM / tool life not defined','Process change not communicated','Training not given to new operator','Gauge not available at station','Control plan did not include this check'];
+const QE=['Checked records – confirmed','Checked records – not related','Sample ID __ measured','Timeline prepared','Good vs bad compared','Not checked yet'];
+const CE=['Evidence supports this cause','Ruled out – data shows no effect','Trial done: result __','Measurement report attached','Need more data'];
+
+function addPick(el,list){
+ if(!el||el.dataset.pick)return;el.dataset.pick=1;
+ const sel=document.createElement('select');sel.className='ppi-pick noprint';sel.setAttribute('aria-label','Quick options');
+ sel.innerHTML='<option value="">⬇ Option chuno / Choose</option>'+list.map(x=>'<option>'+esc(x)+'</option>').join('');
+ sel.addEventListener('change',()=>{const t=sel.value;if(!t)return;
+  if(el.tagName==='TEXTAREA'){if(el.value.indexOf(t)>-1){sel.value='';return}el.value=el.value.trim()?el.value.trim()+'\n• '+t:'• '+t}else{el.value=t}
+  el.dispatchEvent(new Event('input',{bubbles:true}));sel.value='';el.focus()});
+ el.parentNode.insertBefore(sel,el);
+}
+function wire(){
+ Object.keys(P).forEach(id=>addPick($(id),P[id]));
+ document.querySelectorAll('[data-fish]').forEach(t=>addPick(t,FISH[t.dataset.fish]||[]));
+ document.querySelectorAll('#whyRows textarea').forEach(t=>addPick(t,WHY));
+ document.querySelectorAll('#smartQs input[id^="qe"]').forEach(t=>addPick(t,QE));
+ document.querySelectorAll('#causeReview textarea[id^="ce"]').forEach(t=>addPick(t,CE));
+ // root cause dropdown also offers the diagnostic engine's own hypotheses
+ if(causes&&causes.length){const rc=$('rootCause'),s=rc&&rc.previousElementSibling;
+  if(s&&s.classList.contains('ppi-pick')&&!s.dataset.dyn){s.dataset.dyn=1;s.insertAdjacentHTML('beforeend','<optgroup label="From diagnostic engine">'+causes.map(c=>'<option>'+esc(c.name)+'</option>').join('')+'</optgroup>')}}
+}
+// date + shift quick options for "When"
+const d=new Date(),ds=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'}),y=new Date(d-864e5).toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+P.when=[ds+' / Day shift',ds+' / Night shift',y+' / Day shift',y+' / Night shift',ds+' / General shift'];
+// auto-build problem statement
+function buildProblem(){
+ const g=id=>($(id).value||'').trim(),bad=g('bad'),tot=g('total');
+ let t=(bad&&tot?bad+' of '+tot+' ':'')+(g('part')||'parts')+' – '+(g('defect')||'defect').toLowerCase()+' problem';
+ if(g('actual'))t+=': '+g('actual');if(g('spec'))t+=' against '+g('spec');
+ if(g('operation'))t+=' at '+g('operation');if(g('machine'))t+=' on '+g('machine');
+ if(g('detection'))t+=', detected at '+g('detection').toLowerCase();if(g('when'))t+=' ('+g('when')+')';
+ $('problem').value=t+'.';$('problem').dispatchEvent(new Event('input',{bubbles:true}));
+}
+const pb=document.createElement('button');pb.type='button';pb.className='btn alt noprint ppi-auto';pb.textContent='✨ Auto-likho: neeche ke dropdown bharke problem statement banao';
+pb.addEventListener('click',buildProblem);$('problem').parentNode.insertBefore(pb,$('problem').nextSibling);
+wire();
+new MutationObserver(wire).observe(document.body,{childList:true,subtree:true});
+})();
 </script></body></html>
