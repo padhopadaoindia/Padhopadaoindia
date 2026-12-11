@@ -517,7 +517,7 @@
   function guidesPaint() {
     var ft = document.getElementById('ft'); if (!ft || ft.querySelector('.fx-guides')) return;
     var d = document.createElement('p'); d.className = 'fx-guides';
-    d.innerHTML = '📘 ' + t(['Quality Guides','क्वालिटी गाइड्स','Quality Guides']) + ': <a href="/learn/gdt.html">GD&amp;T</a> · <a href="/learn/spc.html">SPC</a> · <a href="/learn/grr.html">Gauge R&amp;R</a> · <a href="/learn/fmea.html">FMEA</a> · <a href="/learn/ppap.html">PPAP</a> · <a href="/learn/apqp.html">APQP</a> · <a href="/learn/cpk.html">Cp/Cpk</a> · <a href="/learn/7-qc-tools.html">7 QC Tools</a> · <a href="/learn/8d.html">8D</a> · <a href="/learn/control-plan.html">Control Plan</a> · <a href="/learn/aql.html">AQL</a> · <a href="/learn/">' + t(['Sab guides','सभी गाइड्स','All guides']) + '</a> · <a href="/tools/7-qc-tools.html">🧰 7 QC Tools Generator</a>';
+    d.innerHTML = '📘 ' + t(['Quality Guides','क्वालिटी गाइड्स','Quality Guides']) + ': <a href="/learn/gdt.html">GD&amp;T</a> · <a href="/learn/spc.html">SPC</a> · <a href="/learn/grr.html">Gauge R&amp;R</a> · <a href="/learn/fmea.html">FMEA</a> · <a href="/learn/ppap.html">PPAP</a> · <a href="/learn/apqp.html">APQP</a> · <a href="/learn/cpk.html">Cp/Cpk</a> · <a href="/learn/7-qc-tools.html">7 QC Tools</a> · <a href="/learn/8d.html">8D</a> · <a href="/learn/control-plan.html">Control Plan</a> · <a href="/learn/aql.html">AQL</a> · <a href="/learn/">' + t(['Sab guides','सभी गाइड्स','All guides']) + '</a> · <a href="/tools/7-qc-tools.html">🧰 7 QC Tools Generator</a> · <a href="/tools/rootcause-iq.html">🔍 RootCause IQ X</a>';
     ft.appendChild(d);
   }
   function guidesStart() {
