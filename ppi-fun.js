@@ -477,6 +477,42 @@
     qlPaint();
   }
 
+  /* ---------- About: expert team ---------- */
+  var TM = {
+    h: ['👥 Hamari Expert Team', '👥 हमारी एक्सपर्ट टीम', '👥 Our Expert Team'],
+    p: ['Padhopadao India sirf ek insaan ki koshish nahi hai. Hamare saath kai experienced quality professionals jude hain, jinke paas industry me 15–20 saal ka practical experience hai. Hum sab milkar aapko training denge, har cheez aasan bhasha me aur factory ke asli examples ke saath.',
+      'पढ़ोपढ़ाओ इंडिया सिर्फ एक इंसान की कोशिश नहीं है। हमारे साथ कई अनुभवी क्वालिटी प्रोफेशनल्स जुड़े हैं, जिनके पास इंडस्ट्री में 15–20 साल का प्रैक्टिकल अनुभव है। हम सब मिलकर आपको ट्रेनिंग देंगे, हर चीज़ आसान भाषा में और फैक्ट्री के असली उदाहरणों के साथ।',
+      'Padhopadao India is not a one-person effort. We are a group of experienced quality professionals with 15–20 years of hands-on industry experience. Together, we will train you on everything, in simple language and with real factory examples.'],
+    f: [
+      ['🏭', ['15–20 saal ka industry experience', '15–20 साल का इंडस्ट्री अनुभव', '15–20 years of industry experience']],
+      ['🗣️', ['Aasan bhasha: Hinglish, Hindi, English', 'आसान भाषा: Hinglish, हिन्दी, English', 'Simple language: Hinglish, Hindi, English']],
+      ['🔧', ['Shop-floor ke asli examples', 'शॉप-फ्लोर के असली उदाहरण', 'Real shop-floor examples']],
+      ['🎓', ['Student se professional tak, sabke liye', 'स्टूडेंट से प्रोफेशनल तक, सबके लिए', 'For everyone, from students to professionals']]
+    ],
+    c: ['Aapka sawaal, hamara experience. Saath milkar seekhenge aur aage badhenge. 🙏', 'आपका सवाल, हमारा अनुभव। साथ मिलकर सीखेंगे और आगे बढ़ेंगे। 🙏', 'Your questions, our experience. Let’s learn and grow together. 🙏'],
+    b: ['✉️ Hamse baat karo', '✉️ हमसे बात करें', '✉️ Talk to us']
+  };
+  function teamPaint() {
+    var p6 = document.getElementById('p6'); if (!p6) return;
+    var c = p6.querySelector('.fx-team');
+    if (!c) {
+      c = el('div', 'c2 fx-team');
+      var kids = [].slice.call(p6.children), after = null;
+      kids.forEach(function (k) { if (/ISO 9001|Certif/.test(k.textContent)) after = k });
+      if (after) after.insertAdjacentElement('afterend', c); else p6.appendChild(c);
+    }
+    c.innerHTML = '<h2>' + t(TM.h) + '</h2><p>' + t(TM.p) + '</p><div class="fx-team-g">' +
+      TM.f.map(function (x) { return '<div><span>' + x[0] + '</span><b>' + t(x[1]) + '</b></div>' }).join('') +
+      '</div><p class="fx-team-c">' + t(TM.c) + '</p><button class="btn" type="button" data-fx-go="8">' + t(TM.b) + '</button>';
+  }
+  function teamStart() {
+    var p6 = document.getElementById('p6'); if (!p6) return;
+    new MutationObserver(function () { if (!p6.querySelector('.fx-team')) teamPaint() }).observe(p6, { childList: true });
+    var lg = document.getElementById('lang'); if (lg) lg.addEventListener('click', function () { setTimeout(teamPaint, 60) });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-fx-go]'); if (b) goTab(+b.getAttribute('data-fx-go')) });
+    teamPaint();
+  }
+
   /* ---------- start ---------- */
   function start() {
     makeChip(); makeNav();
@@ -488,6 +524,7 @@
     try { vcStart() } catch (e) { }
     try { langStart() } catch (e) { }
     try { ytStart() } catch (e) { }
+    try { teamStart() } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

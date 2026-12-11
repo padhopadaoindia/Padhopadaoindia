@@ -163,6 +163,16 @@ body.fx-lock{overflow:hidden}
 .fx-seg button{flex:1;padding:11px 8px;border:0;border-radius:10px;background:transparent;color:#e6f0fa;font-weight:800;font-size:16px;cursor:pointer;transition:background .2s ease,color .2s ease}
 .fx-seg button[aria-selected=true]{background:linear-gradient(135deg,var(--fx-g1),var(--fx-g2));color:#fff;box-shadow:0 4px 12px rgba(255,138,0,.35)}
 
+/* ---------- About: team ---------- */
+.fx-team{grid-column:1/-1;background:linear-gradient(135deg,#eef7ff 0%,#fff 60%,#eef7ea 100%);border:2px solid #b9d9f2}
+.fx-team p{font-size:16px;line-height:1.6;margin:8px 0 12px}
+.fx-team-g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 12px}
+@media (min-width:720px){.fx-team-g{grid-template-columns:repeat(4,1fr)}}
+.fx-team-g div{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line)}
+.fx-team-g span{font-size:26px;line-height:1}
+.fx-team-g b{font-size:15px;line-height:1.35}
+.fx-team .fx-team-c{font-weight:700;color:var(--green)}
+
 /* ---------- YouTube ---------- */
 .fx-yt{grid-column:1/-1;background:linear-gradient(135deg,#fff 0%,#fff3f3 100%);border:2px solid #ffc9c9}
 .fx-yt-top{display:flex;gap:12px;align-items:center}
