@@ -202,3 +202,4 @@ body.fx-lock{overflow:hidden}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 @media print{.fx-chip,.fx-home,.fx-nav,.fx-sheet,.fx-ov,.fx-toast,.fx-float,.fx-cv{display:none!important}}
+.fx-guides{margin:8px 0 0;font-size:13px}.fx-guides a{color:inherit;text-decoration:underline}

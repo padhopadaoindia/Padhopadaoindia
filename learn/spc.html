@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPC kya hai? Control Chart, UCL/LCL Formula, Cp Cpk – Aasan Hinglish Guide | Padhopadao India</title>
+<meta name="description" content="SPC (Statistical Process Control) aasan Hinglish me: common vs special cause, control chart kaun sa chunein, X-bar R chart ka UCL/LCL solved example, out-of-control rules aur Cp/Cpk calculation.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/learn/spc.html">
+<link rel="icon" href="https://www.padhopadaoindia.com/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.padhopadaoindia.com/favicon-192x192.png">
+<link rel="apple-touch-icon" href="https://www.padhopadaoindia.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Padhopadao India">
+<meta property="og:title" content="SPC kya hai? (Statistical Process Control) – Control Chart aur Cpk Aasan Hinglish Me">
+<meta property="og:description" content="SPC (Statistical Process Control) aasan Hinglish me: common vs special cause, control chart kaun sa chunein, X-bar R chart ka UCL/LCL solved example, out-of-control rules aur Cp/Cpk calculation.">
+<meta property="og:url" content="https://www.padhopadaoindia.com/learn/spc.html">
+<meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
+<link rel="stylesheet" href="learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.padhopadaoindia.com/#org", "name": "Padhopadao India", "url": "https://www.padhopadaoindia.com/", "logo": "https://www.padhopadaoindia.com/logo.png"}, {"@type": "Article", "headline": "SPC kya hai? (Statistical Process Control) – Control Chart aur Cpk Aasan Hinglish Me", "description": "SPC (Statistical Process Control) aasan Hinglish me: common vs special cause, control chart kaun sa chunein, X-bar R chart ka UCL/LCL solved example, out-of-control rules aur Cp/Cpk calculation.", "inLanguage": "hi-Latn", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://www.padhopadaoindia.com/learn/spc.html", "image": "https://www.padhopadaoindia.com/logo.png", "author": {"@type": "Person", "name": "Ajay Yadav", "url": "https://www.padhopadaoindia.com/"}, "publisher": {"@id": "https://www.padhopadaoindia.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Padhopadao India", "item": "https://www.padhopadaoindia.com/"}, {"@type": "ListItem", "position": 2, "name": "Quality Guides", "item": "https://www.padhopadaoindia.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "SPC", "item": "https://www.padhopadaoindia.com/learn/spc.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SPC ka full form kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "SPC ka full form Statistical Process Control hai. Isme process data ko control chart par plot karke variation ko monitor aur control kiya jaata hai."}}, {"@type": "Question", "name": "UCL aur USL me kya fark hai?", "acceptedAnswer": {"@type": "Answer", "text": "USL (Upper Specification Limit) customer ya drawing deta hai aur part OK/NG batata hai. UCL (Upper Control Limit) process ke data se nikalti hai, aam taur par mean + 3σ, aur batati hai ki process stable hai ya nahi."}}, {"@type": "Question", "name": "X-bar R chart kab use karte hain?", "acceptedAnswer": {"@type": "Answer", "text": "Jab data variable ho (naap jaise mm) aur har baar chhota subgroup, aam taur par 2 se 9 parts (aksar 5), naapa jaye. Subgroup 10 ya zyada ho to X-bar S chart, aur ek reading ho to I-MR chart use karte hain."}}, {"@type": "Question", "name": "Cp aur Cpk me kya fark hai?", "acceptedAnswer": {"@type": "Answer", "text": "Cp sirf process ka spread tolerance se compare karta hai. Cpk spread ke saath process ke center ki position bhi dekhta hai. Agar process center par hai to Cp aur Cpk barabar hote hain."}}, {"@type": "Question", "name": "Cpk kitna hona chahiye?", "acceptedAnswer": {"@type": "Answer", "text": "Automotive me ongoing process ke liye aam taur par Cpk 1.33 ya zyada, aur naye process/PPAP ke liye aksar 1.67 ya zyada maanga jaata hai. Asli value customer requirement se confirm karo."}}]}]}</script>
+</head>
+<body>
+<div class="top"><div class="in"><a href="https://www.padhopadaoindia.com/"><img src="../favicon-96x96.png" alt="Padhopadao India logo" width="42" height="42"></a><a class="brand" href="https://www.padhopadaoindia.com/">Padhopadao India<small>Quality Gyan · Learn, Grow, and Succeed</small></a><a class="cta" href="https://www.padhopadaoindia.com/">Website kholo</a></div></div>
+<main>
+<nav class="crumb"><a href="https://www.padhopadaoindia.com/">Home</a> › <a href="./">Quality Guides</a> › SPC</nav>
+<article>
+<h1>SPC kya hai? (Statistical Process Control) – Control Chart aur Cpk Aasan Hinglish Me</h1>
+<p class="meta">Likha: Ajay Yadav, Padhopadao India · Updated: 11 Dec 2026</p>
+<p class="lead">Machine roz part bana rahi hai, lekin kaise pata chale ki process "control me" hai ya bigadne wala hai? SPC isi sawaal ka jawab data se deta hai, rejection hone se pehle.</p>
+<div class="box ans"><b>Short answer</b>SPC ek statistical tareeka hai jisme process ka data samay ke saath <b>control chart</b> par plot kiya jaata hai, taaki normal variation (common cause) aur kisi khaas gadbad (special cause) me fark pata chale. Iska maksad defect banne se <b>pehle</b> process ko rokna ya theek karna hai.</div>
+
+<h2>Variation ke 2 type</h2>
+<div class="tw"><table>
+<tr><th></th><th>Common cause</th><th>Special (assignable) cause</th></tr>
+<tr><td>Matlab</td><td>Process ka natural, roz ka chhota variation</td><td>Kisi khaas wajah se aaya achanak badlaav</td></tr>
+<tr><td>Example</td><td>Material me halka farak, temperature me chhota badlaav</td><td>Tool toot gaya, naya operator, galat setting, naya material lot</td></tr>
+<tr><td>Kya karein</td><td>Process ko hi improve karna padega (management/engineering)</td><td>Wajah dhoondho, turant theek karo (shop-floor action)</td></tr>
+</table></div>
+<p>Control chart ka kaam yahi hai ki batana kab variation sirf "normal" hai aur kab koi special cause aaya hai.</p>
+
+<h2>Control limit aur specification limit me fark</h2>
+<ul>
+<li><b>Specification limit (USL/LSL)</b>: customer ya drawing deta hai. Batata hai part OK hai ya nahi.</li>
+<li><b>Control limit (UCL/LCL)</b>: process ke apne data se nikalti hai (aam taur par mean ± 3σ). Batati hai process stable hai ya nahi.</li>
+</ul>
+<div class="box warn">Control limit kabhi bhi drawing ki tolerance se copy nahi karte. Process "in control" ho kar bhi spec se bahar part bana sakta hai, agar capability kam hai. Isliye SPC ke saath Cp/Cpk bhi dekhte hain.</div>
+
+<h2>Kaun sa control chart chunein?</h2>
+<div class="tw"><table>
+<tr><th>Data type</th><th>Situation</th><th>Chart</th></tr>
+<tr><td rowspan="3"><b>Variable</b> (naap: mm, kg, °C)</td><td>Subgroup size 2–9 (aam taur par 4–5)</td><td>X̄-R chart</td></tr>
+<tr><td>Subgroup size 10 ya zyada</td><td>X̄-S chart</td></tr>
+<tr><td>Ek time par ek hi reading (n = 1)</td><td>I-MR chart</td></tr>
+<tr><td rowspan="4"><b>Attribute</b> (count: OK/NG, defects)</td><td>Defective ka proportion, sample size badalta hai</td><td>p chart</td></tr>
+<tr><td>Defective ki ginti, sample size fixed</td><td>np chart</td></tr>
+<tr><td>Defects ki ginti, inspection area fixed</td><td>c chart</td></tr>
+<tr><td>Defects per unit, sample size badalta hai</td><td>u chart</td></tr>
+</table></div>
+
+<h2>X̄-R chart: formula aur solved example</h2>
+<p>Har ghante 5 shafts (n = 5) ka diameter naapa gaya. 25 subgroups ke baad:</p>
+<ul><li>Grand average X̿ = <b>25.000 mm</b></li><li>Average range R̄ = <b>0.100 mm</b></li></ul>
+<p>n = 5 ke liye constants: <b>A₂ = 0.577, D₃ = 0, D₄ = 2.114</b></p>
+<div class="formula">X̄ chart:
+  UCL = X̿ + A₂·R̄ = 25.000 + 0.577 × 0.100 = 25.058 mm
+  CL  = X̿            = 25.000 mm
+  LCL = X̿ − A₂·R̄ = 25.000 − 0.0577        = 24.942 mm
+
+R chart:
+  UCL = D₄·R̄ = 2.114 × 0.100 = 0.211 mm
+  LCL = D₃·R̄ = 0 × 0.100     = 0</div>
+<div class="tw"><table>
+<tr><th>n</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>A₂</td><td>1.880</td><td>1.023</td><td>0.729</td><td>0.577</td><td>0.483</td></tr>
+<tr><td>D₃</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>D₄</td><td>3.267</td><td>2.574</td><td>2.282</td><td>2.114</td><td>2.004</td></tr>
+<tr><td>d₂</td><td>1.128</td><td>1.693</td><td>2.059</td><td>2.326</td><td>2.534</td></tr>
+</table></div>
+
+<h2>Process "out of control" kab maanein?</h2>
+<p>Ye common rules hain (Western Electric/Nelson). Aapki company ya customer ke rules alag ho sakte hain, unhe follow karo.</p>
+<ol>
+<li><b>1 point</b> UCL ya LCL ke bahar.</li>
+<li>Lagatar <b>7 se 9 points</b> center line ke ek hi taraf (shift).</li>
+<li>Lagatar <b>6 points</b> badhte ja rahe ya ghatte ja rahe (trend, jaise tool wear).</li>
+<li><b>3 me se 2 points</b> ek hi taraf 2σ ke bahar.</li>
+<li>Koi saaf repeat hota pattern (cycle), jaise har shift change par jump.</li>
+</ol>
+<p>Rule tootne par: production ko react karo (reaction plan), wajah dhoondho, action lo, aur chart par note likho.</p>
+
+<h2>Cp aur Cpk: process capability</h2>
+<div class="formula">Cp  = (USL − LSL) / 6σ
+Cpk = minimum of  (USL − μ) / 3σ  aur  (μ − LSL) / 3σ</div>
+<p><b>Example:</b> Spec 25.00 ± 0.15 (USL 25.15, LSL 24.85). Process mean μ = 25.03, σ = 0.03 (σ ≈ R̄/d₂ se bhi nikal sakte hain).</p>
+<div class="formula">Cp  = 0.30 / (6 × 0.03)            = 1.67
+Cpk = min( (25.15 − 25.03)/0.09 , (25.03 − 24.85)/0.09 )
+    = min( 1.33 , 2.00 )             = 1.33</div>
+<p>Cp batata hai process kitna "patla" (narrow) hai; Cpk batata hai process center par bhi hai ya nahi. Yahan Cp 1.67 hai lekin Cpk 1.33, yaani process thoda upar ki taraf shift hai. Mean ko 25.00 par laane se Cpk badh jaayega.</p>
+<div class="tw"><table>
+<tr><th>Cpk</th><th>Aam matlab</th></tr>
+<tr><td>&lt; 1.00</td><td>Process spec ke bahar part bana raha hai, turant action</td></tr>
+<tr><td>1.00 – 1.33</td><td>Marginal, improvement aur zyada inspection chahiye</td></tr>
+<tr><td>≥ 1.33</td><td>Aam taur par automotive me ongoing process ke liye acceptable</td></tr>
+<tr><td>≥ 1.67</td><td>Naye process/PPAP me aksar maanga jaata hai (Ppk)</td></tr>
+</table></div>
+<div class="box warn">Asli acceptance value hamesha customer ki requirement (jaise CSR, PPAP manual) se lo. Cpk tabhi sahi hai jab process pehle se stable (in control) ho aur data lagbhag normal ho.</div>
+
+<h2>SPC lagane ke steps (shop-floor)</h2>
+<ol>
+<li>Critical characteristic chuno (control plan, CTQ, customer special characteristic).</li>
+<li>Measurement system check karo (GR&R theek ho, warna chart galat batayega).</li>
+<li>Subgroup size aur frequency tay karo, jaise har ghante 5 parts.</li>
+<li>20–25 subgroups ka data lo, control limits nikaalo.</li>
+<li>Chart roz update karo, rules check karo, reaction plan follow karo.</li>
+<li>Process stable hone par Cp/Cpk nikaalo aur improvement karo.</li>
+</ol>
+
+<a class="go" href="https://www.padhopadaoindia.com/?q=SPC">📚 SPC ke lessons, quiz aur formulas Padhopadao India par kholo →</a>
+<h2>Aksar pooche jaane wale sawaal (FAQ)</h2>
+<details><summary>SPC ka full form kya hai?</summary><p>SPC ka full form Statistical Process Control hai. Isme process data ko control chart par plot karke variation ko monitor aur control kiya jaata hai.</p></details><details><summary>UCL aur USL me kya fark hai?</summary><p>USL (Upper Specification Limit) customer ya drawing deta hai aur part OK/NG batata hai. UCL (Upper Control Limit) process ke data se nikalti hai, aam taur par mean + 3σ, aur batati hai ki process stable hai ya nahi.</p></details><details><summary>X-bar R chart kab use karte hain?</summary><p>Jab data variable ho (naap jaise mm) aur har baar chhota subgroup, aam taur par 2 se 9 parts (aksar 5), naapa jaye. Subgroup 10 ya zyada ho to X-bar S chart, aur ek reading ho to I-MR chart use karte hain.</p></details><details><summary>Cp aur Cpk me kya fark hai?</summary><p>Cp sirf process ka spread tolerance se compare karta hai. Cpk spread ke saath process ke center ki position bhi dekhta hai. Agar process center par hai to Cp aur Cpk barabar hote hain.</p></details><details><summary>Cpk kitna hona chahiye?</summary><p>Automotive me ongoing process ke liye aam taur par Cpk 1.33 ya zyada, aur naye process/PPAP ke liye aksar 1.67 ya zyada maanga jaata hai. Asli value customer requirement se confirm karo.</p></details>
+</article>
+<h2>Ye guides bhi padho</h2>
+<div class="more"><a href="grr.html">Gauge R&amp;R<small>Gauge R&amp;R (GR&amp;R) kya hai?</small></a><a href="gdt.html">GD&amp;T<small>GD&amp;T kya hai? (Geometric Dimensioning and Tolerancing)</small></a><a href="./">Saari Quality Guides<small>GD&T, SPC, GR&R aur aur bhi</small></a></div>
+<a class="go" style="background:#ff0000" href="https://www.youtube.com/@padhopadaoindia">▶ YouTube par video lessons dekho: @padhopadaoindia</a>
+</main>
+<footer>© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="https://www.padhopadaoindia.com/">www.padhopadaoindia.com</a> · Ye learning guide hai; production/acceptance decision ke liye hamesha latest drawing, standard aur customer requirement follow karein.</footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GD&amp;T kya hai? Symbols, Datum, MMC aur Bonus Tolerance – Aasan Hinglish Guide | Padhopadao India</title>
+<meta name="description" content="GD&amp;T (Geometric Dimensioning and Tolerancing) ko aasan Hinglish me samjho: 14 symbols, feature control frame, datum A-B-C, MMC/LMC, bonus tolerance ka solved example aur inspection ka tareeka.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/learn/gdt.html">
+<link rel="icon" href="https://www.padhopadaoindia.com/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.padhopadaoindia.com/favicon-192x192.png">
+<link rel="apple-touch-icon" href="https://www.padhopadaoindia.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Padhopadao India">
+<meta property="og:title" content="GD&amp;T kya hai? (Geometric Dimensioning and Tolerancing) – Aasan Hinglish Guide">
+<meta property="og:description" content="GD&amp;T (Geometric Dimensioning and Tolerancing) ko aasan Hinglish me samjho: 14 symbols, feature control frame, datum A-B-C, MMC/LMC, bonus tolerance ka solved example aur inspection ka tareeka.">
+<meta property="og:url" content="https://www.padhopadaoindia.com/learn/gdt.html">
+<meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
+<link rel="stylesheet" href="learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.padhopadaoindia.com/#org", "name": "Padhopadao India", "url": "https://www.padhopadaoindia.com/", "logo": "https://www.padhopadaoindia.com/logo.png"}, {"@type": "Article", "headline": "GD&T kya hai? (Geometric Dimensioning and Tolerancing) – Aasan Hinglish Guide", "description": "GD&T (Geometric Dimensioning and Tolerancing) ko aasan Hinglish me samjho: 14 symbols, feature control frame, datum A-B-C, MMC/LMC, bonus tolerance ka solved example aur inspection ka tareeka.", "inLanguage": "hi-Latn", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://www.padhopadaoindia.com/learn/gdt.html", "image": "https://www.padhopadaoindia.com/logo.png", "author": {"@type": "Person", "name": "Ajay Yadav", "url": "https://www.padhopadaoindia.com/"}, "publisher": {"@id": "https://www.padhopadaoindia.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Padhopadao India", "item": "https://www.padhopadaoindia.com/"}, {"@type": "ListItem", "position": 2, "name": "Quality Guides", "item": "https://www.padhopadaoindia.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "GD&T", "item": "https://www.padhopadaoindia.com/learn/gdt.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "GD&T ka full form kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "GD&T ka full form Geometric Dimensioning and Tolerancing hai. Ye drawing par part ke shape, orientation, location aur runout ki allowed variation batane ki symbolic language hai."}}, {"@type": "Question", "name": "GD&T me kitne symbols hote hain?", "acceptedAnswer": {"@type": "Answer", "text": "Traditional roop se 14 geometric characteristics hote hain: Form (4), Orientation (3), Location (3), Profile (2) aur Runout (2). ASME Y14.5-2018 ne Concentricity aur Symmetry hata diye, isliye naye ASME drawings me 12 milte hain."}}, {"@type": "Question", "name": "MMC ka matlab kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "MMC (Maximum Material Condition) wo size hai jab part me sabse zyada material ho: hole ke liye sabse chhota size aur shaft ke liye sabse mota size. FCF me Ⓜ ho to MMC se door jaane par bonus tolerance milta hai."}}, {"@type": "Question", "name": "Datum A, B, C kya hote hain?", "acceptedAnswer": {"@type": "Answer", "text": "Datum measurement ka reference hai. Primary datum A par part 3 points se, secondary B par 2 points se aur tertiary C par 1 point se lock hota hai, jise 3-2-1 rule kehte hain."}}, {"@type": "Question", "name": "Flatness aur Parallelism me kya fark hai?", "acceptedAnswer": {"@type": "Answer", "text": "Flatness sirf surface ki khud ki flatness check karta hai aur use datum nahi chahiye. Parallelism check karta hai ki surface kisi datum ke kitna parallel hai, isliye use datum chahiye."}}]}]}</script>
+</head>
+<body>
+<div class="top"><div class="in"><a href="https://www.padhopadaoindia.com/"><img src="../favicon-96x96.png" alt="Padhopadao India logo" width="42" height="42"></a><a class="brand" href="https://www.padhopadaoindia.com/">Padhopadao India<small>Quality Gyan · Learn, Grow, and Succeed</small></a><a class="cta" href="https://www.padhopadaoindia.com/">Website kholo</a></div></div>
+<main>
+<nav class="crumb"><a href="https://www.padhopadaoindia.com/">Home</a> › <a href="./">Quality Guides</a> › GD&amp;T</nav>
+<article>
+<h1>GD&amp;T kya hai? (Geometric Dimensioning and Tolerancing) – Aasan Hinglish Guide</h1>
+<p class="meta">Likha: Ajay Yadav, Padhopadao India · Updated: 11 Dec 2026</p>
+<p class="lead">Drawing par likhe ⌖, ⏥, ⊥ jaise symbols dekh kar confuse hote ho? Is guide me GD&T ko shop-floor ki bhasha me samjhenge: symbol ka matlab, datum kaise padhte hain, aur bonus tolerance kaise calculate hota hai.</p>
+<div class="box ans"><b>Short answer</b>GD&T ek engineering drawing language hai jo part ke <b>shape, orientation, location aur runout</b> ki allowed galti (tolerance) ko symbols se batati hai. Isse design, machining aur inspection teeno ek hi tarah drawing padhte hain, aur sirf ± tolerance se zyada saaf aur functional requirement milti hai.</div>
+
+<h2>GD&T ki zaroorat kyun padi?</h2>
+<p>Purane tareeke me hole ki location ko ± tolerance se diya jaata tha, jaise X = 50 ± 0.1 aur Y = 30 ± 0.1. Isse tolerance zone ek <b>square</b> ban jaata hai. Problem ye hai ki square ke corner par hole centre center se 0.14 mm door ho sakta hai, jabki side par sirf 0.1 mm. Yaani har direction me barabar freedom nahi milti.</p>
+<p>GD&T me hole ki location <b>Position</b> tolerance se di jaati hai, jisse tolerance zone ek <b>gol (cylindrical) zone</b> banta hai. Agar designer maan leta hai ki square ka corner (0.14 mm) bhi chalega, to wahi limit har direction me de sakta hai: <b>Position Ø0.28</b>. Ye gol zone square ko poora cover karta hai aur lagbhag <b>57% zyada area</b> deta hai, bina part ke function ko kharab kiye. Matlab kam rejection, aur fitment fir bhi sahi.</p>
+
+<h2>GD&T ke standards</h2>
+<ul>
+<li><b>ASME Y14.5</b> (latest 2018): America aur zyadatar automotive/aerospace customers ise use karte hain.</li>
+<li><b>ISO GPS</b> (jaise ISO 1101): Europe aur kai Indian/European OEM ise follow karte hain.</li>
+</ul>
+<div class="box warn">Dono me symbols kaafi milte-julte hain, lekin kuch rules alag hain. Hamesha drawing ke title block me likha standard aur revision check karo.</div>
+
+<h2>GD&T ke 14 symbols (5 groups)</h2>
+<div class="tw"><table>
+<tr><th>Group</th><th>Symbol</th><th>Kya control karta hai</th><th>Datum chahiye?</th></tr>
+<tr><td rowspan="4"><b>Form</b></td><td>⏤ Straightness</td><td>Line ya axis kitni seedhi hai</td><td>Nahi</td></tr>
+<tr><td>⏥ Flatness</td><td>Surface kitni flat hai</td><td>Nahi</td></tr>
+<tr><td>○ Circularity</td><td>Har cross-section kitna gol hai</td><td>Nahi</td></tr>
+<tr><td>⌭ Cylindricity</td><td>Poora cylinder ek saath kitna gol aur seedha hai</td><td>Nahi</td></tr>
+<tr><td rowspan="3"><b>Orientation</b></td><td>⊥ Perpendicularity</td><td>Datum se 90° kitna sahi hai</td><td>Haan</td></tr>
+<tr><td>∠ Angularity</td><td>Datum se diya gaya angle kitna sahi hai</td><td>Haan</td></tr>
+<tr><td>∥ Parallelism</td><td>Datum ke parallel kitna hai</td><td>Haan</td></tr>
+<tr><td rowspan="3"><b>Location</b></td><td>⌖ Position</td><td>Hole/feature ka centre sahi jagah par hai ya nahi</td><td>Aam taur par haan</td></tr>
+<tr><td>◎ Concentricity</td><td>Do features ka centre ek line par</td><td>Haan</td></tr>
+<tr><td>⌯ Symmetry</td><td>Feature datum ke dono taraf barabar hai</td><td>Haan</td></tr>
+<tr><td rowspan="2"><b>Profile</b></td><td>⌒ Profile of a line</td><td>Curve ka 2D shape</td><td>Ho bhi sakta, nahi bhi</td></tr>
+<tr><td>⌓ Profile of a surface</td><td>Poori surface ka 3D shape</td><td>Ho bhi sakta, nahi bhi</td></tr>
+<tr><td rowspan="2"><b>Runout</b></td><td>↗ Circular runout</td><td>Ghoomte waqt ek section ka wobble</td><td>Haan</td></tr>
+<tr><td>⌰ Total runout</td><td>Ghoomte waqt poori surface ka wobble</td><td>Haan</td></tr>
+</table></div>
+<div class="box warn"><b>Note:</b> ASME Y14.5-2018 me <b>Concentricity aur Symmetry hata diye gaye</b>. Unki jagah aam taur par Position, Runout ya Profile use hota hai. Isliye naye ASME drawings me 12 symbols milenge, purane drawings aur ISO me 14.</div>
+
+<h2>Feature Control Frame kaise padhein?</h2>
+<p>GD&T requirement ek box me likhi hoti hai, jise <b>Feature Control Frame (FCF)</b> kehte hain. Example:</p>
+<div class="formula">| ⌖ | Ø0.2 Ⓜ | A | B | C |</div>
+<ol>
+<li><b>⌖</b>: characteristic, yaani Position.</li>
+<li><b>Ø0.2</b>: tolerance zone 0.2 mm diameter ka gol zone hai. (Ø na ho to zone do parallel lines/planes ke beech hota hai.)</li>
+<li><b>Ⓜ</b>: Maximum Material Condition (MMC) par tolerance lagu hai, yaani bonus tolerance mil sakta hai.</li>
+<li><b>A | B | C</b>: datum ka order. Part ko pehle A par, fir B par, fir C par set karke measure karna hai.</li>
+</ol>
+<p>Ise aise padho: "Is hole ka centre, datum A, B, C ke reference me, 0.2 mm diameter ke gol zone ke andar hona chahiye, aur hole MMC se bada hua to bonus milega."</p>
+
+<h2>Datum A, B, C ka matlab (3-2-1 rule)</h2>
+<p>Datum ek reference hai jahan se measurement shuru hota hai. Part ko fixture ya surface plate par is tarah lock kiya jaata hai:</p>
+<ul>
+<li><b>Primary datum (A)</b>: kam se kam <b>3 points</b> se contact. Part ki sabse badi, stable surface.</li>
+<li><b>Secondary datum (B)</b>: <b>2 points</b> se contact, A ke perpendicular.</li>
+<li><b>Tertiary datum (C)</b>: <b>1 point</b> se contact.</li>
+</ul>
+<p>Isse part ki saari 6 degrees of freedom lock ho jaati hain, aur har inspector, har machine par part ek hi tarah set hota hai. Datum ka order badla to result bhi badal sakta hai, isliye FCF me likha order hi follow karo.</p>
+
+<h2>MMC, LMC aur RFS</h2>
+<div class="tw"><table>
+<tr><th>Term</th><th>Matlab</th><th>Hole ke liye</th><th>Shaft/pin ke liye</th></tr>
+<tr><td><b>MMC</b> Ⓜ (Maximum Material Condition)</td><td>Jab part me sabse zyada material ho</td><td>Sabse chhota hole</td><td>Sabse mota shaft</td></tr>
+<tr><td><b>LMC</b> Ⓛ (Least Material Condition)</td><td>Jab part me sabse kam material ho</td><td>Sabse bada hole</td><td>Sabse patla shaft</td></tr>
+<tr><td><b>RFS</b> (Regardless of Feature Size)</td><td>Size kuch bhi ho, tolerance utna hi rahega</td><td colspan="2">ASME 2009/2018 me koi modifier na ho to default RFS</td></tr>
+</table></div>
+
+<h2>Bonus tolerance: solved example</h2>
+<p>Drawing par hole ka size <b>Ø10.0 – Ø10.2</b> hai aur FCF hai <b>⌖ Ø0.1 Ⓜ A B C</b>.</p>
+<ul>
+<li>Hole ka MMC = sabse chhota size = <b>Ø10.0</b></li>
+<li>Bonus = actual hole size − MMC size</li>
+<li>Allowed position tolerance = given tolerance + bonus</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Actual hole size</th><th>Bonus</th><th>Total allowed position tolerance</th></tr>
+<tr><td>Ø10.00 (MMC)</td><td>0.00</td><td>Ø0.10</td></tr>
+<tr><td>Ø10.05</td><td>0.05</td><td>Ø0.15</td></tr>
+<tr><td>Ø10.12</td><td>0.12</td><td>Ø0.22</td></tr>
+<tr><td>Ø10.20 (LMC)</td><td>0.20</td><td>Ø0.30 (maximum)</td></tr>
+</table></div>
+<p><b>Logic:</b> hole jitna bada hoga, bolt ko utni hi zyada jagah milegi. Isliye centre thoda idhar-udhar ho to bhi assembly ho jaayegi. Yahi bonus hai, jo bina function bigaade rejection kam karta hai.</p>
+
+<h2>Factory example: bracket ke 4 holes</h2>
+<p>Ek sheet-metal bracket me 4 mounting holes hain jo customer ki frame par bolt hote hain. Drawing par likha hai: <b>4× Ø8.5 ±0.1, ⌖ Ø0.25 Ⓜ A B C</b>.</p>
+<ol>
+<li>Bracket ki flat face ko datum A (surface plate/fixture par 3 points), lambi edge ko B aur chhoti edge ko C par set karo.</li>
+<li>CMM se har hole ka actual diameter aur centre ki X, Y location naapo.</li>
+<li>Position nikaalo: <span class="formula" style="display:inline;padding:2px 6px">Position = 2 × √(ΔX² + ΔY²)</span>, jahan ΔX, ΔY nominal se deviation hai.</li>
+<li>Hole size se bonus jodo aur compare karo. Jaise ΔX = 0.08, ΔY = 0.06 → Position = 2 × 0.10 = <b>Ø0.20</b>. Hole Ø8.45 (MMC Ø8.4) → bonus 0.05 → allowed Ø0.30 → <b>OK</b>.</li>
+</ol>
+
+<h2>GD&T inspection kaise hota hai?</h2>
+<ul>
+<li><b>CMM</b>: position, profile, perpendicularity jaise complex characteristics ke liye.</li>
+<li><b>Functional / receiver gauge</b>: MMC wale position ke liye. Gauge me part fit ho gaya to OK, yeh production me fast hai.</li>
+<li><b>Surface plate + dial indicator + height gauge</b>: flatness, parallelism, runout.</li>
+<li><b>V-block / centres + dial</b>: circular aur total runout.</li>
+</ul>
+
+<h2>Aam galtiyan jo nahi karni</h2>
+<ul>
+<li>Datum order ko ignore karke jo surface aasan lage us par set kar dena.</li>
+<li>Flatness ko parallelism samajh lena. Flatness ko datum nahi chahiye, parallelism ko chahiye.</li>
+<li>Ⓜ modifier hone par bhi bonus na lena, ya bina Ⓜ ke bonus le lena.</li>
+<li>ASME aur ISO drawing ke rules mix kar dena.</li>
+</ul>
+
+<a class="go" href="https://www.padhopadaoindia.com/?q=GD%26T">📚 GD&amp;T ke lessons, quiz aur formulas Padhopadao India par kholo →</a>
+<h2>Aksar pooche jaane wale sawaal (FAQ)</h2>
+<details><summary>GD&amp;T ka full form kya hai?</summary><p>GD&amp;T ka full form Geometric Dimensioning and Tolerancing hai. Ye drawing par part ke shape, orientation, location aur runout ki allowed variation batane ki symbolic language hai.</p></details><details><summary>GD&amp;T me kitne symbols hote hain?</summary><p>Traditional roop se 14 geometric characteristics hote hain: Form (4), Orientation (3), Location (3), Profile (2) aur Runout (2). ASME Y14.5-2018 ne Concentricity aur Symmetry hata diye, isliye naye ASME drawings me 12 milte hain.</p></details><details><summary>MMC ka matlab kya hai?</summary><p>MMC (Maximum Material Condition) wo size hai jab part me sabse zyada material ho: hole ke liye sabse chhota size aur shaft ke liye sabse mota size. FCF me Ⓜ ho to MMC se door jaane par bonus tolerance milta hai.</p></details><details><summary>Datum A, B, C kya hote hain?</summary><p>Datum measurement ka reference hai. Primary datum A par part 3 points se, secondary B par 2 points se aur tertiary C par 1 point se lock hota hai, jise 3-2-1 rule kehte hain.</p></details><details><summary>Flatness aur Parallelism me kya fark hai?</summary><p>Flatness sirf surface ki khud ki flatness check karta hai aur use datum nahi chahiye. Parallelism check karta hai ki surface kisi datum ke kitna parallel hai, isliye use datum chahiye.</p></details>
+</article>
+<h2>Ye guides bhi padho</h2>
+<div class="more"><a href="spc.html">SPC<small>SPC kya hai? (Statistical Process Control)</small></a><a href="grr.html">Gauge R&amp;R<small>Gauge R&amp;R (GR&amp;R) kya hai?</small></a><a href="./">Saari Quality Guides<small>GD&T, SPC, GR&R aur aur bhi</small></a></div>
+<a class="go" style="background:#ff0000" href="https://www.youtube.com/@padhopadaoindia">▶ YouTube par video lessons dekho: @padhopadaoindia</a>
+</main>
+<footer>© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="https://www.padhopadaoindia.com/">www.padhopadaoindia.com</a> · Ye learning guide hai; production/acceptance decision ke liye hamesha latest drawing, standard aur customer requirement follow karein.</footer>
+</body>
+</html>

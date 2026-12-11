@@ -513,8 +513,29 @@
     teamPaint();
   }
 
+  /* ---------- SEO guides links + ?q= deep link ---------- */
+  function guidesPaint() {
+    var ft = document.getElementById('ft'); if (!ft || ft.querySelector('.fx-guides')) return;
+    var d = document.createElement('p'); d.className = 'fx-guides';
+    d.innerHTML = '📘 Quality Guides: <a href="/learn/gdt.html">GD&amp;T</a> · <a href="/learn/spc.html">SPC</a> · <a href="/learn/grr.html">Gauge R&amp;R</a> · <a href="/learn/">Sab guides</a>';
+    ft.appendChild(d);
+  }
+  function guidesStart() {
+    var ft = document.getElementById('ft'); if (!ft) return;
+    new MutationObserver(guidesPaint).observe(ft, { childList: true });
+    guidesPaint();
+  }
+  function deepLink() {
+    var q = new URLSearchParams(location.search).get('q');
+    if (!q || typeof S === 'undefined' || typeof render !== 'function') return;
+    S.tab = 10; if (window.__qlAll) window.__qlAll(q); render();
+    try { window.scrollTo(0, 0) } catch (e) { }
+  }
+
   /* ---------- start ---------- */
   function start() {
+    try { deepLink() } catch (e) { }
+    try { guidesStart() } catch (e) { }
     makeChip(); makeNav();
     var tabs = document.getElementById('tabs');
     if (tabs) new MutationObserver(onTabs).observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
