@@ -532,6 +532,15 @@
     try { window.scrollTo(0, 0) } catch (e) { }
   }
 
+  /* ---------- home thought share ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('#hts'); if (!b) return;
+    var q = b.parentNode.querySelector('.quote'); if (!q) return;
+    var txt = q.textContent.trim() + ' — Quality Gyan by Padhopadao India https://www.padhopadaoindia.com/';
+    if (navigator.share) { navigator.share({ text: txt }).catch(function () { }) }
+    else { try { navigator.clipboard.writeText(txt); b.textContent = '✓ Copied' } catch (x) { } }
+  });
+
   /* ---------- start ---------- */
   function start() {
     try { deepLink() } catch (e) { }

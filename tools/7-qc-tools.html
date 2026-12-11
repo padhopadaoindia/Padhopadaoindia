@@ -222,6 +222,7 @@ function addBeginnerGuides(){
  });
 }
 addBeginnerGuides();
+(function(){function go(){var h=location.hash.slice(1),b=document.querySelector('.tab[data-tab="'+h+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center'})}}go();window.addEventListener('hashchange',go)})();
 
 </script>
 </body>

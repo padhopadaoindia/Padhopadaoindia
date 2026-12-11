@@ -203,3 +203,12 @@ body.fx-lock{overflow:hidden}
 }
 @media print{.fx-chip,.fx-home,.fx-nav,.fx-sheet,.fx-ov,.fx-toast,.fx-float,.fx-cv{display:none!important}}
 .fx-guides{margin:8px 0 0;font-size:13px}.fx-guides a{color:inherit;text-decoration:underline}
+
+.qtl-hero{background:linear-gradient(120deg,#eff6ff,#f0fdf4)}
+.qtl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:12px 0}
+.qtl-card{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid rgba(15,27,45,.12);border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.qtl-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(15,27,45,.1)}
+.qtl-card span{font-size:26px}.qtl-card small{color:#2f8a1f;font-weight:700}
+.qtl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.qtl-chips a{padding:7px 12px;border-radius:999px;background:#eef4ff;color:#1d4ed8;font-weight:700;text-decoration:none;font-size:14px}
+a.btn{display:inline-block;text-decoration:none}
