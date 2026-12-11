@@ -1902,7 +1902,7 @@ var INS=[
 /* ===== Instruments tab UI ===== */
 var INQ='',INC=-1,INM=false;
 var INCALC=[{n:'Vernier caliper / height gauge',a:'Value of 1 main scale division (mm)',b:'Number of vernier divisions',ea:1,eb:50,u:'mm'},{n:'Micrometer',a:'Screw pitch (mm)',b:'Number of thimble divisions',ea:0.5,eb:50,u:'mm'},{n:'Dial indicator / pressure gauge',a:'Value of one revolution or full range',b:'Number of divisions',ea:1,eb:100,u:''}];
-Object.assign(U,{tl:U.tl});U.tl[16]=['🔧 Naap-tol','🔧 माप-तोल','🔧 Measure'];U.tl[19]=['🎬 Videos','🎬 वीडियो','🎬 Videos'];U.tl[18]=['🏆 Mock Tests','🏆 मॉक टेस्ट','🏆 Mock Tests'];
+Object.assign(U,{tl:U.tl});U.tl[16]=['🔧 Instrument Study','🔧 इंस्ट्रूमेंट स्टडी','🔧 Instrument Study'];U.tl[19]=['🎬 Videos','🎬 वीडियो','🎬 Videos'];U.tl[18]=['🏆 Mock Tests','🏆 मॉक टेस्ट','🏆 Mock Tests'];
 function inCalc(){var t=INCALC[+document.getElementById('inCt').value],a=parseFloat(document.getElementById('inCa').value),b=parseFloat(document.getElementById('inCb').value),o=document.getElementById('inCo');
  document.getElementById('inCal').textContent=t.a;document.getElementById('inCbl').textContent=t.b;
  if(!(a>0)||!(b>0)){o.innerHTML='Enter both values to see the least count.';return}
@@ -3085,7 +3085,7 @@ window.addEventListener('message',function(e){var f=document.getElementById('mfg
 render();
 })();
 </script>
-<link rel="stylesheet" href="ppi-fun.css?v=8">
-<script src="ppi-fun.js?v=8"></script>
+<link rel="stylesheet" href="ppi-fun.css?v=9">
+<script src="ppi-fun.js?v=9"></script>
 </body>
 </html>
