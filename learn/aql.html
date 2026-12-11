@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AQL Sampling kya hai? Sample Size Table, Ac/Re aur Example – Aasan Hinglish Guide | Padhopadao India</title>
+<meta name="description" content="AQL (Acceptance Quality Limit) sampling aasan Hinglish me: ISO 2859-1 / ANSI Z1.4, inspection level, sample size code letter, Ac/Re ka matlab, solved example, normal-tightened-reduced aur aam galatfahmi.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/learn/aql.html">
+<link rel="icon" href="https://www.padhopadaoindia.com/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.padhopadaoindia.com/favicon-192x192.png">
+<link rel="apple-touch-icon" href="https://www.padhopadaoindia.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Padhopadao India">
+<meta property="og:title" content="AQL Sampling kya hai? – Sample Size aur Accept/Reject Aasan Hinglish Me">
+<meta property="og:description" content="AQL (Acceptance Quality Limit) sampling aasan Hinglish me: ISO 2859-1 / ANSI Z1.4, inspection level, sample size code letter, Ac/Re ka matlab, solved example, normal-tightened-reduced aur aam galatfahmi.">
+<meta property="og:url" content="https://www.padhopadaoindia.com/learn/aql.html">
+<meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
+<link rel="stylesheet" href="learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.padhopadaoindia.com/#org", "name": "Padhopadao India", "url": "https://www.padhopadaoindia.com/", "logo": "https://www.padhopadaoindia.com/logo.png"}, {"@type": "Article", "headline": "AQL Sampling kya hai? – Sample Size aur Accept/Reject Aasan Hinglish Me", "description": "AQL (Acceptance Quality Limit) sampling aasan Hinglish me: ISO 2859-1 / ANSI Z1.4, inspection level, sample size code letter, Ac/Re ka matlab, solved example, normal-tightened-reduced aur aam galatfahmi.", "inLanguage": "hi-Latn", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://www.padhopadaoindia.com/learn/aql.html", "image": "https://www.padhopadaoindia.com/logo.png", "author": {"@type": "Person", "name": "Ajay Yadav", "url": "https://www.padhopadaoindia.com/"}, "publisher": {"@id": "https://www.padhopadaoindia.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Padhopadao India", "item": "https://www.padhopadaoindia.com/"}, {"@type": "ListItem", "position": 2, "name": "Quality Guides", "item": "https://www.padhopadaoindia.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "AQL", "item": "https://www.padhopadaoindia.com/learn/aql.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AQL ka full form kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "AQL ka full form Acceptance Quality Limit hai (purane standards me Acceptable Quality Level). Ye sampling inspection me lot accept/reject karne ka basis hai."}}, {"@type": "Question", "name": "AQL sample size kaise nikalte hain?", "acceptedAnswer": {"@type": "Answer", "text": "Pehle lot size aur inspection level (aam taur par General II) se sample size code letter nikalte hain, fir sampling table se us letter ka sample size aur AQL ke hisaab se Ac/Re number."}}, {"@type": "Question", "name": "1000 ke lot me AQL 1.0 par kitne sample check karne hain?", "acceptedAnswer": {"@type": "Answer", "text": "General Level II, single normal sampling me lot 1000 ka code letter J hai, sample size 80, aur AQL 1.0 par Ac 2, Re 3."}}, {"@type": "Question", "name": "Ac aur Re ka matlab kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ac (accept number): sample me itne ya kam defective par lot accept. Re (reject number): itne ya zyada defective par lot reject."}}, {"@type": "Question", "name": "Kya AQL 1.0 ka matlab 1% defect allowed hai?", "acceptedAnswer": {"@type": "Answer", "text": "Nahi. AQL wo quality level hai jis par sampling plan lot ko zyadatar accept karega. Ye defect ki permission nahi hai, aur zero-defect requirement wale parts ke liye c=0 ya 100% inspection use hota hai."}}]}]}</script>
+</head>
+<body>
+<div class="top"><div class="in"><a href="https://www.padhopadaoindia.com/"><img src="../favicon-96x96.png" alt="Padhopadao India logo" width="42" height="42"></a><a class="brand" href="https://www.padhopadaoindia.com/">Padhopadao India<small>Quality Gyan · Learn, Grow, and Succeed</small></a><a class="cta" href="https://www.padhopadaoindia.com/">Website kholo</a></div></div>
+<main>
+<nav class="crumb"><a href="https://www.padhopadaoindia.com/">Home</a> › <a href="./">Quality Guides</a> › AQL</nav>
+<article>
+<h1>AQL Sampling kya hai? – Sample Size aur Accept/Reject Aasan Hinglish Me</h1>
+<p class="meta">Likha: Ajay Yadav, Padhopadao India · Updated: 11 Dec 2026</p>
+<p class="lead">1000 parts ka lot aaya. Saare check karne ka time nahi. Kitne parts check karein aur kitne defect par lot reject karein? AQL sampling isi ka standard jawab hai.</p>
+<div class="box ans"><b>Short answer</b>AQL (Acceptance Quality Limit) ek sampling inspection system hai (ISO 2859-1 / ANSI/ASQ Z1.4) jisme lot size aur inspection level se <b>sample size</b> tay hota hai, aur AQL value se <b>Ac (accept number)</b> aur <b>Re (reject number)</b>. Sample me defectives Ac ya kam hon to lot accept, Re ya zyada hon to reject.</div>
+
+<h2>AQL ke main terms</h2>
+<ul>
+<li><b>Lot size (N):</b> kitne parts ka lot hai.</li>
+<li><b>Inspection level:</b> General I, II, III (II sabse common/default) aur Special S-1 se S-4 (destructive/mehenge tests ke liye chhota sample).</li>
+<li><b>Sample size code letter:</b> lot size + level se milta hai.</li>
+<li><b>AQL:</b> jaise 0.65, 1.0, 2.5, 4.0 (percent defective ya defects per 100 units).</li>
+<li><b>Ac / Re:</b> accept number aur reject number.</li>
+</ul>
+
+<h2>Step-by-step solved example</h2>
+<p>Lot size <b>1000</b>, General Inspection Level <b>II</b>, single sampling, normal inspection, <b>AQL 1.0</b>.</p>
+<ol>
+<li>Table 1 (sample size code letters): lot 501–1200, Level II → code letter <b>J</b>.</li>
+<li>Table 2-A (single sampling, normal): code J → sample size <b>80</b>.</li>
+<li>AQL 1.0 column me J ki row → <b>Ac = 2, Re = 3</b>.</li>
+</ol>
+<div class="formula">80 parts random check karo:
+  0, 1 ya 2 defective → Lot ACCEPT
+  3 ya zyada defective → Lot REJECT</div>
+<p>Isi sample size 80 par AQL 2.5 ho to Ac 5 / Re 6, aur AQL 0.65 ho to Ac 1 / Re 2.</p>
+<div class="box warn">Ye numbers ISO 2859-1 / Z1.4 ki tables se hain. Apne kaam ke liye hamesha official table aur customer ka agreed plan dekho, kyunki kai jagah table me arrow aata hai jo doosre sample size par le jaata hai.</div>
+
+<h2>Normal, Tightened aur Reduced inspection</h2>
+<ul>
+<li><b>Normal:</b> shuruaat yahin se.</li>
+<li><b>Tightened:</b> lagatar 5 lots me se 2 reject hon to; Ac kam ho jaata hai.</li>
+<li><b>Reduced:</b> lambe samay tak achhi quality aur stable production ho, aur responsible authority approve kare; sample chhota.</li>
+</ul>
+<p>Switching rules ki poori shartein standard me di hain.</p>
+
+<h2>AQL ki sabse badi galatfahmi</h2>
+<p>AQL 1.0 ka matlab ye <b>nahi</b> ki "1% defective parts allowed hain". AQL wo quality level hai jis par lot <b>zyadatar</b> accept ho jaayega. Is level ke lot bhi kabhi reject ho sakte hain, aur kharab lot bhi kabhi accept ho sakta hai (sampling risk). Isliye automotive aur safety parts me aksar <b>zero-defect (c = 0)</b> sampling ya 100% / automatic inspection maangi jaati hai.</p>
+
+<h2>Defect classes aur typical AQL</h2>
+<div class="tw"><table>
+<tr><th>Class</th><th>Matlab</th><th>Typical AQL (consumer goods me common)</th></tr>
+<tr><td>Critical</td><td>Safety ya law ka issue</td><td>0 (koi defect allowed nahi)</td></tr>
+<tr><td>Major</td><td>Function ya use me problem</td><td>1.0 – 2.5</td></tr>
+<tr><td>Minor</td><td>Chhota cosmetic issue</td><td>2.5 – 4.0</td></tr>
+</table></div>
+<p>Asli value hamesha buyer–supplier agreement me tay hoti hai.</p>
+
+<a class="go" href="https://www.padhopadaoindia.com/?q=AQL">📚 AQL ke lessons, quiz aur formulas Padhopadao India par kholo →</a>
+<h2>Aksar pooche jaane wale sawaal (FAQ)</h2>
+<details><summary>AQL ka full form kya hai?</summary><p>AQL ka full form Acceptance Quality Limit hai (purane standards me Acceptable Quality Level). Ye sampling inspection me lot accept/reject karne ka basis hai.</p></details><details><summary>AQL sample size kaise nikalte hain?</summary><p>Pehle lot size aur inspection level (aam taur par General II) se sample size code letter nikalte hain, fir sampling table se us letter ka sample size aur AQL ke hisaab se Ac/Re number.</p></details><details><summary>1000 ke lot me AQL 1.0 par kitne sample check karne hain?</summary><p>General Level II, single normal sampling me lot 1000 ka code letter J hai, sample size 80, aur AQL 1.0 par Ac 2, Re 3.</p></details><details><summary>Ac aur Re ka matlab kya hai?</summary><p>Ac (accept number): sample me itne ya kam defective par lot accept. Re (reject number): itne ya zyada defective par lot reject.</p></details><details><summary>Kya AQL 1.0 ka matlab 1% defect allowed hai?</summary><p>Nahi. AQL wo quality level hai jis par sampling plan lot ko zyadatar accept karega. Ye defect ki permission nahi hai, aur zero-defect requirement wale parts ke liye c=0 ya 100% inspection use hota hai.</p></details>
+</article>
+<h2>Ye guides bhi padho</h2>
+<div class="more"><a href="7-qc-tools.html">7 QC Tools<small>7 QC Tools kya hain?</small></a><a href="spc.html">SPC<small>SPC kya hai? (Statistical Process Control)</small></a><a href="./">Saari Quality Guides<small>GD&T, SPC, GR&R, FMEA, PPAP, APQP, Cpk, 8D, AQL…</small></a></div>
+<a class="go" style="background:#ff0000" href="https://www.youtube.com/@padhopadaoindia">▶ YouTube par video lessons dekho: @padhopadaoindia</a>
+</main>
+<footer>© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="https://www.padhopadaoindia.com/">www.padhopadaoindia.com</a> · Ye learning guide hai; production/acceptance decision ke liye hamesha latest drawing, standard aur customer requirement follow karein.</footer>
+</body>
+</html>

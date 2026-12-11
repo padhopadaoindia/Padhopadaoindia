@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMEA kya hai? DFMEA, PFMEA, RPN aur Action Priority (AIAG-VDA 7 Steps) – Aasan Hinglish Guide | Padhopadao India</title>
+<meta name="description" content="FMEA (Failure Mode and Effects Analysis) aasan Hinglish me: DFMEA vs PFMEA, AIAG-VDA ke 7 steps, Severity-Occurrence-Detection, RPN vs Action Priority, aur shop-floor ka solved PFMEA example.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/learn/fmea.html">
+<link rel="icon" href="https://www.padhopadaoindia.com/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.padhopadaoindia.com/favicon-192x192.png">
+<link rel="apple-touch-icon" href="https://www.padhopadaoindia.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Padhopadao India">
+<meta property="og:title" content="FMEA kya hai? (Failure Mode and Effects Analysis) – DFMEA, PFMEA aur RPN Aasan Hinglish Me">
+<meta property="og:description" content="FMEA (Failure Mode and Effects Analysis) aasan Hinglish me: DFMEA vs PFMEA, AIAG-VDA ke 7 steps, Severity-Occurrence-Detection, RPN vs Action Priority, aur shop-floor ka solved PFMEA example.">
+<meta property="og:url" content="https://www.padhopadaoindia.com/learn/fmea.html">
+<meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
+<link rel="stylesheet" href="learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.padhopadaoindia.com/#org", "name": "Padhopadao India", "url": "https://www.padhopadaoindia.com/", "logo": "https://www.padhopadaoindia.com/logo.png"}, {"@type": "Article", "headline": "FMEA kya hai? (Failure Mode and Effects Analysis) – DFMEA, PFMEA aur RPN Aasan Hinglish Me", "description": "FMEA (Failure Mode and Effects Analysis) aasan Hinglish me: DFMEA vs PFMEA, AIAG-VDA ke 7 steps, Severity-Occurrence-Detection, RPN vs Action Priority, aur shop-floor ka solved PFMEA example.", "inLanguage": "hi-Latn", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://www.padhopadaoindia.com/learn/fmea.html", "image": "https://www.padhopadaoindia.com/logo.png", "author": {"@type": "Person", "name": "Ajay Yadav", "url": "https://www.padhopadaoindia.com/"}, "publisher": {"@id": "https://www.padhopadaoindia.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Padhopadao India", "item": "https://www.padhopadaoindia.com/"}, {"@type": "ListItem", "position": 2, "name": "Quality Guides", "item": "https://www.padhopadaoindia.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "FMEA", "item": "https://www.padhopadaoindia.com/learn/fmea.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "FMEA ka full form kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "FMEA ka full form Failure Mode and Effects Analysis hai. Ye ek risk analysis method hai jo failure hone se pehle uske effect, cause aur control ko analyse karta hai."}}, {"@type": "Question", "name": "DFMEA aur PFMEA me kya fark hai?", "acceptedAnswer": {"@type": "Answer", "text": "DFMEA product design ki kamzoriyon ko dekhta hai, jabki PFMEA manufacturing ya assembly process ki galtiyon ko dekhta hai."}}, {"@type": "Question", "name": "RPN kaise nikalte hain?", "acceptedAnswer": {"@type": "Answer", "text": "RPN = Severity × Occurrence × Detection. Har rating 1 se 10 hoti hai, isliye RPN 1 se 1000 tak aata hai."}}, {"@type": "Question", "name": "AIAG-VDA FMEA me RPN kyun hataya gaya?", "acceptedAnswer": {"@type": "Answer", "text": "Kyunki RPN me S, O, D ko barabar wazan milta hai, aur high severity wale risk kam RPN ke saath chhoot sakte the. Action Priority (High/Medium/Low) Severity ko sabse zyada importance deta hai."}}, {"@type": "Question", "name": "AIAG-VDA FMEA ke 7 steps kaun se hain?", "acceptedAnswer": {"@type": "Answer", "text": "Planning & Preparation, Structure Analysis, Function Analysis, Failure Analysis, Risk Analysis, Optimization aur Results Documentation."}}]}]}</script>
+</head>
+<body>
+<div class="top"><div class="in"><a href="https://www.padhopadaoindia.com/"><img src="../favicon-96x96.png" alt="Padhopadao India logo" width="42" height="42"></a><a class="brand" href="https://www.padhopadaoindia.com/">Padhopadao India<small>Quality Gyan · Learn, Grow, and Succeed</small></a><a class="cta" href="https://www.padhopadaoindia.com/">Website kholo</a></div></div>
+<main>
+<nav class="crumb"><a href="https://www.padhopadaoindia.com/">Home</a> › <a href="./">Quality Guides</a> › FMEA</nav>
+<article>
+<h1>FMEA kya hai? (Failure Mode and Effects Analysis) – DFMEA, PFMEA aur RPN Aasan Hinglish Me</h1>
+<p class="meta">Likha: Ajay Yadav, Padhopadao India · Updated: 11 Dec 2026</p>
+<p class="lead">Problem aane ke baad 8D karna mehenga padta hai. FMEA ka idea hai ki problem aane se <b>pehle</b> socho: kya galat ho sakta hai, uska asar kya hoga, aur use kaise rokein.</p>
+<div class="box ans"><b>Short answer</b>FMEA ek structured risk analysis hai jisme team har function ya process step ke liye sambhavit <b>failure mode</b>, uska <b>effect</b> aur <b>cause</b> likhti hai, fir Severity, Occurrence aur Detection se risk rate karke sabse bade risk par pehle action leti hai.</div>
+
+<h2>FMEA ke type</h2>
+<div class="tw"><table>
+<tr><th>Type</th><th>Kab</th><th>Focus</th></tr>
+<tr><td><b>DFMEA</b> (Design)</td><td>Product design ke time</td><td>Design ki kamzori: galat material, galat dimension, kam strength</td></tr>
+<tr><td><b>PFMEA</b> (Process)</td><td>Manufacturing process plan karte waqt</td><td>Process ki galti: galat setting, tool wear, missing operation</td></tr>
+<tr><td><b>FMEA-MSR</b></td><td>Electronics/system me jab product khud fault detect karta hai</td><td>Monitoring and System Response (AIAG-VDA me naya)</td></tr>
+</table></div>
+
+<h2>Teen main sawaal: Failure Mode, Effect, Cause</h2>
+<ul>
+<li><b>Failure mode</b>: kya galat ho sakta hai? (Shaft diameter undersize)</li>
+<li><b>Effect</b>: customer/next process par asar? (Bearing loose fit, noise, field failure)</li>
+<li><b>Cause</b>: kyun hoga? (Tool wear, galat offset)</li>
+</ul>
+<div class="box warn">Aam galti: effect ko failure mode likh dena, ya "operator error" ko cause likh kar chhod dena. Cause aisa likho jis par action liya ja sake.</div>
+
+<h2>AIAG-VDA FMEA ke 7 steps (2019 handbook)</h2>
+<ol>
+<li><b>Planning & Preparation</b>: scope, team, timeline (5T: InTent, Timing, Team, Tasks, Tools).</li>
+<li><b>Structure Analysis</b>: system/process ko elements me todna (process item → step → 4M work element).</li>
+<li><b>Function Analysis</b>: har element kya karta hai aur requirement kya hai.</li>
+<li><b>Failure Analysis</b>: failure chain banana: Effect ← Failure Mode ← Cause.</li>
+<li><b>Risk Analysis</b>: current prevention aur detection controls likhna, S-O-D rating dena.</li>
+<li><b>Optimization</b>: actions, owner, target date, aur action ke baad nayi rating.</li>
+<li><b>Results Documentation</b>: report aur communication.</li>
+</ol>
+
+<h2>Severity, Occurrence, Detection (1 se 10)</h2>
+<div class="tw"><table>
+<tr><th>Rating</th><th>Kya batata hai</th><th>High (9–10) ka matlab</th></tr>
+<tr><td><b>S</b> Severity</td><td>Effect kitna gambhir hai</td><td>Safety ya law/regulation ka issue</td></tr>
+<tr><td><b>O</b> Occurrence</td><td>Cause kitni baar ho sakta hai (prevention control ke saath)</td><td>Bahut zyada, almost har baar</td></tr>
+<tr><td><b>D</b> Detection</td><td>Current control se problem ship hone se pehle pakdi jaayegi ya nahi</td><td>Pakdi nahi ja sakti</td></tr>
+</table></div>
+<p>Detection me rating <b>ulti</b> hai: 1 matlab pakka pakdi jaayegi (jaise error-proofing), 10 matlab koi detection nahi.</p>
+
+<h2>RPN vs Action Priority (AP)</h2>
+<div class="formula">RPN = S × O × D      (range 1 se 1000)</div>
+<p>Purane AIAG 4th edition me RPN se priority tay hoti thi. Problem: S=10, O=2, D=2 ka RPN 40 aata hai jo kam lagta hai, jabki safety ka risk hai. Isliye <b>AIAG-VDA (2019)</b> ne RPN ki jagah <b>Action Priority: High / Medium / Low</b> table diya, jisme Severity ko sabse zyada wazan milta hai, fir Occurrence, fir Detection.</p>
+<div class="box warn">Kaun sa method use karna hai, ye customer requirement se tay hota hai. Kai companies abhi bhi RPN use karti hain, jabki naye automotive programs me AP maanga jaata hai. AP ki exact value hamesha official AP table se dekho.</div>
+
+<h2>Solved PFMEA example</h2>
+<div class="tw"><table>
+<tr><th>Process step</th><th>Failure mode</th><th>Effect</th><th>S</th><th>Cause</th><th>Prevention</th><th>O</th><th>Detection</th><th>D</th><th>RPN</th></tr>
+<tr><td>OP20 CNC turning Ø25 h7</td><td>Diameter undersize</td><td>Bearing loose fit, noise</td><td>7</td><td>Insert wear</td><td>Tool change har 500 parts</td><td>4</td><td>Har 50 parts par snap gauge</td><td>5</td><td>140</td></tr>
+</table></div>
+<p><b>Action:</b> in-process gauging with auto-offset lagaya → Detection 5 se 2, aur tool life counter se Occurrence 4 se 3. Naya RPN = 7 × 3 × 2 = <b>42</b>. Severity tab tak nahi ghatti jab tak design nahi badalta.</p>
+
+<h2>FMEA ka Control Plan se link</h2>
+<p>Process Flow Diagram → PFMEA → Control Plan ek hi chain hai. PFMEA me jo prevention aur detection control likha, wahi Control Plan me sample size, frequency aur reaction plan ke saath aana chahiye. Koi customer complaint aaye to PFMEA update karna 8D ke D7 ka hissa hai.</p>
+
+<a class="go" href="https://www.padhopadaoindia.com/?q=FMEA">📚 FMEA ke lessons, quiz aur formulas Padhopadao India par kholo →</a>
+<h2>Aksar pooche jaane wale sawaal (FAQ)</h2>
+<details><summary>FMEA ka full form kya hai?</summary><p>FMEA ka full form Failure Mode and Effects Analysis hai. Ye ek risk analysis method hai jo failure hone se pehle uske effect, cause aur control ko analyse karta hai.</p></details><details><summary>DFMEA aur PFMEA me kya fark hai?</summary><p>DFMEA product design ki kamzoriyon ko dekhta hai, jabki PFMEA manufacturing ya assembly process ki galtiyon ko dekhta hai.</p></details><details><summary>RPN kaise nikalte hain?</summary><p>RPN = Severity × Occurrence × Detection. Har rating 1 se 10 hoti hai, isliye RPN 1 se 1000 tak aata hai.</p></details><details><summary>AIAG-VDA FMEA me RPN kyun hataya gaya?</summary><p>Kyunki RPN me S, O, D ko barabar wazan milta hai, aur high severity wale risk kam RPN ke saath chhoot sakte the. Action Priority (High/Medium/Low) Severity ko sabse zyada importance deta hai.</p></details><details><summary>AIAG-VDA FMEA ke 7 steps kaun se hain?</summary><p>Planning &amp; Preparation, Structure Analysis, Function Analysis, Failure Analysis, Risk Analysis, Optimization aur Results Documentation.</p></details>
+</article>
+<h2>Ye guides bhi padho</h2>
+<div class="more"><a href="control-plan.html">Control Plan<small>Control Plan kya hai?</small></a><a href="8d.html">8D<small>8D Problem Solving kya hai?</small></a><a href="./">Saari Quality Guides<small>GD&T, SPC, GR&R, FMEA, PPAP, APQP, Cpk, 8D, AQL…</small></a></div>
+<a class="go" style="background:#ff0000" href="https://www.youtube.com/@padhopadaoindia">▶ YouTube par video lessons dekho: @padhopadaoindia</a>
+</main>
+<footer>© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="https://www.padhopadaoindia.com/">www.padhopadaoindia.com</a> · Ye learning guide hai; production/acceptance decision ke liye hamesha latest drawing, standard aur customer requirement follow karein.</footer>
+</body>
+</html>

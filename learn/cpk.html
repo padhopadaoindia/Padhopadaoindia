@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cp, Cpk, Pp, Ppk kya hai? Formula, Fark aur Solved Example – Aasan Hinglish Guide | Padhopadao India</title>
+<meta name="description" content="Cp Cpk Pp Ppk aasan Hinglish me: process capability formula, within vs overall sigma, Cpk aur Ppk me fark, solved example, Cpk se PPM (defects) table aur Cpk badhane ke tareeke.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/learn/cpk.html">
+<link rel="icon" href="https://www.padhopadaoindia.com/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.padhopadaoindia.com/favicon-192x192.png">
+<link rel="apple-touch-icon" href="https://www.padhopadaoindia.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Padhopadao India">
+<meta property="og:title" content="Cp, Cpk, Pp aur Ppk kya hai? – Process Capability Aasan Hinglish Me">
+<meta property="og:description" content="Cp Cpk Pp Ppk aasan Hinglish me: process capability formula, within vs overall sigma, Cpk aur Ppk me fark, solved example, Cpk se PPM (defects) table aur Cpk badhane ke tareeke.">
+<meta property="og:url" content="https://www.padhopadaoindia.com/learn/cpk.html">
+<meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
+<link rel="stylesheet" href="learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.padhopadaoindia.com/#org", "name": "Padhopadao India", "url": "https://www.padhopadaoindia.com/", "logo": "https://www.padhopadaoindia.com/logo.png"}, {"@type": "Article", "headline": "Cp, Cpk, Pp aur Ppk kya hai? – Process Capability Aasan Hinglish Me", "description": "Cp Cpk Pp Ppk aasan Hinglish me: process capability formula, within vs overall sigma, Cpk aur Ppk me fark, solved example, Cpk se PPM (defects) table aur Cpk badhane ke tareeke.", "inLanguage": "hi-Latn", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://www.padhopadaoindia.com/learn/cpk.html", "image": "https://www.padhopadaoindia.com/logo.png", "author": {"@type": "Person", "name": "Ajay Yadav", "url": "https://www.padhopadaoindia.com/"}, "publisher": {"@id": "https://www.padhopadaoindia.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Padhopadao India", "item": "https://www.padhopadaoindia.com/"}, {"@type": "ListItem", "position": 2, "name": "Quality Guides", "item": "https://www.padhopadaoindia.com/learn/"}, {"@type": "ListItem", "position": 3, "name": "Cpk", "item": "https://www.padhopadaoindia.com/learn/cpk.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cp aur Cpk me kya fark hai?", "acceptedAnswer": {"@type": "Answer", "text": "Cp sirf process ka spread tolerance se compare karta hai, chahe process center par ho ya nahi. Cpk process ke mean ki position bhi dekhta hai, isliye off-center process me Cpk Cp se kam aata hai."}}, {"@type": "Question", "name": "Cpk aur Ppk me kya fark hai?", "acceptedAnswer": {"@type": "Answer", "text": "Cpk within (short-term) sigma use karta hai jo aam taur par R-bar/d2 se nikalta hai. Ppk overall (long-term) sigma use karta hai jo saare data ka standard deviation hai. Ppk me subgroups ke beech ka shift bhi shamil hota hai."}}, {"@type": "Question", "name": "Cpk 1.33 ka matlab kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Cpk 1.33 ka matlab hai ki process mean aur najdeeki spec limit ke beech 4 sigma ki doori hai. Centered normal process ke liye ye lagbhag 63 PPM defects ke barabar hai."}}, {"@type": "Question", "name": "Cpk negative kab aata hai?", "acceptedAnswer": {"@type": "Answer", "text": "Jab process ka mean khud spec limit ke bahar ho, tab Cpk negative aata hai. Iska matlab adhe se zyada parts reject ho rahe hain."}}, {"@type": "Question", "name": "Cpk kitna hona chahiye?", "acceptedAnswer": {"@type": "Answer", "text": "Automotive me aam taur par ongoing process ke liye Cpk 1.33 ya zyada aur naye process (PPAP) ke liye Ppk 1.67 ya zyada maanga jaata hai. Asli requirement customer se confirm karo."}}]}]}</script>
+</head>
+<body>
+<div class="top"><div class="in"><a href="https://www.padhopadaoindia.com/"><img src="../favicon-96x96.png" alt="Padhopadao India logo" width="42" height="42"></a><a class="brand" href="https://www.padhopadaoindia.com/">Padhopadao India<small>Quality Gyan · Learn, Grow, and Succeed</small></a><a class="cta" href="https://www.padhopadaoindia.com/">Website kholo</a></div></div>
+<main>
+<nav class="crumb"><a href="https://www.padhopadaoindia.com/">Home</a> › <a href="./">Quality Guides</a> › Cpk</nav>
+<article>
+<h1>Cp, Cpk, Pp aur Ppk kya hai? – Process Capability Aasan Hinglish Me</h1>
+<p class="meta">Likha: Ajay Yadav, Padhopadao India · Updated: 11 Dec 2026</p>
+<p class="lead">Customer ne pucha "Cpk kitna hai?" aur aapne Excel se number nikaal diya. Lekin kya wo Cpk tha ya Ppk? Is guide me formula ke saath dono ka fark ek hi example se samjhenge.</p>
+<div class="box ans"><b>Short answer</b>Process capability batati hai ki process ka natural variation drawing ki tolerance ke andar kitni aasani se fit hota hai. <b>Cp/Pp</b> sirf spread compare karte hain, aur <b>Cpk/Ppk</b> spread ke saath process ka center bhi dekhte hain. Cp/Cpk short-term (within) sigma se, aur Pp/Ppk overall sigma se nikalte hain.</div>
+
+<h2>Char indices ek nazar me</h2>
+<div class="tw"><table>
+<tr><th></th><th>Center ko ignore karta hai</th><th>Center ko dekhta hai</th></tr>
+<tr><td><b>Within σ</b> (short-term, σ = R̄/d₂)</td><td>Cp</td><td>Cpk</td></tr>
+<tr><td><b>Overall σ</b> (long-term, sample standard deviation s)</td><td>Pp</td><td>Ppk</td></tr>
+</table></div>
+<div class="formula">Cp  = (USL − LSL) / 6σ_within
+Cpk = min( (USL − X̄) / 3σ_within , (X̄ − LSL) / 3σ_within )
+
+Pp  = (USL − LSL) / 6σ_overall
+Ppk = min( (USL − X̄) / 3σ_overall , (X̄ − LSL) / 3σ_overall )</div>
+
+<h2>Solved example: Cpk aur Ppk ek hi data se</h2>
+<p>Spec: <b>10.00 ± 0.15 mm</b> (USL 10.15, LSL 9.85). Subgroup n = 5, 25 subgroups.</p>
+<ul>
+<li>X̄ = 10.03, R̄ = 0.070 → σ_within = R̄/d₂ = 0.070/2.326 = <b>0.0301</b></li>
+<li>Saare 125 readings ka standard deviation → σ_overall = <b>0.0400</b></li>
+</ul>
+<div class="formula">Cp  = 0.30 / (6 × 0.0301) = 1.66
+Cpk = min( 0.12/0.0903 , 0.18/0.0903 ) = min(1.33, 1.99) = 1.33
+
+Pp  = 0.30 / (6 × 0.0400) = 1.25
+Ppk = min( 0.12/0.120 , 0.18/0.120 )   = min(1.00, 1.50) = 1.00</div>
+<p><b>Matlab:</b> subgroup ke andar process achha hai (Cpk 1.33), lekin subgroups ke beech shift ho raha hai (Ppk sirf 1.00). Yaani shift change, tool change ya material lot ke saath mean hil raha hai. Control chart dekho aur special causes hatao.</p>
+
+<h2>Cpk ka matlab defects me (approx.)</h2>
+<div class="tw"><table>
+<tr><th>Cpk (centered process)</th><th>Sigma level (short-term)</th><th>Spec ke bahar (PPM, dono side)</th></tr>
+<tr><td>1.00</td><td>3σ</td><td>≈ 2,700</td></tr>
+<tr><td>1.33</td><td>4σ</td><td>≈ 63</td></tr>
+<tr><td>1.67</td><td>5σ</td><td>≈ 0.6</td></tr>
+<tr><td>2.00</td><td>6σ</td><td>≈ 0.002</td></tr>
+</table></div>
+<p>Ye values tabhi sahi hain jab data normal ho aur process stable ho.</p>
+
+<h2>Cpk calculate karne se pehle check karo</h2>
+<ol>
+<li><b>Process stable hai?</b> Control chart me out-of-control points na hon. Unstable process ka Cpk sirf ek number hai, prediction nahi.</li>
+<li><b>Data normal hai?</b> Histogram/normality test dekho. Flatness, runout jaise one-sided characteristics aksar normal nahi hote.</li>
+<li><b>Gauge theek hai?</b> GR&R zyada ho to Cpk kam dikhega.</li>
+<li><b>Enough data:</b> aam taur par 25 subgroups (≈100+ readings).</li>
+</ol>
+
+<h2>Cpk kaise badhayein?</h2>
+<ul>
+<li><b>Cp achha, Cpk kam</b> → process off-center hai. Offset/setting se mean ko nominal par lao. Sabse sasta fix.</li>
+<li><b>Cp hi kam</b> → variation zyada hai. Machine condition, fixture, tool, material aur method par kaam karo (fishbone, DOE).</li>
+<li><b>Cpk achha, Ppk kam</b> → long-term shift hai. Setup, tool change aur lot-to-lot variation control karo.</li>
+</ul>
+
+<a class="go" href="https://www.padhopadaoindia.com/?q=Cpk">📚 Cpk ke lessons, quiz aur formulas Padhopadao India par kholo →</a>
+<h2>Aksar pooche jaane wale sawaal (FAQ)</h2>
+<details><summary>Cp aur Cpk me kya fark hai?</summary><p>Cp sirf process ka spread tolerance se compare karta hai, chahe process center par ho ya nahi. Cpk process ke mean ki position bhi dekhta hai, isliye off-center process me Cpk Cp se kam aata hai.</p></details><details><summary>Cpk aur Ppk me kya fark hai?</summary><p>Cpk within (short-term) sigma use karta hai jo aam taur par R-bar/d2 se nikalta hai. Ppk overall (long-term) sigma use karta hai jo saare data ka standard deviation hai. Ppk me subgroups ke beech ka shift bhi shamil hota hai.</p></details><details><summary>Cpk 1.33 ka matlab kya hai?</summary><p>Cpk 1.33 ka matlab hai ki process mean aur najdeeki spec limit ke beech 4 sigma ki doori hai. Centered normal process ke liye ye lagbhag 63 PPM defects ke barabar hai.</p></details><details><summary>Cpk negative kab aata hai?</summary><p>Jab process ka mean khud spec limit ke bahar ho, tab Cpk negative aata hai. Iska matlab adhe se zyada parts reject ho rahe hain.</p></details><details><summary>Cpk kitna hona chahiye?</summary><p>Automotive me aam taur par ongoing process ke liye Cpk 1.33 ya zyada aur naye process (PPAP) ke liye Ppk 1.67 ya zyada maanga jaata hai. Asli requirement customer se confirm karo.</p></details>
+</article>
+<h2>Ye guides bhi padho</h2>
+<div class="more"><a href="spc.html">SPC<small>SPC kya hai? (Statistical Process Control)</small></a><a href="grr.html">Gauge R&amp;R<small>Gauge R&amp;R (GR&amp;R) kya hai?</small></a><a href="./">Saari Quality Guides<small>GD&T, SPC, GR&R, FMEA, PPAP, APQP, Cpk, 8D, AQL…</small></a></div>
+<a class="go" style="background:#ff0000" href="https://www.youtube.com/@padhopadaoindia">▶ YouTube par video lessons dekho: @padhopadaoindia</a>
+</main>
+<footer>© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="https://www.padhopadaoindia.com/">www.padhopadaoindia.com</a> · Ye learning guide hai; production/acceptance decision ke liye hamesha latest drawing, standard aur customer requirement follow karein.</footer>
+</body>
+</html>
