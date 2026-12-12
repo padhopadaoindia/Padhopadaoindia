@@ -513,6 +513,74 @@
     teamPaint();
   }
 
+  /* ---------- Daily Challenge (5 quiz, roz naye) ---------- */
+  var DC = { s: null, i: 0, sc: 0, picked: -1 };
+  var DCX = {
+    h: ['🎯 Aaj ka Challenge', '🎯 आज की चुनौती', '🎯 Daily Challenge'],
+    d: ['5 sawaal, roz naye. Sahi jawab par XP aur sab sahi par bonus!', '5 सवाल, रोज़ नए। सही जवाब पर XP और सब सही पर बोनस!', '5 new questions every day. XP for each right answer, bonus for a perfect score!'],
+    go: ['▶ Shuru karo', '▶ शुरू करो', '▶ Start'], nx: ['Aage →', 'आगे →', 'Next →'], fin: ['Result dekho', 'रिज़ल्ट देखो', 'See result'],
+    done: ['✅ Aaj ka challenge ho gaya', '✅ आज की चुनौती पूरी', '✅ Today\'s challenge done'], back: ['Kal phir aana!', 'कल फिर आना!', 'Come back tomorrow!'],
+    again: ['Dobara practice (XP nahi)', 'दोबारा अभ्यास (XP नहीं)', 'Practise again (no XP)'], q: ['Sawaal', 'सवाल', 'Question']
+  };
+  function dcRng(seed) { var x = seed >>> 0 || 1; return function () { x = (Math.imul(x, 1664525) + 1013904223) >>> 0; return x / 4294967296 } }
+  function dcSet(practice) {
+    var d = today(), seed = 0, i; for (i = 0; i < d.length; i++) seed = (seed * 31 + d.charCodeAt(i)) >>> 0;
+    if (practice) seed = (seed + Date.now()) >>> 0;
+    var r = dcRng(seed), pool = (window.NLDB && NLDB.lessons || []).filter(function (l) { return l.quiz && l.quiz.split('|').length >= 3 }), out = [], used = {};
+    while (out.length < 5 && pool.length > out.length) {
+      var l = pool[Math.floor(r() * pool.length)]; if (used[l.term + l.quiz]) continue; used[l.term + l.quiz] = 1;
+      var p = l.quiz.split('|'), opts = p.slice(1).map(function (o, k) { return { o: o, ok: k === 0 } });
+      for (i = opts.length - 1; i > 0; i--) { var k = Math.floor(r() * (i + 1)), tmp = opts[i]; opts[i] = opts[k]; opts[k] = tmp }
+      out.push({ q: p[0], opts: opts, term: l.term });
+    }
+    return out;
+  }
+  function dcHtml() {
+    var done = D.dc && D.dc.d === today(), S0 = DC.s, h;
+    if (!S0) {
+      h = '<div class="fx-dc-h">' + t(DCX.h) + '</div>';
+      if (done) h += '<p>' + t(DCX.done) + ': <b>' + D.dc.s + '/5</b>. ' + t(DCX.back) + '</p><button class="fx-dc-b alt" data-dc="start" type="button">' + t(DCX.again) + '</button>';
+      else h += '<p>' + t(DCX.d) + '</p><button class="fx-dc-b" data-dc="start" type="button">' + t(DCX.go) + '</button>';
+      return h;
+    }
+    if (DC.i >= S0.length) {
+      var perfect = DC.sc === S0.length;
+      return '<div class="fx-dc-h">' + (perfect ? '🏆' : '🎉') + ' ' + DC.sc + '/' + S0.length + '</div><p>' + (DC.practice ? '' : '+' + (DC.sc * 5 + (perfect ? 10 : 0)) + ' XP') + '</p><button class="fx-dc-b" data-dc="close" type="button">OK</button>';
+    }
+    var q = S0[DC.i];
+    h = '<div class="fx-dc-h">' + t(DCX.q) + ' ' + (DC.i + 1) + '/' + S0.length + ' <small>· ' + esc2(q.term) + '</small></div><p class="fx-dc-q">' + esc2(q.q) + '</p>';
+    q.opts.forEach(function (o, k) {
+      var c = 'fx-dc-o'; if (DC.picked > -1) { if (o.ok) c += ' ok'; else if (k === DC.picked) c += ' bad' }
+      h += '<button type="button" class="' + c + '" data-dc="pick" data-k="' + k + '"' + (DC.picked > -1 ? ' disabled' : '') + '>' + esc2(o.o) + '</button>';
+    });
+    if (DC.picked > -1) h += '<button class="fx-dc-b" data-dc="next" type="button">' + t(DC.i + 1 >= S0.length ? DCX.fin : DCX.nx) + '</button>';
+    return h;
+  }
+  function esc2(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  function dcPaint() {
+    var p5 = document.getElementById('p5'); if (!p5) return;
+    var c = p5.querySelector('.fx-dc');
+    if (!c) { c = el('div', 'c2 fx-dc no-print'); var a = p5.querySelector('.fx-yt') || p5.querySelector('.fx-home') || p5.querySelector('.hero'); if (a && a.parentNode === p5) a.insertAdjacentElement('afterend', c); else p5.insertBefore(c, p5.firstChild) }
+    c.innerHTML = dcHtml();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-dc]'); if (!b) return; var a = b.getAttribute('data-dc'), r = b.getBoundingClientRect();
+    if (a === 'start') { var done = D.dc && D.dc.d === today(); DC = { s: dcSet(done), i: 0, sc: 0, picked: -1, practice: done } }
+    else if (a === 'pick' && DC.picked < 0) {
+      var k = +b.getAttribute('data-k'); DC.picked = k;
+      if (DC.s[DC.i].opts[k].ok) { DC.sc++; if (!DC.practice) addXP(5, r.left + r.width / 2, r.top); try { confetti(r.left + r.width / 2, r.top, 18) } catch (x) { } }
+    }
+    else if (a === 'next') { DC.i++; DC.picked = -1; if (DC.i >= DC.s.length && !DC.practice) { var bonus = DC.sc === DC.s.length ? 10 : 0; D.dc = { d: today(), s: DC.sc }; save(); if (bonus) { addXP(bonus, r.left + r.width / 2, r.top); try { confetti(r.left + r.width / 2, r.top, 60) } catch (x) { } } } }
+    else if (a === 'close') DC = { s: null, i: 0, sc: 0, picked: -1 };
+    dcPaint();
+  });
+  function dcStart() {
+    var p5 = document.getElementById('p5'); if (!p5) return;
+    new MutationObserver(function () { if (!p5.querySelector('.fx-dc')) dcPaint() }).observe(p5, { childList: true });
+    var lg = document.getElementById('lang'); if (lg) lg.addEventListener('click', function () { setTimeout(dcPaint, 70) });
+    dcPaint();
+  }
+
   /* ---------- SEO guides links + ?q= deep link ---------- */
   function guidesPaint() {
     var ft = document.getElementById('ft'); if (!ft || ft.querySelector('.fx-guides')) return;
@@ -554,6 +622,7 @@
   function start() {
     try { deepLink() } catch (e) { }
     try { guidesStart() } catch (e) { }
+    try { dcStart() } catch (e) { }
     makeChip(); makeNav();
     var tabs = document.getElementById('tabs');
     if (tabs) new MutationObserver(onTabs).observe(tabs, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });

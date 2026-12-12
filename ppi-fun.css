@@ -212,3 +212,12 @@ body.fx-lock{overflow:hidden}
 .qtl-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
 .qtl-chips a{padding:7px 12px;border-radius:999px;background:#eef4ff;color:#1d4ed8;font-weight:700;text-decoration:none;font-size:14px}
 a.btn{display:inline-block;text-decoration:none}
+
+.fx-dc{background:linear-gradient(120deg,#fff8e8,#f3f8f1);border:1px solid #f1d59a}
+.fx-dc-h{font-weight:800;font-size:18px;margin-bottom:6px}.fx-dc-h small{font-weight:600;color:#54677d;font-size:13px}
+.fx-dc-q{font-size:17px;font-weight:600;margin:6px 0 10px}
+.fx-dc-o{display:block;width:100%;text-align:left;margin:7px 0;padding:12px 14px;border-radius:12px;border:1.5px solid #cfd9e5;background:#fff;color:#0f1b2d;font:inherit;cursor:pointer}
+.fx-dc-o:hover:not(:disabled){border-color:#2f8a1f;background:#f3f8f1}
+.fx-dc-o.ok{background:#e3f6dc;border-color:#2f8a1f}.fx-dc-o.bad{background:#fdecec;border-color:#cf2f35}
+.fx-dc-b{margin-top:10px;padding:11px 18px;border:0;border-radius:12px;background:#2f8a1f;color:#fff;font-weight:800;cursor:pointer}
+.fx-dc-b.alt{background:#fff;color:#0f1b2d;border:1px solid #c6d3e1}
