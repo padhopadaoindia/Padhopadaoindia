@@ -42,10 +42,11 @@ var css=document.createElement('style');css.textContent=
 '.pa-tw{overflow-x:auto;margin:8px 0}.pa-tb{width:100%;border-collapse:collapse;font-size:13.5px;min-width:380px}.pa-tb th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:#5b6779;padding:6px 8px;border-bottom:2px solid #dfe5da}.pa-tb td{padding:8px;border-bottom:1px solid #dfe5da;vertical-align:top}'+
 '.pa-tb code{background:#e6f3e1;color:#1f5e14;padding:2px 6px;border-radius:6px;font:600 12px ui-monospace,Menlo,monospace;white-space:nowrap}'+
 '.pa-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.pa-st div{background:#f6f8f3;border:1px solid #dfe5da;border-radius:10px;padding:8px 10px}.pa-st b{display:block;font:800 22px Baloo 2,system-ui,sans-serif;color:#2f8a1f}.pa-st span{font-size:12px;color:#5b6779}'+
+'.pa-chip.pa-in{position:static;margin-left:auto;box-shadow:none;max-width:44vw;padding:6px 12px;font-size:13.5px;flex:none}header:has(.pa-in){flex-wrap:wrap;row-gap:8px}'+
 '@media print{.pa-chip,.pa-bg{display:none!important}}';
 document.head.appendChild(css);
 function mk(){
- chip=document.createElement('button');chip.type='button';chip.className='pa-chip';chip.setAttribute('aria-label','Student login');chip.onclick=open;document.body.appendChild(chip);
+ chip=document.createElement('button');chip.type='button';chip.className='pa-chip';chip.setAttribute('aria-label','Student login');chip.onclick=open;var hd0=document.querySelector('header');if(hd0&&!hd0.closest('#fx-x')){chip.className+=' pa-in';hd0.appendChild(chip)}else document.body.appendChild(chip);
  modal=document.createElement('div');modal.className='pa-bg';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.onclick=function(e){if(e.target===modal)close()};document.body.appendChild(modal);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});paint()}
 function paint(){if(!chip)return;chip.innerHTML='<img src="logo.png" alt="" width="22" height="22"><span>'+(user?esc((user.displayName||user.email||'Account').split(' ')[0]):'Login')+'</span>'}
