@@ -2835,6 +2835,8 @@ var T={
  nv:['🎬 Naye videos','🎬 नए वीडियो','🎬 Latest videos'],all:['Saare videos dekho →','सारे वीडियो देखो →','See all videos →'],
  cp:['Link copy ho gaya','लिंक कॉपी हो गया','Link copied']
 };
+var LOCAL_VIDEOS=[{id:'local-msa-grr-ndc',src:'videos/msa-gage-rr-ndc.mp4',embed:'',thumb:'videos/msa-gage-rr-ndc.jpg',link:'https://www.padhopadaoindia.com/learn/grr.html',cap:'MSA: Gage R&R Acceptance Criteria aur ndc kya hai? Repeatability, Reproducibility aur AIAG guidelines aasan Hindi me.',title:'MSA: Gage R&R Acceptance Criteria & ndc',ts:'2026-12-12T00:00:00'}];
+function mergeLocal(l){var ids={};LOCAL_VIDEOS.forEach(function(x){ids[x.id]=1});return LOCAL_VIDEOS.concat((l||[]).filter(function(x){return !ids[x.id]}))}
 var V={list:[],cur:0,auto:true,state:'idle',q:'',t:0};
 function ck(){try{return JSON.parse(localStorage.getItem('ppiVid')||'null')}catch(e){return null}}
 function saveCache(l){try{localStorage.setItem('ppiVid',JSON.stringify({t:Date.now(),l:l.slice(0,300)}))}catch(e){}}
@@ -2850,11 +2852,11 @@ function norm(j){var a=Array.isArray(j)?j:(j&&(j.posts||j.data||j.items))||[];va
 function fromLinks(){return VIDEO_LINKS.map(function(u,i){var c=shortcode(u);return c?{id:c,embed:'https://www.instagram.com/reel/'+c+'/embed',thumb:'',link:u,cap:'',title:'Video '+(i+1),ts:''}:null}).filter(Boolean)}
 function load(force){
  if(V.state==='loading')return;if(!force&&V.state==='ready'&&Date.now()-V.t<300000)return;
- if(!VIDEO_FEED_URL){V.list=fromLinks();V.state=V.list.length?'ready':'empty';V.t=Date.now();return}
- var c=ck();if(c&&c.l&&!V.list.length){V.list=c.l;V.state='ready'}
- V.state=V.list.length?'ready':'loading';
+ if(!VIDEO_FEED_URL){V.list=mergeLocal(fromLinks());V.state=V.list.length?'ready':'empty';V.t=Date.now();return}
+ var c=ck();if(c&&c.l&&V.list.length<=LOCAL_VIDEOS.length){V.list=mergeLocal(c.l);V.state='ready'}
+ if(!V.list.length)V.list=mergeLocal([]);V.state='ready';
  var url=VIDEO_FEED_URL+(VIDEO_FEED_URL.indexOf('?')<0?'?':'&')+'_='+Math.floor(Date.now()/60000);
- fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var l=norm(j);if(!l.length&&!V.list.length){V.state='empty'}else{if(l.length){var curId=V.list[V.cur]&&V.list[V.cur].id;V.list=l;saveCache(l);var k=l.findIndex(function(x){return x.id===curId});V.cur=k<0?0:k}V.state='ready'}V.t=Date.now();refresh()}).catch(function(){if(!V.list.length)V.state='error';refresh()});
+ fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){var l=norm(j);if(!l.length&&!V.list.length){V.state='ready'}else{if(l.length){var curId=V.list[V.cur]&&V.list[V.cur].id;V.list=mergeLocal(l);saveCache(l);var k=l.findIndex(function(x){return x.id===curId});V.cur=k<0?0:k}V.state='ready'}V.t=Date.now();refresh()}).catch(function(){if(!V.list.length)V.state='error';refresh()});
 }
 function refresh(){if(S.tab===19)rVid();if(S.tab===5)homeStrip()}
 function vis(){var q=V.q.toLowerCase();return V.list.map(function(v,i){return {v:v,i:i}}).filter(function(x){return !q||(x.v.title+' '+x.v.cap).toLowerCase().indexOf(q)>=0})}
