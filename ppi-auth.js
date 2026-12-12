@@ -4,7 +4,7 @@ var C=window.PPI_FB||{};
 window.ppiCloud={ready:false,record:function(){}};
 if(!C.apiKey||!C.projectId)return;
 var V='10.14.1',B='https://www.gstatic.com/firebasejs/'+V+'/';
-var F=null,user=null,busy=null,mode='signup',modal=null,chip=null,tests=null;
+var F=null,user=null,busy=null,mode='signup',modal=null,chip=null,tests=null,dashEl=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fd(t){try{return new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}}
 function load(){
@@ -13,14 +13,14 @@ function load(){
  busy=Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){
   var app=m[0].initializeApp({apiKey:C.apiKey,authDomain:C.authDomain,projectId:C.projectId,appId:C.appId});
   F={A:m[1],S:m[2],auth:m[1].getAuth(app),db:m[2].getFirestore(app)};
-  F.A.onAuthStateChanged(F.auth,function(u){user=u;tests=null;paint();if(u){syncUser();syncLocal()}});
+  F.A.onAuthStateChanged(F.auth,function(u){user=u;tests=null;paint();if(u){syncUser();syncLocal();if(modal&&modal.style.display==='flex')show()}});
   window.ppiCloud.ready=true;return F}).catch(function(e){busy=null;throw e});
  return busy}
 function syncUser(){if(!user||!F)return;var S=F.S;
  S.setDoc(S.doc(F.db,'users',user.uid),{name:user.displayName||'',email:user.email||'',lastSeen:Date.now()},{merge:true}).catch(function(){})}
 function saveTest(r){if(!user||!F)return Promise.resolve();var S=F.S;
  var d={id:r.id,name:String(r.name||'').slice(0,60),title:String(r.title||'').slice(0,120),sc:+r.sc||0,n:+r.n||0,pct:+r.pct||0,grade:String(r.grade||''),k:String(r.k||''),t:+r.t||Date.now()};
- return S.setDoc(S.doc(F.db,'users',user.uid,'tests',d.id),d).then(function(){tests=null;if(modal&&modal.style.display!=='none')show()}).catch(function(){})}
+ return S.setDoc(S.doc(F.db,'users',user.uid,'tests',d.id),d).then(function(){tests=null;if(dashEl&&dashEl.style.display!=='none')dash()}).catch(function(){})}
 function syncLocal(){try{var L=JSON.parse(localStorage.getItem('qgcerts')||'[]');L.forEach(function(c){
  var pct=c.n?Math.round(c.sc/c.n*100):0;saveTest({id:c.id,name:c.name,title:c.title,sc:c.sc,n:c.n,pct:pct,grade:pct>=90?'Distinction':pct>=75?'Merit':'Pass',k:(c.o&&c.o.k)||'',t:c.t})})}catch(e){}}
 window.ppiCloud.record=function(r){if(!F){load().then(function(){setTimeout(function(){saveTest(r)},1200)}).catch(function(){});return}saveTest(r)};
@@ -43,16 +43,18 @@ var css=document.createElement('style');css.textContent=
 '.pa-tb code{background:#e6f3e1;color:#1f5e14;padding:2px 6px;border-radius:6px;font:600 12px ui-monospace,Menlo,monospace;white-space:nowrap}'+
 '.pa-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.pa-st div{background:#f6f8f3;border:1px solid #dfe5da;border-radius:10px;padding:8px 10px}.pa-st b{display:block;font:800 22px Baloo 2,system-ui,sans-serif;color:#2f8a1f}.pa-st span{font-size:12px;color:#5b6779}'+
 '.pa-chip.pa-in{position:static;margin-left:auto;box-shadow:none;max-width:44vw;padding:6px 12px;font-size:13.5px;flex:none}header:has(.pa-in){flex-wrap:wrap;row-gap:8px}'+
+'.pd-box{max-width:820px}.pd-box .pa-tb{min-width:0}.pa-b.gold{background:#b86a00}.pd-wel{display:flex;flex-direction:column;background:#e6f3e1;border-radius:12px;padding:10px 14px}.pd-wel span{font-size:13px;color:#5b6779}.pa-hr{height:1px;background:#dfe5da;margin:16px 0}.pd-h{font:800 16px Baloo 2,system-ui,sans-serif;margin:18px 0 6px}.pd-4{grid-template-columns:repeat(4,1fr)}.pd-4 b{font-size:20px}.pd-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.pd-row span{flex:0 0 42%}.pd-bar{flex:1;height:8px;background:#dfe5da;border-radius:99px;overflow:hidden}.pd-bar i{display:block;height:100%;background:#2f8a1f}.pd-go{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.pa-s{appearance:none;border:2px solid #2f8a1f;background:#fff;color:#2f8a1f;border-radius:8px;padding:6px 10px;font:700 13px Mukta,system-ui,sans-serif;cursor:pointer;min-height:36px}@media(max-width:420px){.pd-4{grid-template-columns:repeat(2,1fr)}}'+
 '@media print{.pa-chip,.pa-bg{display:none!important}}';
 document.head.appendChild(css);
 function mk(){
- chip=document.createElement('button');chip.type='button';chip.className='pa-chip';chip.setAttribute('aria-label','Student login');chip.onclick=open;var hd0=document.querySelector('header');if(hd0&&!hd0.closest('#fx-x')){chip.className+=' pa-in';hd0.appendChild(chip)}else document.body.appendChild(chip);
+ chip=document.createElement('button');chip.type='button';chip.className='pa-chip';chip.setAttribute('aria-label','Student login');chip.onclick=function(){user?dash():open()};var hd0=document.querySelector('header');if(hd0&&!hd0.closest('#fx-x')){chip.className+=' pa-in';hd0.appendChild(chip)}else document.body.appendChild(chip);
  modal=document.createElement('div');modal.className='pa-bg';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.onclick=function(e){if(e.target===modal)close()};document.body.appendChild(modal);
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});paint()}
+ dashEl=document.createElement('div');dashEl.className='pa-bg pd';dashEl.setAttribute('role','dialog');dashEl.setAttribute('aria-modal','true');document.body.appendChild(dashEl);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();dashEl.style.display='none'}});paint()}
 function paint(){if(!chip)return;chip.innerHTML='<img src="logo.png" alt="" width="22" height="22"><span>'+(user?esc((user.displayName||user.email||'Account').split(' ')[0]):'Login')+'</span>'}
-function open(){modal.style.display='flex';show();load().catch(function(){msg('Internet ya Firebase se connect nahi ho paya. Thodi der baad try karo.',0)})}
+function open(){modal.style.display='flex';show();load().catch(function(){msgM('Internet ya Firebase se connect nahi ho paya. Thodi der baad try karo.',0)})}
 function close(){modal.style.display='none'}
-function msg(t,ok){var m=modal&&modal.querySelector('.pa-m');if(m){m.textContent=t;m.className='pa-m '+(ok?'o':'e')}}
+function msgM(t,ok){var m=modal&&modal.querySelector('.pa-m');if(m){m.textContent=t;m.className='pa-m '+(ok?'o':'e')}}
 function hd(){return '<div class="pa-hd"><img src="logo.png" alt="Padhopadao India logo" width="52" height="52"><div><h3>'+(user?'Mera account':'Progress save karo')+'</h3><div class="pa-n" style="margin:0">Padhopadao India</div></div><button class="pa-x" type="button" data-a="x" aria-label="Band karo">&times;</button></div>'}
 function show(){
  if(!user){
@@ -65,31 +67,61 @@ function show(){
   '<div class="pa-or">ya</div><button class="pa-b alt full" type="button" data-a="g">Google se continue karo</button>'+
   '<p class="pa-n">Login karne par aapka naam, email aur test ka record (score, date, certificate no.) Padhopadao India ke secure database me save hoga. Login optional hai, bina login ke bhi site poori chalti hai. Aap kabhi bhi "Mera data delete karo" se sab hata sakte ho.</p></div>';
   var f=modal.querySelector('#pa-f');f.onsubmit=submit;return}
- modal.innerHTML='<div class="pa-box">'+hd()+'<div><b>'+esc(user.displayName||'Student')+'</b><div class="pa-n" style="margin:0">'+esc(user.email||'')+'</div></div><div id="pa-body"><div class="pa-m o">Record load ho raha hai…</div></div>'+
-  '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="pa-b alt" type="button" data-a="out">Logout</button><button class="pa-b red" type="button" data-a="del">Mera data delete karo</button></div><div class="pa-m"></div></div>';
- loadTests()}
-function loadTests(){if(!F||!user)return;var S=F.S;
+ close();dash()}
+
+var TY={MCQ:'MCQ Test',CQE:'ASQ CQE Mock',GDT:'GD&T Mock',MQC:'Manufacturing Quality',INT:'Mock Interview',INSQ:'Instruments Quiz',QZ:'Daily Quiz',CRS:'Course'};
+function ppiFun(){try{return JSON.parse(localStorage.getItem('ppiFun')||'{}')}catch(e){return {}}}
+function isOwner(){return !!(user&&user.email&&C.owner&&user.email.toLowerCase()===String(C.owner).toLowerCase())}
+function chart(a){var L=a.slice().reverse().slice(-12);if(!L.length)return '';var W=300,H=120,bw=Math.min(20,Math.floor(260/L.length)-4),g=Math.floor(260/L.length),h='<svg viewBox="0 0 '+W+' '+(H+22)+'" width="100%" role="img" aria-label="Pichhle tests ka score" style="max-width:520px">';
+ [0,50,100].forEach(function(v){var y=H-v*H/100+4;h+='<line x1="30" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#dfe5da" stroke-dasharray="3 3"/><text x="26" y="'+(y+4)+'" font-size="9" text-anchor="end" fill="#5b6779">'+v+'</text>'});
+ L.forEach(function(t,i){var bh=Math.max(2,t.pct*H/100),x=34+i*g,c=t.pct>=75?'#2f8a1f':t.pct>=60?'#b86a00':'#cf2f35';h+='<rect x="'+x+'" y="'+(H-bh+4)+'" width="'+bw+'" height="'+bh+'" rx="3" fill="'+c+'"><title>'+esc(t.title)+' '+t.pct+'%</title></rect><text x="'+(x+bw/2)+'" y="'+(H+16)+'" font-size="8.5" text-anchor="middle" fill="#5b6779">'+t.pct+'</text>'});
+ return h+'</svg>'}
+function dash(){
+ if(!dashEl||!user)return;dashEl.style.display='flex';
+ var f=ppiFun(),nm=esc(user.displayName||'Student');
+ dashEl.innerHTML='<div class="pa-box pd-box"><div class="pa-hd"><img src="logo.png" alt="Padhopadao India logo" width="52" height="52"><div><h3>Mera dashboard</h3><div class="pa-n" style="margin:0">Padhopadao India &middot; Quality Gyan</div></div><button class="pa-x" type="button" data-a="dx" aria-label="Band karo">&times;</button></div>'+
+  '<div class="pd-wel"><b>Namaste, '+nm+'!</b><span>'+esc(user.email||'')+'</span></div>'+
+  (isOwner()?'<a class="pa-b gold full" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="owner.html">&#128081; Owner dashboard kholo (saare students)</a>':'')+
+  '<div id="pd-body"><div class="pa-m o">Record load ho raha hai…</div></div>'+
+  '<div class="pa-hr"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pa-b alt" type="button" data-a="out">Logout</button><button class="pa-b red" type="button" data-a="del">Mera data delete karo</button></div><div class="pa-m" id="pd-m"></div>'+
+  '<div class="pa-n">&copy; 2026 Padhopadao India &middot; Founder: Ajay Yadav</div></div>';
+ if(!F)return;var S=F.S;
  S.getDocs(S.collection(F.db,'users',user.uid,'tests')).then(function(q){
   var a=[];q.forEach(function(d){a.push(d.data())});a.sort(function(x,y){return (y.t||0)-(x.t||0)});tests=a;
-  var body=modal.querySelector('#pa-body');if(!body)return;
-  var best=0,cert=0;a.forEach(function(t){if(t.pct>best)best=t.pct;if(t.pct>=60)cert++});
-  body.innerHTML='<div class="pa-st"><div><b>'+a.length+'</b><span>Test diye</span></div><div><b>'+cert+'</b><span>Certificates</span></div><div><b>'+best+'%</b><span>Best score</span></div></div>'+
-   (a.length?'<div class="pa-tw"><table class="pa-tb"><thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Cert no.</th></tr></thead><tbody>'+a.map(function(t){return '<tr><td>'+fd(t.t)+'</td><td>'+esc(t.title)+'</td><td>'+t.sc+'/'+t.n+' ('+t.pct+'%)</td><td>'+(t.pct>=60?'<code>'+esc(t.id)+'</code>':'-')+'</td></tr>'}).join('')+'</tbody></table></div>':'<p class="pa-n">Abhi koi test nahi diya. Koi quiz ya mock test do, record yahan apne aap aa jayega.</p>')}).catch(function(){var b=modal.querySelector('#pa-body');if(b)b.innerHTML='<div class="pa-m e">Record load nahi ho paya.</div>'})}
+  var body=dashEl.querySelector('#pd-body');if(!body)return;
+  var best=0,sum=0,cert=a.filter(function(t){return t.pct>=60}),by={};a.forEach(function(t){if(t.pct>best)best=t.pct;sum+=t.pct;var k=t.k||'MCQ';(by[k]=by[k]||{n:0,s:0}).n++;by[k].s+=t.pct});
+  var avg=a.length?Math.round(sum/a.length):0,last=a[0];
+  var h='<div class="pa-st pd-4"><div><b>'+a.length+'</b><span>Test diye</span></div><div><b>'+cert.length+'</b><span>Certificates</span></div><div><b>'+best+'%</b><span>Best score</span></div><div><b>'+avg+'%</b><span>Average</span></div></div>';
+  h+='<div class="pa-st pd-4"><div><b>'+(f.xp||0)+'</b><span>XP</span></div><div><b>'+(f.streak||0)+'</b><span>Din ki streak</span></div><div><b>'+(f.best||0)+'</b><span>Best streak</span></div><div><b>'+(last?fd(last.t).split(',')[0]:'-')+'</b><span>Last test</span></div></div>';
+  if(a.length){h+='<h4 class="pd-h">Pichhle tests ka score (%)</h4>'+chart(a);
+   h+='<h4 class="pd-h">Test type ke hisaab se</h4>'+Object.keys(by).map(function(k){var v=by[k],p=Math.round(v.s/v.n);return '<div class="pd-row"><span>'+esc(TY[k]||k)+' <small>('+v.n+')</small></span><div class="pd-bar"><i style="width:'+p+'%"></i></div><b>'+p+'%</b></div>'}).join('');
+   h+='<h4 class="pd-h">Mere certificates ('+cert.length+')</h4>'+(cert.length?'<div class="pa-tw"><table class="pa-tb"><thead><tr><th>Certificate</th><th>Score</th><th>Download</th></tr></thead><tbody>'+cert.map(function(t){return '<tr><td><b>'+esc(t.title)+'</b><br><code>'+esc(t.id)+'</code><br><small>'+fd(t.t)+'</small></td><td>'+t.sc+'/'+t.n+' ('+t.pct+'%)<br><small>'+esc(t.grade||'')+'</small></td><td><button class="pa-s" type="button" data-a="cf" data-f="png" data-i="'+esc(t.id)+'">PNG</button> <button class="pa-s" type="button" data-a="cf" data-f="pdf" data-i="'+esc(t.id)+'">PDF</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="pa-n">Certificate ke liye kisi test me 60% ya zyada lao.</p>');
+   h+='<h4 class="pd-h">Saare test ki history</h4><div class="pa-tw"><table class="pa-tb"><thead><tr><th>Date</th><th>Test</th><th>Score</th></tr></thead><tbody>'+a.map(function(t){return '<tr><td>'+fd(t.t)+'</td><td>'+esc(t.title)+'</td><td>'+t.sc+'/'+t.n+' ('+t.pct+'%)</td></tr>'}).join('')+'</tbody></table></div>'}
+  else h+='<p class="pa-n" style="margin:14px 0">Abhi koi test nahi diya. Neeche se shuru karo, record yahan apne aap aa jayega.</p>';
+  h+='<h4 class="pd-h">Aage seekho</h4><div class="pd-go"><button class="pa-b" type="button" data-a="go" data-t="1">&#129504; Daily Quiz</button><button class="pa-b" type="button" data-a="go" data-t="7">&#128221; MCQ Test</button><button class="pa-b" type="button" data-a="go" data-t="18">&#127942; Mock Test</button><button class="pa-b alt" type="button" data-a="go" data-t="10">&#128218; Quality Library</button><button class="pa-b alt" type="button" data-a="go" data-t="12">&#128188; Interview</button><button class="pa-b alt" type="button" data-a="go" data-t="9">&#127891; Courses</button></div>';
+  body.innerHTML=h}).catch(function(){var b=dashEl.querySelector('#pd-body');if(b)b.innerHTML='<div class="pa-m e">Record load nahi ho paya. Internet check karke dobara kholo.</div>'})}
+function dmsg(t,ok){var m=dashEl&&dashEl.querySelector('#pd-m');if(m){m.textContent=t;m.className='pa-m '+(ok?'o':'e')}}
+function certDl(id,fmt){var r=(tests||[]).filter(function(t){return t.id===id})[0];if(!r)return;var o={k:r.k,d:r.t,re:1};
+ try{var L=JSON.parse(localStorage.getItem('qgcerts')||'[]').filter(function(c){return c.id===id})[0];if(L&&L.o)o=Object.assign({},L.o,{d:L.t,re:1})}catch(e){}
+ try{var c=makeCert(r.name,r.title,r.sc,r.n,o);setTimeout(function(){certFile(c.id,fmt)},300)}catch(e){dmsg('Certificate abhi nahi ban paya, dobara try karo.')}}
 function err(e){var c=(e&&e.code)||'';return /email-already/.test(c)?'Ye email pehle se registered hai. Login karo.':/invalid-credential|wrong-password|user-not-found/.test(c)?'Email ya password galat hai.':/weak-password/.test(c)?'Password kam se kam 6 akshar ka rakho.':/invalid-email/.test(c)?'Sahi email likho.':/popup-closed|cancelled/.test(c)?'':/network/.test(c)?'Internet check karo.':/too-many/.test(c)?'Bahut koshish ho gayi, thodi der baad try karo.':'Kuch gadbad hui, dobara try karo.'}
 function submit(e){e.preventDefault();var n=(modal.querySelector('#pa-n')||{}).value,em=modal.querySelector('#pa-e').value.trim(),p=modal.querySelector('#pa-p').value,A;
- if(mode==='signup'&&(!n||n.trim().length<2))return msg('Apna poora naam likho.');
- if(!/^\S+@\S+\.\S+$/.test(em))return msg('Sahi email likho.');if(p.length<6)return msg('Password kam se kam 6 akshar ka rakho.');
- msg('Ruko…',1);
- load().then(function(f){A=f.A;return mode==='signup'?A.createUserWithEmailAndPassword(f.auth,em,p).then(function(c){return A.updateProfile(c.user,{displayName:n.trim().replace(/\s+/g,' ')}).then(function(){user=f.auth.currentUser;syncUser();syncLocal()})}):A.signInWithEmailAndPassword(f.auth,em,p)}).then(function(){paint();show()}).catch(function(x){msg(err(x))})}
+ if(mode==='signup'&&(!n||n.trim().length<2))return msgM('Apna poora naam likho.');
+ if(!/^\S+@\S+\.\S+$/.test(em))return msgM('Sahi email likho.');if(p.length<6)return msgM('Password kam se kam 6 akshar ka rakho.');
+ msgM('Ruko…',1);
+ load().then(function(f){A=f.A;return mode==='signup'?A.createUserWithEmailAndPassword(f.auth,em,p).then(function(c){return A.updateProfile(c.user,{displayName:n.trim().replace(/\s+/g,' ')}).then(function(){user=f.auth.currentUser;syncUser();syncLocal()})}):A.signInWithEmailAndPassword(f.auth,em,p)}).then(function(){paint();show()}).catch(function(x){msgM(err(x))})}
 
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b||!modal||!modal.contains(b))return;var a=b.dataset.a;
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-a]');if(!b||!modal)return;var inD=dashEl&&dashEl.contains(b);if(!inD&&!modal.contains(b))return;var a=b.dataset.a,msg=inD?dmsg:msgM;
  if(a==='x')close();
+ else if(a==='dx')dashEl.style.display='none';
+ else if(a==='cf')certDl(b.dataset.i,b.dataset.f);
+ else if(a==='go'){dashEl.style.display='none';var tb=document.querySelector('#tabs button[data-t="'+b.dataset.t+'"]');if(tb){tb.click();window.scrollTo({top:0,behavior:'smooth'})}}
  else if(a==='m'){mode=b.dataset.m;show()}
- else if(a==='g'){load().then(function(f){return f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}).then(function(){show()}).catch(function(x){msg(err(x))})}
- else if(a==='reset'){var em=(modal.querySelector('#pa-e')||{}).value;if(!em)return msg('Pehle upar email likho.');load().then(function(f){return f.A.sendPasswordResetEmail(f.auth,em.trim())}).then(function(){msg('Password reset ka link email par bhej diya.',1)}).catch(function(x){msg(err(x))})}
- else if(a==='out'){F.A.signOut(F.auth).then(function(){show()})}
+ else if(a==='g'){load().then(function(f){return f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}).then(function(){show()}).catch(function(x){msgM(err(x))})}
+ else if(a==='reset'){var em=(modal.querySelector('#pa-e')||{}).value;if(!em)return msgM('Pehle upar email likho.');load().then(function(f){return f.A.sendPasswordResetEmail(f.auth,em.trim())}).then(function(){msg('Password reset ka link email par bhej diya.',1)}).catch(function(x){msgM(err(x))})}
+ else if(a==='out'){F.A.signOut(F.auth).then(function(){dashEl.style.display='none';paint()})}
  else if(a==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Pakka? Dobara dabao';return}
-  var S=F.S,u=user;S.getDocs(S.collection(F.db,'users',u.uid,'tests')).then(function(q){var p=[];q.forEach(function(d){p.push(S.deleteDoc(d.ref))});return Promise.all(p)}).then(function(){return S.deleteDoc(S.doc(F.db,'users',u.uid))}).then(function(){return F.A.deleteUser(u)}).then(function(){try{localStorage.removeItem('qgcerts');localStorage.removeItem('qgsent')}catch(x){}msg('Aapka account aur data delete ho gaya.',1);setTimeout(function(){show()},1200)}).catch(function(x){msg(x&&x.code==='auth/requires-recent-login'?'Suraksha ke liye logout karke dobara login karo, phir delete karo.':'Delete nahi ho paya, dobara try karo.')})}
+  var S=F.S,u=user;S.getDocs(S.collection(F.db,'users',u.uid,'tests')).then(function(q){var p=[];q.forEach(function(d){p.push(S.deleteDoc(d.ref))});return Promise.all(p)}).then(function(){return S.deleteDoc(S.doc(F.db,'users',u.uid))}).then(function(){return F.A.deleteUser(u)}).then(function(){try{localStorage.removeItem('qgcerts');localStorage.removeItem('qgsent')}catch(x){}msg('Aapka account aur data delete ho gaya.',1);setTimeout(function(){dashEl.style.display='none';paint()},1500)}).catch(function(x){msg(x&&x.code==='auth/requires-recent-login'?'Suraksha ke liye logout karke dobara login karo, phir delete karo.':'Delete nahi ho paya, dobara try karo.')})}
 });
 function start(){mk();var go=function(){load().catch(function(){})};if(window.requestIdleCallback)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();

@@ -15,6 +15,7 @@ input[type=search]{width:100%;max-width:360px;padding:11px 12px;border:2px solid
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px;border-bottom:2px solid var(--line);position:sticky;top:0;background:#fff}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 code{background:var(--gs);color:#1f5e14;padding:2px 6px;border-radius:6px;font:600 12.5px ui-monospace,Menlo,monospace;white-space:nowrap}
 .m{font-size:14px;margin:8px 0}.m.e{color:var(--red)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.two .c{margin-top:14px}.cr{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px}.cr span{flex:0 0 40%}.cb{flex:1;height:9px;background:var(--line);border-radius:99px;overflow:hidden}.cb i{display:block;height:100%;background:var(--green)}.stu{cursor:pointer;color:var(--green);font-weight:700;text-decoration:underline}
 .pf{display:none;text-align:center;font-size:12px;color:var(--mute);margin-top:18px}
 @media print{body{background:#fff}.np{display:none!important}.pf{display:block}}
 </style></head><body><div class="w">
@@ -23,6 +24,8 @@ code{background:var(--gs);color:#1f5e14;padding:2px 6px;border-radius:6px;font:6
 <div id="main" hidden>
  <div class="row np" style="justify-content:space-between"><p class="s" id="who"></p><div class="row"><button class="b a" id="csv" type="button">CSV download</button><button class="b a" id="prn" type="button">Print</button><button class="b a" id="out" type="button">Logout</button></div></div>
  <div class="g" id="st" style="margin-top:10px"></div>
+ <div class="two"><div class="c"><h2>Pichhle 14 din ke test</h2><div id="ch1"></div></div><div class="c"><h2>Test type ke hisaab se</h2><div id="ch2"></div></div></div>
+ <div class="c"><h2>Top students</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>#</th><th>Student</th><th>Test</th><th>Average</th><th>Certificates</th></tr></thead><tbody id="top"></tbody></table></div></div>
  <div class="c"><div class="row np" style="margin-bottom:8px"><h2 style="margin:0">Saare test</h2><input id="q" type="search" placeholder="Naam, email ya certificate no. search karo"></div><div class="tw"><table><thead><tr><th>Date</th><th>Student</th><th>Email</th><th>Test</th><th>Score</th><th>Certificate no.</th></tr></thead><tbody id="tb"></tbody></table></div></div>
  <div class="c"><h2>Students</h2><div class="tw"><table><thead><tr><th>Naam</th><th>Email</th><th>Test</th><th>Last active</th></tr></thead><tbody id="ub"></tbody></table></div></div>
 </div>
@@ -53,7 +56,18 @@ function load(){var S=F.S;
   var cert=rows.filter(function(x){return x.pct>=60}).length,wk=rows.filter(function(x){return Date.now()-x.t<7*864e5}).length;
   $('st').innerHTML='<div><b>'+us.length+'</b><span>Students</span></div><div><b>'+rows.length+'</b><span>Total test</span></div><div><b>'+cert+'</b><span>Certificates</span></div><div><b>'+wk+'</b><span>Test (pichhle 7 din)</span></div>';
   $('ub').innerHTML=us.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+u.n+'</td><td>'+fd(u.lastSeen)+'</td></tr>'}).join('')||'<tr><td colspan="4">Abhi koi student nahi.</td></tr>';
-  draw('')}).catch(function(e){$('st').innerHTML='<div class="m e" style="grid-column:1/-1">Data load nahi hua ('+esc(e&&e.code||'error')+'). Firestore rules publish kiye? FIREBASE_SETUP.md dekho.</div>'})}
+  extras(us);draw('')}).catch(function(e){$('st').innerHTML='<div class="m e" style="grid-column:1/-1">Data load nahi hua ('+esc(e&&e.code||'error')+'). Firestore rules publish kiye? FIREBASE_SETUP.md dekho.</div>'})}
+var TY={MCQ:'MCQ Test',CQE:'ASQ CQE Mock',GDT:'GD&T Mock',MQC:'Manufacturing Quality',INT:'Mock Interview',INSQ:'Instruments Quiz'};
+function extras(us){var day=864e5,t0=new Date();t0.setHours(0,0,0,0);var cnt=[],lab=[];for(var i=13;i>=0;i--){var s=t0.getTime()-i*day;cnt.push(rows.filter(function(r){return r.t>=s&&r.t<s+day}).length);lab.push(new Date(s).getDate())}
+ var mx=Math.max.apply(null,cnt.concat([1])),W=320,H=110,g=Math.floor(280/14),bw=g-5,h='<svg viewBox="0 0 '+W+' '+(H+22)+'" width="100%" role="img" aria-label="Test per day">';
+ cnt.forEach(function(c,i){var bh=c?Math.max(3,c/mx*H):0,x=30+i*g;h+='<rect x="'+x+'" y="'+(H-bh+6)+'" width="'+bw+'" height="'+bh+'" rx="3" fill="#2f8a1f"/>'+(c?'<text x="'+(x+bw/2)+'" y="'+(H-bh+2)+'" font-size="9" text-anchor="middle" fill="#0f1b2d">'+c+'</text>':'')+'<text x="'+(x+bw/2)+'" y="'+(H+20)+'" font-size="8.5" text-anchor="middle" fill="#5b6779">'+lab[i]+'</text>'});
+ $('ch1').innerHTML=h+'</svg>';
+ var by={};rows.forEach(function(r){var k=(r.id||'').split('-')[1]||'MCQ';(by[k]=by[k]||{n:0,s:0}).n++;by[k].s+=r.pct||0});
+ var tn=Math.max(rows.length,1);$('ch2').innerHTML=Object.keys(by).sort(function(a,b){return by[b].n-by[a].n}).map(function(k){var v=by[k];return '<div class="cr"><span>'+esc(TY[k]||k)+' <small>('+v.n+')</small></span><div class="cb"><i style="width:'+Math.round(v.n/tn*100)+'%"></i></div><b>avg '+Math.round(v.s/v.n)+'%</b></div>'}).join('')||'<p class="s">Abhi data nahi.</p>';
+ var st={};rows.forEach(function(r){var k=r.email||r.name;var o=st[k]=st[k]||{name:r.name,email:r.email,n:0,s:0,c:0};o.n++;o.s+=r.pct||0;if(r.pct>=60)o.c++});
+ var L=Object.keys(st).map(function(k){return st[k]}).sort(function(a,b){return b.n-a.n||b.s/b.n-a.s/a.n}).slice(0,10);
+ $('top').innerHTML=L.map(function(o,i){return '<tr><td>'+(i+1)+'</td><td><span class="stu" data-q="'+esc(o.email||o.name)+'">'+esc(o.name)+'</span><br><small>'+esc(o.email)+'</small></td><td>'+o.n+'</td><td>'+Math.round(o.s/o.n)+'%</td><td>'+o.c+'</td></tr>'}).join('')||'<tr><td colspan="5">Abhi koi test nahi.</td></tr>'}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.stu');if(t){$('q').value=t.dataset.q;draw(t.dataset.q);$('q').scrollIntoView({behavior:'smooth',block:'center'})}});
 function draw(q){q=(q||'').toLowerCase();var a=rows.filter(function(r){return !q||(r.name+' '+r.email+' '+r.id+' '+r.title).toLowerCase().indexOf(q)>-1});
  $('tb').innerHTML=a.map(function(r){return '<tr><td>'+fd(r.t)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.title)+'</td><td>'+r.sc+'/'+r.n+' ('+r.pct+'%)</td><td>'+(r.pct>=60?'<code>'+esc(r.id)+'</code>':'-')+'</td></tr>'}).join('')||'<tr><td colspan="6">Koi record nahi mila.</td></tr>'}
 $('q').oninput=function(){draw(this.value)};

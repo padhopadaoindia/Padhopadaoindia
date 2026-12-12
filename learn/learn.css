@@ -35,3 +35,22 @@ summary{font-weight:700;cursor:pointer}
 .meta{font-size:14px;color:var(--mute)}
 footer{max-width:860px;margin:30px auto 0;padding:20px 16px 40px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media (max-width:520px){h1{font-size:26px}body{font-size:16px}.top a.cta{padding:7px 10px;font-size:14px}}
+
+/* ---- Print: logo header, copyright footer and watermark on every page ---- */
+.ppi-print,.ppi-print>tbody,.ppi-print>tbody>tr,.ppi-print>tbody>tr>td{display:block}.ppi-print>thead,.ppi-print>tfoot,.ppi-wm{display:none}
+@media print{
+  @page{size:A4;margin:12mm 12mm 12mm}
+  body{background:#fff;font-size:12.5pt;line-height:1.55}
+  .top,.crumb,.cta,.noprint{display:none!important}
+  table.ppi-print{display:table;width:100%;border-collapse:collapse}
+  .ppi-print>thead{display:table-header-group}.ppi-print>tfoot{display:table-footer-group}
+  .ppi-print>tbody{display:table-row-group}.ppi-print>tbody>tr{display:table-row}.ppi-print>tbody>tr>td{display:table-cell}
+  .ppi-print>thead td{padding-bottom:3mm}.ppi-print>tfoot td{padding-top:3mm}
+  .ppi-ph{display:flex;align-items:center;gap:10px;border-bottom:2px solid #2f8a1f;padding-bottom:2mm;font:700 11pt system-ui,sans-serif;color:#0f1b2d}
+  .ppi-ph img{width:9mm;height:9mm;border-radius:50%}.ppi-ph span{margin-left:auto;font-weight:500;font-size:9pt;color:#5a6b80}
+  .ppi-pf{text-align:center;font:9pt system-ui,sans-serif;color:#5a6b80;border-top:1px solid #dde5ee;padding-top:2mm}
+  .ppi-wm{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;z-index:-1;opacity:.07;pointer-events:none}
+  .ppi-wm img{width:110mm;height:110mm;border-radius:50%}
+  main{padding:0}.box,pre,figure,tr{break-inside:avoid}h2,h3{break-after:avoid}
+  a{color:inherit;text-decoration:none}
+}
