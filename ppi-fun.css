@@ -221,3 +221,29 @@ a.btn{display:inline-block;text-decoration:none}
 .fx-dc-o.ok{background:#e3f6dc;border-color:#2f8a1f}.fx-dc-o.bad{background:#fdecec;border-color:#cf2f35}
 .fx-dc-b{margin-top:10px;padding:11px 18px;border:0;border-radius:12px;background:#2f8a1f;color:#fff;font-weight:800;cursor:pointer}
 .fx-dc-b.alt{background:#fff;color:#0f1b2d;border:1px solid #c6d3e1}
+
+/* ===== Beautify pass (v18) ===== */
+html{scroll-behavior:smooth}
+::selection{background:#2f8a1f;color:#fff}
+@keyframes ppiUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ppiGlow{0%,100%{box-shadow:0 0 0 0 #f4b94055}50%{box-shadow:0 0 0 10px #f4b94000}}
+#p5>.c2,#p2>.c2,#p10>.c2,.qtl-card{animation:ppiUp .5s ease both}
+#p5>.c2:nth-child(2){animation-delay:.05s}#p5>.c2:nth-child(3){animation-delay:.1s}#p5>.c2:nth-child(4){animation-delay:.15s}
+.c2{border-radius:18px;transition:box-shadow .2s,transform .2s}
+.c2:hover{box-shadow:0 10px 28px #0f1b2d14}
+#tabs button{transition:transform .15s,background .15s,box-shadow .15s}
+#tabs button:hover{transform:translateY(-2px);box-shadow:0 6px 14px #0f1b2d14}
+#tabs button[aria-pressed="true"]{box-shadow:0 6px 16px #f59e0b55}
+.btn,button.opt{transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #2f8a1f33;filter:brightness(1.04)}
+.btn:active{transform:scale(.97)}
+.fx-dc .fx-dc-b:not(.alt){animation:ppiGlow 2.4s infinite}
+h2.sec{position:relative;padding-left:14px}
+h2.sec:before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:5px;border-radius:4px;background:linear-gradient(#2f8a1f,#f4b940)}
+.hero{box-shadow:0 18px 44px #0b3a5e33}
+.hero h2,.hero h1{text-shadow:0 2px 14px #0003}
+.qtl-card:hover span{transform:scale(1.15) rotate(-4deg)}.qtl-card span{transition:transform .2s;display:inline-block}
+.seo-static{opacity:.85}
+img[alt*="logo"]{transition:transform .3s}img[alt*="logo"]:hover{transform:rotate(-6deg) scale(1.05)}
+@media(max-width:480px){#tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}#tabs::-webkit-scrollbar{display:none}#tabs button{flex:0 0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
