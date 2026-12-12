@@ -857,7 +857,7 @@ var PASSMARK=60;
 Object.assign(U,{
 crt_h:['Aapka certificate','आपका सर्टिफिकेट','Your certificate'],
 crt_p:['Shabaash! Aapne test clear kiya. Apna naam likho aur certificate banao.','शाबाश! आपने टेस्ट क्लियर किया। अपना नाम लिखो और सर्टिफिकेट बनाओ।','Well done, you cleared the test. Enter your name to create your certificate.'],
-crt_n:['Certificate par likha jaane wala naam','सर्टिफिकेट पर लिखा जाने वाला नाम','Name to print on the certificate'],
+crt_n:['Certificate par likha jaane wala naam (certificate no. aur result Padhopadao India ke record me save hoga)','सर्टिफिकेट पर लिखा जाने वाला नाम (सर्टिफिकेट नंबर और रिज़ल्ट Padhopadao India के रिकॉर्ड में सेव होगा)','Name to print on the certificate (certificate no. and result are saved in Padhopadao India records)'],
 crt_b:['Certificate banao','सर्टिफिकेट बनाओ','Create certificate'],
 crt_d:['Certificate download karo: image (PNG / JPG) ya PDF','सर्टिफिकेट डाउनलोड करो: इमेज (PNG / JPG) या PDF','Download your certificate: image (PNG / JPG) or PDF'],
 crt_e:['Pehle apna naam likho.','पहले अपना नाम लिखो।','Please enter your name first.'],
@@ -865,6 +865,10 @@ crt_l:['Certificate paane ke liye kam se kam 60% score chahiye. Dobara koshish k
 crt_s:['LinkedIn par share karo aur doston ko bhi challenge do.','LinkedIn पर शेयर करो और दोस्तों को भी चैलेंज दो।','Share it on LinkedIn and challenge your friends.']});
 function certHash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36).toUpperCase().padStart(6,'0').slice(-6)}
 function dlB(id){return '<div class="row cdlr" style="margin-top:8px;gap:8px;flex-wrap:wrap"><button class="btn" type="button" data-cf="png" data-cid="'+id+'">🖼️ Image (PNG)</button><button class="btn" type="button" data-cf="jpg" data-cid="'+id+'">🖼️ Image (JPG)</button><button class="btn" type="button" data-cf="pdf" data-cid="'+id+'">📄 PDF</button></div>'}
+function ppiRec(r){try{var sent={};try{sent=JSON.parse(localStorage.getItem('qgsent')||'{}')}catch(e){}
+if(sent[r.id])return;var cnt=0;for(var k in sent)cnt++;cnt++;sent[r.id]=1;try{localStorage.setItem('qgsent',JSON.stringify(sent))}catch(e){}
+if(!window.CONTACT_EMAIL&&typeof CONTACT_EMAIL==='undefined')return;
+fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CONTACT_EMAIL),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({'Certificate No':r.id,Name:r.name,'Test / Course':r.title,Score:r.sc+' / '+r.n+' ('+r.pct+'%)',Grade:r.grade,'Date & Time':r.when,'Tests by this device':cnt,_subject:'Certificate '+r.id+' - '+r.name,_template:'table',_captcha:'false'})}).catch(function(){})}catch(e){}}
 function certGrade(p){return p>=90?'Distinction':p>=75?'Merit':'Pass'}
 var CU={};
 function dlHref(href,name){var a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}
@@ -889,7 +893,7 @@ function makeCert(name,title,sc,n,o){o=o||{};
  var ds=d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
  var ymd=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
  var id='PPI-'+(o.k||'MCQ')+'-'+ymd+'-'+certHash(name.toLowerCase()+'|'+title+'|'+ymd+'|'+sc);
- if(!o.re){CL=CL.filter(function(r){return r.id!==id});CL.push({id:id,name:name,title:title,sc:sc,n:n,o:{k:o.k||'MCQ',head:o.head,pre:o.pre,sline:o.sline},t:d.getTime()});cSaveL()}
+ if(!o.re){CL=CL.filter(function(r){return r.id!==id});CL.push({id:id,name:name,title:title,sc:sc,n:n,o:{k:o.k||'MCQ',head:o.head,pre:o.pre,sline:o.sline},t:d.getTime()});cSaveL();ppiRec({id:id,name:name,title:title,sc:sc,n:n,pct:pct,grade:certGrade(pct),when:d.toLocaleString('en-GB')})}
  function ls(v){try{x.letterSpacing=v+'px'}catch(e){}}
  function t(str,px,y,f,col,al,sp){x.font=f;x.fillStyle=col;x.textAlign=al||'center';ls(sp||0);x.fillText(str,px,y);ls(0)}
  // paper
