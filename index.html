@@ -628,7 +628,7 @@ function TLX(t,k){if(S.l===2)return t[k];var i=TL.indexOf(t),x=TRX.tl&&TRX.tl[i]
 
 </script>
 <script src="ppi-nldb.js?v=1"></script><script src="ppi-pv.js?v=1"></script>
-<script>
+<script src="ppi-sig.js?v=1"></script><script>
 var FREE=6,LC=['hi-Latn','hi','en'];
 var U={
 today:['Aaj ka term','आज का टर्म','Term of the day'],
@@ -875,6 +875,7 @@ var LZQ=[];function lzSrc(fn){var i=LZQ.push(fn)-1;return 'data:image/gif;base64
 function scan(r){if(!r.querySelectorAll)return;r.querySelectorAll('img[data-lz]').forEach(function(im){if(im.dataset.lzo)return;im.dataset.lzo=1;if(io)io.observe(im);else{var f=LZQ[im.getAttribute('data-lz')];if(f)im.src=f().url}})}
 function go(){scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
+var SIGI=new Image();try{SIGI.src=PPI_SIG}catch(e){}
 function certGrade(p){return p>=90?'Distinction':p>=75?'Merit':'Pass'}
 var CU={};
 function dlHref(href,name){var a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}
@@ -943,7 +944,7 @@ function makeCert(name,title,sc,n,o){o=o||{};
  x.fillStyle=GOLD2;x.beginPath();for(var k=0;k<48;k++){var a=k/48*Math.PI*2,r2=k%2?66:75;x.lineTo(Math.cos(a)*r2,Math.sin(a)*r2)}x.closePath();x.fill();
  x.fillStyle=GOLD;x.beginPath();x.arc(0,0,60,0,7);x.fill();
  x.save();x.beginPath();x.arc(0,0,54,0,7);x.clip();x.fillStyle='#0b0b0b';x.fillRect(-54,-54,108,108);try{if(lg&&lg.naturalWidth)x.drawImage(lg,-54,-54,108,108)}catch(e){}x.restore();x.restore();
- t('Ajay Yadav',W-300,fy-4,'italic 400 62px "Brush Script MT","Segoe Script","Snell Roundhand",cursive',NAVY);
+ if(SIGI.complete&&SIGI.naturalWidth){var sh=104,sw=sh*SIGI.naturalWidth/SIGI.naturalHeight;x.drawImage(SIGI,W-300-sw/2,fy+8-sh,sw,sh)}else t('Ajay Yadav',W-300,fy-4,'italic 400 62px "Brush Script MT","Segoe Script","Snell Roundhand",cursive',NAVY);
  x.strokeStyle=NAVY;x.lineWidth=2;x.beginPath();x.moveTo(W-460,fy+14);x.lineTo(W-140,fy+14);x.stroke();
  t('AJAY YADAV',W-300,fy+42,'700 19px Sora,Inter,Arial,sans-serif',NAVY,'center',3);
  t('Founder, Padhopadao India · Quality Professional',W-300,fy+68,'400 16px Sora,Inter,Arial,sans-serif',INK);
@@ -2658,7 +2659,7 @@ button{background:#2f8a1f;color:#fff}button:hover{background:#26731a}
 <p>for completing the</p>
 <p style="font-weight:800;font-size:20px;color:#17395b">ASQ CQE Full-Length Practice Mock Examination</p>
 <p id="certScore"></p><p id="certDate"></p>
-<div class="certfoot"><span>PADHOPADAO INDIA<br>Practice Assessment</span><span>____________________<br>Authorized Signature</span></div>
+<div class="certfoot"><span>PADHOPADAO INDIA<br>Practice Assessment</span><span style="text-align:center"><img src="__SIG__" alt="Signature of Ajay Yadav" style="height:56px;display:block;margin:0 auto -14px">____________________<br>Authorized Signature</span></div>
 <div class="disclaimer">Independent practice certificate only. Not issued, endorsed or accredited by ASQ. It does not represent ASQ CQE certification.</div>
 </div>
 <div class="navrow no-print"><button onclick="ppiDl('png')">Download Image (PNG)</button><button onclick="ppiDl('jpg')">Download Image (JPG)</button><button onclick="ppiDl('pdf')">Download PDF</button><button class="btn-secondary" onclick="window.print()">Print</button><button class="btn-secondary" onclick="downloadResult()">Download Result Summary</button><button class="btn-secondary" onclick="toggleReviewAnswers()">Show Answer Review</button></div>
@@ -2771,7 +2772,7 @@ window.rMock=function(){var el=document.getElementById('p18'),intro=document.get
  var hold=document.getElementById('mockHold');if(hold.firstChild)return;
  var h=document.getElementById('mockSrc').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<!--');
  var logo='';try{logo=document.querySelector('header img').src}catch(e){}
- h=h.split('__LOGO__').join(logo);
+ h=h.split('__LOGO__').join(logo).split('__SIG__').join('signature.png');
  var r=getRec();if(r&&r.name)h=h.replace('<input id="studentName"','<input id="studentName" value="'+E(r.name)+'"');
  var f=document.createElement('iframe');f.id='mockFrame';f.title='ASQ CQE Full-Length Mock Test';f.srcdoc=h;hold.appendChild(f);
 };
@@ -2927,7 +2928,7 @@ load(false);render();
 <div class="layout"><main><div class="meta"><span id="number"></span><span id="topic"></span></div><div class="question" id="qtext"></div><div id="opts"></div><div class="nav"><button class="secondary" onclick="prev()">← Previous</button><button onclick="next()">Save & Next →</button></div></main>
 <aside class="side"><b>Question Palette</b><div class="muted" style="font-size:12px">Click a number to navigate</div><div class="palette" id="palette"></div><div class="muted" id="answered"></div><button class="danger" style="width:100%;margin-top:14px" onclick="submitConfirm()">Submit Test</button></aside></div></section>
 <section id="result" class="panel result"><div class="eyebrow">Test completed</div><h1>GD&T Mock Test Result</h1><div class="score" id="pct">0%</div><div class="muted" id="scoreline"></div><div class="resultgrid"><div class="box"><strong id="right">0</strong><span>Correct</span></div><div class="box"><strong id="wrong">0</strong><span>Incorrect</span></div><div class="box"><strong id="blank">0</strong><span>Unanswered</span></div></div>
-<h3>Performance Certificate</h3><div class="certificate" id="cert"><img src="__LOGO__" alt="Padhopadao India logo"><div style="letter-spacing:4px;font-weight:800;color:#98702c">PADHOPADAO INDIA</div><div style="font:italic 18px Georgia,serif;color:#9b722b;margin-top:12px">Certificate of Mock Examination Performance</div><h2>Certificate of Achievement</h2><p>This certificate is proudly presented to</p><div class="student" id="certname"></div><p>for completing the</p><p style="font-weight:800;font-size:22px;color:#17395b">GD&T Mock Test</p><p id="certscore"></p><p id="certdate"></p><div class="certfoot"><span>PADHOPADAO INDIA<br>Practice Assessment</span><span>____________________<br>Authorized Signature</span></div><p style="font-size:11px;color:#6c604d;margin-top:20px">Independent practice certificate only. Not an ASME or other professional certification credential.</p></div>
+<h3>Performance Certificate</h3><div class="certificate" id="cert"><img src="__LOGO__" alt="Padhopadao India logo"><div style="letter-spacing:4px;font-weight:800;color:#98702c">PADHOPADAO INDIA</div><div style="font:italic 18px Georgia,serif;color:#9b722b;margin-top:12px">Certificate of Mock Examination Performance</div><h2>Certificate of Achievement</h2><p>This certificate is proudly presented to</p><div class="student" id="certname"></div><p>for completing the</p><p style="font-weight:800;font-size:22px;color:#17395b">GD&T Mock Test</p><p id="certscore"></p><p id="certdate"></p><div class="certfoot"><span>PADHOPADAO INDIA<br>Practice Assessment</span><span style="text-align:center"><img src="__SIG__" alt="Signature of Ajay Yadav" style="height:56px;display:block;margin:0 auto -14px">____________________<br>Authorized Signature</span></div><p style="font-size:11px;color:#6c604d;margin-top:20px">Independent practice certificate only. Not an ASME or other professional certification credential.</p></div>
 <div class="note" id="feedback"></div><div class="nav no-print"><button onclick="ppiDl('png')">Download Image (PNG)</button><button onclick="ppiDl('jpg')">Download Image (JPG)</button><button onclick="ppiDl('pdf')">Download PDF</button><button class="secondary" onclick="window.print()">Print</button><button class="secondary" onclick="downloadResult()">Download Result</button><button class="secondary" onclick="toggleReview()">Show Answer Review</button></div><div class="review" id="review"></div></section>
 <footer>© Padhopadao India • Original GD&T practice questions</footer></div>
 <script>
@@ -2992,7 +2993,7 @@ window.rMock=function(){_rM();var el=document.getElementById('p18'),mi=document.
  gi.innerHTML='<div class="c2 mkh"><div class="lb2">📐 '+XL(T.ml)+'</div><h2>'+XL(T.gi)+'</h2><p style="margin:0">'+XL(T.mt)+'</p></div>';
  var g=window.mockSel==='gdt',aq=window.mockSel==='cqe';mi.hidden=!aq;mh.hidden=!aq;gi.hidden=!g;gh.hidden=!g;
  if(g&&!gh.firstChild){var h=document.getElementById('gdtSrc').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<!--');
-  var logo='';try{logo=document.querySelector('header img').src}catch(e){}h=h.split('__LOGO__').join(logo);
+  var logo='';try{logo=document.querySelector('header img').src}catch(e){}h=h.split('__LOGO__').join(logo).split('__SIG__').join('signature.png');
   var nm='';try{var a=getG()||JSON.parse(localStorage.getItem('ppiCqe')||'null');nm=a&&a.name||''}catch(e){}
   if(nm)h=h.replace('<input id="candidate"','<input id="candidate" value="'+E(nm)+'"');
   var f=document.createElement('iframe');f.id='gdtFrame';f.title='GD&T 90-Question Mock Test';f.srcdoc=h;f.style.cssText='display:block;width:100%;border:0;border-radius:18px;min-height:720px;background:#071426;box-shadow:0 16px 40px rgba(7,20,38,.35)';gh.appendChild(f)}
@@ -3129,7 +3130,7 @@ window.rMock=function(){_rM();var el=document.getElementById('p18'),pk=document.
  mi.innerHTML='<div class="c2 mkh"><div class="lb2">🏭 '+XL(T.ml)+'</div><h2>'+XL(T.gi)+'</h2><p style="margin:0">'+XL(T.mt)+'</p></div>';
  mi.hidden=!sel;mh.hidden=!sel;
  if(sel&&!mh.firstChild){var h=document.getElementById('mfgSrc').textContent.replace(/<\\\/script/g,'</script').replace(/<\\!--/g,'<!--');
-  var logo='';try{logo=document.querySelector('header img').src}catch(e){}h=h.split('__LOGO__').join(logo);
+  var logo='';try{logo=document.querySelector('header img').src}catch(e){}h=h.split('__LOGO__').join(logo).split('__SIG__').join('signature.png');
   var nm='';try{var q=JSON.parse(localStorage.getItem('ppiGdt')||localStorage.getItem('ppiCqe')||'null');nm=q&&q.name||''}catch(e){}
   if(nm)h=h.replace('<input id="studentName"','<input id="studentName" value="'+E(nm)+'"');
   var f=document.createElement('iframe');f.id='mfgFrame';f.title='Manufacturing Quality Certification Mock Test';f.srcdoc=h;f.style.cssText='display:block;width:100%;border:0;border-radius:18px;min-height:720px;background:#f3f6fb;box-shadow:0 16px 40px rgba(7,20,38,.25)';mh.appendChild(f)}
