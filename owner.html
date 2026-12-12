@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light">
+<title>Owner dashboard | Padhopadao India</title>
+<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f6f8f3;--ink:#0f1b2d;--mute:#5b6779;--line:#dfe5da;--green:#2f8a1f;--gs:#e6f3e1;--gold:#b86a00;--red:#cf2f35;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Mukta,system-ui,sans-serif;padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.w{max-width:1000px;margin:0 auto}header{display:flex;align-items:center;gap:12px;padding:14px 0}header img{width:56px;height:56px;border-radius:50%}
+h1{font:800 24px/1.15 'Baloo 2',system-ui,sans-serif;margin:0}h2{font:800 19px 'Baloo 2',system-ui,sans-serif;margin:0 0 8px}.s{color:var(--mute);font-size:14px;margin:0}
+.c{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.b{appearance:none;border:0;border-radius:10px;padding:11px 16px;font:700 15px Mukta,system-ui,sans-serif;cursor:pointer;background:var(--green);color:#fff;min-height:44px}.b.a{background:#fff;color:var(--ink);border:2px solid var(--line)}
+input[type=search]{width:100%;max-width:360px;padding:11px 12px;border:2px solid var(--line);border-radius:10px;font:inherit}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.g div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}.g b{display:block;font:800 26px 'Baloo 2',system-ui,sans-serif;color:var(--green)}.g span{font-size:13px;color:var(--mute)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);padding:8px;border-bottom:2px solid var(--line);position:sticky;top:0;background:#fff}td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+code{background:var(--gs);color:#1f5e14;padding:2px 6px;border-radius:6px;font:600 12.5px ui-monospace,Menlo,monospace;white-space:nowrap}
+.m{font-size:14px;margin:8px 0}.m.e{color:var(--red)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.pf{display:none;text-align:center;font-size:12px;color:var(--mute);margin-top:18px}
+@media print{body{background:#fff}.np{display:none!important}.pf{display:block}}
+</style></head><body><div class="w">
+<header><img src="logo.png" alt="Padhopadao India logo" width="56" height="56"><div><h1>Owner dashboard</h1><p class="s">Padhopadao India &middot; Founder: Ajay Yadav</p></div></header>
+<div id="gate" class="c"><h2>Owner login</h2><p class="s">Sirf owner ka Google account is page ko khol sakta hai.</p><div class="m" id="gm" role="alert"></div><button class="b" id="gin" type="button">Google se login karo</button></div>
+<div id="main" hidden>
+ <div class="row np" style="justify-content:space-between"><p class="s" id="who"></p><div class="row"><button class="b a" id="csv" type="button">CSV download</button><button class="b a" id="prn" type="button">Print</button><button class="b a" id="out" type="button">Logout</button></div></div>
+ <div class="g" id="st" style="margin-top:10px"></div>
+ <div class="c"><div class="row np" style="margin-bottom:8px"><h2 style="margin:0">Saare test</h2><input id="q" type="search" placeholder="Naam, email ya certificate no. search karo"></div><div class="tw"><table><thead><tr><th>Date</th><th>Student</th><th>Email</th><th>Test</th><th>Score</th><th>Certificate no.</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+ <div class="c"><h2>Students</h2><div class="tw"><table><thead><tr><th>Naam</th><th>Email</th><th>Test</th><th>Last active</th></tr></thead><tbody id="ub"></tbody></table></div></div>
+</div>
+<div class="pf"><img src="logo.png" alt="" width="26" height="26" style="vertical-align:middle;border-radius:50%"> &copy; 2026 Padhopadao India &middot; www.padhopadaoindia.com &middot; Founder: Ajay Yadav</div>
+</div>
+<script src="ppi-config.js"></script>
+<script>
+(function(){
+var C=window.PPI_FB||{},OWN=(C.owner||'').toLowerCase(),B='https://www.gstatic.com/firebasejs/10.14.1/',F=null,rows=[];
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fd(t){return t?new Date(t).toLocaleString('en-GB',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'-'}
+function gm(t,ok){$('gm').textContent=t;$('gm').className='m'+(ok?'':' e')}
+if(!C.apiKey){gm('Firebase abhi set nahi hua. ppi-config.js me config paste karo (FIREBASE_SETUP.md dekho).');$('gin').disabled=true;return}
+function init(){if(F)return Promise.resolve(F);return Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){
+ var app=m[0].initializeApp({apiKey:C.apiKey,authDomain:C.authDomain,projectId:C.projectId,appId:C.appId});F={A:m[1],S:m[2],auth:m[1].getAuth(app)};F.db=F.S.getFirestore(app);
+ F.A.onAuthStateChanged(F.auth,gate);return F})}
+function gate(u){
+ if(!u){$('gate').hidden=false;$('main').hidden=true;return}
+ if(!u.email||u.email.toLowerCase()!==OWN||!u.emailVerified){gm('Access nahi mila: '+(u.email||'')+' owner account nahi hai.');F.A.signOut(F.auth);return}
+ $('gate').hidden=true;$('main').hidden=false;$('who').textContent='Login: '+u.email;load()}
+function load(){var S=F.S;
+ Promise.all([S.getDocs(S.collection(F.db,'users')),S.getDocs(S.collectionGroup(F.db,'tests'))]).then(function(r){
+  var U={};r[0].forEach(function(d){var x=d.data();x.uid=d.id;x.n=0;U[d.id]=x});
+  rows=[];r[1].forEach(function(d){var t=d.data(),uid=d.ref.parent.parent.id,u=U[uid]||{};if(U[uid])U[uid].n++;rows.push({t:t.t||0,name:t.name||u.name||'',email:u.email||'',title:t.title||'',sc:t.sc,n:t.n,pct:t.pct,id:t.id})});
+  rows.sort(function(a,b){return b.t-a.t});
+  var us=Object.keys(U).map(function(k){return U[k]}).sort(function(a,b){return (b.lastSeen||0)-(a.lastSeen||0)});
+  var cert=rows.filter(function(x){return x.pct>=60}).length,wk=rows.filter(function(x){return Date.now()-x.t<7*864e5}).length;
+  $('st').innerHTML='<div><b>'+us.length+'</b><span>Students</span></div><div><b>'+rows.length+'</b><span>Total test</span></div><div><b>'+cert+'</b><span>Certificates</span></div><div><b>'+wk+'</b><span>Test (pichhle 7 din)</span></div>';
+  $('ub').innerHTML=us.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+u.n+'</td><td>'+fd(u.lastSeen)+'</td></tr>'}).join('')||'<tr><td colspan="4">Abhi koi student nahi.</td></tr>';
+  draw('')}).catch(function(e){$('st').innerHTML='<div class="m e" style="grid-column:1/-1">Data load nahi hua ('+esc(e&&e.code||'error')+'). Firestore rules publish kiye? FIREBASE_SETUP.md dekho.</div>'})}
+function draw(q){q=(q||'').toLowerCase();var a=rows.filter(function(r){return !q||(r.name+' '+r.email+' '+r.id+' '+r.title).toLowerCase().indexOf(q)>-1});
+ $('tb').innerHTML=a.map(function(r){return '<tr><td>'+fd(r.t)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.title)+'</td><td>'+r.sc+'/'+r.n+' ('+r.pct+'%)</td><td>'+(r.pct>=60?'<code>'+esc(r.id)+'</code>':'-')+'</td></tr>'}).join('')||'<tr><td colspan="6">Koi record nahi mila.</td></tr>'}
+$('q').oninput=function(){draw(this.value)};
+$('prn').onclick=function(){window.print()};
+$('csv').onclick=function(){var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'},l=[['Date','Student','Email','Test','Score','Percent','Certificate no.'].map(q).join(',')];
+ rows.forEach(function(r){l.push([fd(r.t),r.name,r.email,r.title,r.sc+'/'+r.n,r.pct+'%',r.pct>=60?r.id:''].map(q).join(','))});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+l.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Padhopadao_India_Student_Tests.csv';document.body.appendChild(a);a.click();a.remove()};
+$('out').onclick=function(){F.A.signOut(F.auth)};
+$('gin').onclick=function(){gm('',1);init().then(function(f){return f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}).catch(function(e){gm(e&&e.code==='auth/popup-closed-by-user'?'':'Login nahi hua. Firebase me Google sign-in on hai?')})};
+init().catch(function(){gm('Firebase se connect nahi ho paya.')});
+})();
+</script></body></html>

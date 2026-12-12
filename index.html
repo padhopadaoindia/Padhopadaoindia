@@ -900,7 +900,7 @@ function makeCert(name,title,sc,n,o){o=o||{};
  var ds=d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
  var ymd=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
  var id='PPI-'+(o.k||'MCQ')+'-'+ymd+'-'+certHash(name.toLowerCase()+'|'+title+'|'+ymd+'|'+sc);
- if(!o.re){CL=CL.filter(function(r){return r.id!==id});CL.push({id:id,name:name,title:title,sc:sc,n:n,o:{k:o.k||'MCQ',head:o.head,pre:o.pre,sline:o.sline},t:d.getTime()});cSaveL();ppiRec({id:id,name:name,title:title,sc:sc,n:n,pct:pct,grade:certGrade(pct),when:d.toLocaleString('en-GB')})}
+ if(!o.re){CL=CL.filter(function(r){return r.id!==id});CL.push({id:id,name:name,title:title,sc:sc,n:n,o:{k:o.k||'MCQ',head:o.head,pre:o.pre,sline:o.sline},t:d.getTime()});cSaveL();ppiRec({id:id,name:name,title:title,sc:sc,n:n,pct:pct,grade:certGrade(pct),when:d.toLocaleString('en-GB')});try{window.ppiCloud&&ppiCloud.record({id:id,name:name,title:title,sc:sc,n:n,pct:pct,grade:certGrade(pct),k:o.k||'MCQ',t:d.getTime()})}catch(e){}}
  function ls(v){try{x.letterSpacing=v+'px'}catch(e){}}
  function t(str,px,y,f,col,al,sp){x.font=f;x.fillStyle=col;x.textAlign=al||'center';ls(sp||0);x.fillText(str,px,y);ls(0)}
  // paper
@@ -3145,6 +3145,6 @@ render();
 })();
 </script>
 <link rel="stylesheet" href="ppi-fun.css?v=18">
-<script src="ppi-fun.js?v=17"></script>
+<script src="ppi-fun.js?v=17"></script><script src="ppi-config.js?v=1"></script><script src="ppi-auth.js?v=1" defer></script>
 </body>
 </html>

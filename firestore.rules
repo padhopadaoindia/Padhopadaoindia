@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Owner = sirf ye verified Google account
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == 'padhopadaoindia@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isMe(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read, write: if isMe(uid);
+      allow read: if isOwner();
+
+      match /tests/{id} {
+        allow read, delete: if isMe(uid);
+        allow create, update: if isMe(uid)
+          && request.resource.data.keys().hasOnly(['id','name','title','sc','n','pct','grade','k','t'])
+          && request.resource.data.id == id;
+        allow read: if isOwner();
+      }
+    }
+
+    // Owner ko saare students ke tests ek saath padhne ke liye
+    match /{path=**}/tests/{id} {
+      allow read: if isOwner();
+    }
+  }
+}
