@@ -7,7 +7,7 @@ var TL=[
  {t:2,i:'🧰',n:['Quality Tools','क्वालिटी टूल्स','Quality Tools'],d:['7 QC Tools, RootCause IQ','7 QC Tools, RootCause IQ','7 QC Tools, RootCause IQ']},
  {t:19,i:'🎬',n:['Videos','वीडियो','Videos'],d:['GRR, PPAP aur aur','GRR, PPAP और बहुत कुछ','GRR, PPAP and more']},
  {t:12,i:'💼',n:['Interview Prep','इंटरव्यू प्रेप','Interview Prep'],d:['300 sawal-jawab','300 सवाल-जवाब','300 questions & answers']}
-],H=['Kahan se shuru karu?','कहाँ से शुरू करूँ?','Where do I start?'],F=['Sab kuch free · Certificate par unique ID · Founder: Ajay Yadav','सब कुछ फ़्री · सर्टिफ़िकेट पर यूनिक ID · फ़ाउंडर: अजय यादव','All free · Unique ID on certificates · Founder: Ajay Yadav'];
+],H=['Kahan se shuru karu?','कहाँ से शुरू करूँ?','Where do I start?'],F=['Free me shuru karo · Certificate par unique ID · Founder: Ajay Yadav','फ़्री में शुरू करो · सर्टिफ़िकेट पर यूनिक ID · फ़ाउंडर: अजय यादव','Start free · Unique ID on certificates · Founder: Ajay Yadav'];
 function L(){try{return typeof S.l==='number'?S.l:0}catch(e){return 0}}
 function css(){if(document.getElementById('hm-css'))return;var s=document.createElement('style');s.id='hm-css';s.textContent=
 '#qsGrid{grid-column:1/-1}.qs-h{font:800 20px Baloo 2,Mukta,system-ui,sans-serif;color:#0f1b2d;margin:2px 0 10px}.qs-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:640px){.qs-g{grid-template-columns:repeat(3,1fr)}}'+

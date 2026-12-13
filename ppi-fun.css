@@ -251,3 +251,7 @@ img[alt*="logo"]{transition:transform .3s}img[alt*="logo"]:hover{transform:rotat
 #p5>.fx-dc,#p5>#pjLab,#p5>#lbLab{grid-column:1/-1}
 #p5>#pjLab,#p5>#lbLab{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
 #p5>.fx-dc{max-width:780px;width:100%;margin-left:auto;margin-right:auto}
+/* tap targets */
+.fx-chip{min-height:40px;display:inline-flex;align-items:center}.pill{min-height:40px;display:inline-flex;align-items:center}
+.fx-guides{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.fx-guides a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #cfe3c6;border-radius:999px;background:#fff;color:#1f5e14;font-weight:700;text-decoration:none}
+#seo-static li a,#seo-static p a{display:inline-block;padding:10px 2px;min-height:40px;line-height:1.3}
