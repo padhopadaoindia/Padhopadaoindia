@@ -247,3 +247,7 @@ h2.sec:before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:5px
 img[alt*="logo"]{transition:transform .3s}img[alt*="logo"]:hover{transform:rotate(-6deg) scale(1.05)}
 @media(max-width:480px){#tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}#tabs::-webkit-scrollbar{display:none}#tabs button{flex:0 0 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* home: stop tall cards leaving empty columns */
+#p5>.fx-dc,#p5>#pjLab,#p5>#lbLab{grid-column:1/-1}
+#p5>#pjLab,#p5>#lbLab{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+#p5>.fx-dc{max-width:780px;width:100%;margin-left:auto;margin-right:auto}
