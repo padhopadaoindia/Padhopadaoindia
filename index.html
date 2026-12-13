@@ -664,7 +664,7 @@ var T=[
 {n:'OEE',c:'p',m:['Overall Equipment Effectiveness: machine kitni achhi tarah use ho rahi hai. OEE = Availability × Performance × Quality.','ओवरऑल इक्विपमेंट इफेक्टिवनेस: मशीन कितनी अच्छी तरह इस्तेमाल हो रही है। OEE = Availability × Performance × Quality।','Overall Equipment Effectiveness: how well a machine is being used. OEE = Availability × Performance × Quality.'],e:['Machine band rahi, slow chali aur defect bane to OEE gir jata hai.','मशीन बंद रही, धीमी चली और डिफेक्ट बने तो OEE गिर जाता है।','Downtime, slow running and defects all pull OEE down.']}
 ];
 var S={prem:false,saved:[],cat:'all',q:'',l:0};
-try{var x=JSON.parse(localStorage.getItem('qg')||'{}');S.prem=!!x.prem;S.saved=x.saved||[];S.l=x.l||0}catch(e){}
+try{var x=JSON.parse(localStorage.getItem('qg')||'{}');S.prem=!!x.prem;S.saved=x.saved||[];S.l=x.l||0}catch(e){}S.prem=true;
 function save(){try{localStorage.setItem('qg',JSON.stringify({prem:S.prem,saved:S.saved,l:S.l}))}catch(e){}}
 function esc(s){return String(s==null?'':s).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function u(k){return U[k][S.l]}
@@ -3144,7 +3144,7 @@ window.addEventListener('message',function(e){var f=document.getElementById('mfg
 render();
 })();
 </script>
-<link rel="stylesheet" href="ppi-fun.css?v=21">
+<link rel="stylesheet" href="ppi-fun.css?v=22">
 <script src="ppi-fun.js?v=17"></script><script src="ppi-config.js?v=2"></script><script src="ppi-auth.js?v=3" defer></script><script src="ppi-pwa.js?v=2" defer></script><script src="ppi-proj.js?v=1" defer></script><script src="ppi-labs.js?v=3" defer></script><script src="ppi-home.js?v=3" defer></script><script src="ppi-theme.js?v=1" defer></script>
 <link rel="stylesheet" href="ppi-theme.css?v=3"></body>
 </html>
