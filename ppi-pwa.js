@@ -12,5 +12,6 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
   document.getElementById('ppi-inst-y').onclick=function(){dp.prompt();dp.userChoice.then(function(){d.remove();dp=null})};
   document.getElementById('ppi-inst-n').onclick=function(){d.remove();try{localStorage.setItem(KEY,'1')}catch(e){}}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()});
+window.ppiInstall=function(){if(!dp)return false;dp.prompt();dp.userChoice.then(function(){dp=null});return true};
 window.addEventListener('appinstalled',function(){var d=document.getElementById('ppi-inst');if(d)d.remove()});
 })();
