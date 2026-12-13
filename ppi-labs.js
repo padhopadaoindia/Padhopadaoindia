@@ -1,6 +1,6 @@
 /* Padhopadao India: interactive Quality Labs on the home page (Cpk, GD&T bonus tolerance, SPC control chart). */
 (function(){
-var tab='cpk',P={mu:15.8,sg:1.2},B={size:10.1,off:0.08},C={seed:7,mode:'ok'},done={};
+var tab='cpk',PA=[42,27,15,9,5,2],FM={s:8,o:5,d:6},P={mu:15.8,sg:1.2},B={size:10.1,off:0.08},C={seed:7,mode:'ok'},done={};
 var T={
  h:['Interactive Quality Labs','इंटरैक्टिव क्वालिटी लैब्स','Interactive Quality Labs'],
  sub:['Slider chalao aur result live badalte dekho. Yahi sabse tez tareeka hai samajhne ka.','स्लाइडर चलाओ और रिज़ल्ट लाइव बदलते देखो। यही समझने का सबसे तेज़ तरीका है।','Move the sliders and watch the result change live. The fastest way to understand it.'],
@@ -23,7 +23,17 @@ var T={
  r3:['Rule 3: lagatar 8 point center line ke ek hi side','रूल 3: लगातार 8 पॉइंट सेंटर लाइन के एक ही तरफ़','Rule 3: 8 points in a row on one side of the centre line'],
  r4:['Rule 4: lagatar 6 point upar ya neeche badhte (trend)','रूल 4: लगातार 6 पॉइंट ऊपर या नीचे बढ़ते (ट्रेंड)','Rule 4: 6 points in a row steadily rising or falling (trend)'],
  sx:['Control limits process ki apni awaaz hain. Point limit ke andar ho tab bhi shift ya trend ho sakta hai, isliye rules dekhte hain, sirf limit nahi.','कंट्रोल लिमिट्स प्रोसेस की अपनी आवाज़ हैं। पॉइंट लिमिट के अंदर हो तब भी शिफ्ट या ट्रेंड हो सकता है, इसलिए रूल्स देखते हैं, सिर्फ़ लिमिट नहीं।','Control limits are the process\'s own voice. Points can be inside the limits and still show a shift or trend, so we check rules, not just limits.'],
- cl:['Center','सेंटर','Centre']
+ cl:['Center','सेंटर','Centre'], tpa:['Pareto','पैरेटो','Pareto'],tfm:['FMEA RPN','FMEA RPN','FMEA RPN'],
+ pan:['Scratch','Dent','Burr','Crack','Paint','Other'],
+ pav:['Vital few (80% problem yahin se)','वाइटल फ्यू (80% प्रॉब्लम यहीं से)','Vital few (80% of the problem)'],
+ pax:['Defect count slider se badlo. Bars khud sort hote hain aur laal line cumulative % dikhati hai. Pehle sabse lambe 1-2 bars par kaam karo: wahi sabse zyada fayda dete hain.','डिफ़ेक्ट काउंट स्लाइडर से बदलो। बार्स खुद सॉर्ट होते हैं और लाल लाइन कमुलेटिव % दिखाती है। पहले सबसे लंबे 1-2 बार पर काम करो: वही सबसे ज़्यादा फ़ायदा देते हैं।','Change counts with the sliders. Bars sort themselves and the red line shows cumulative %. Fix the tallest 1-2 bars first: they give the biggest payoff.'],
+ total:['Total','टोटल','Total'],
+ sev:['Severity S (asar kitna gambhir)','सेवेरिटी S (असर कितना गंभीर)','Severity S (how serious)'],occ:['Occurrence O (kitni baar hota hai)','ऑकरेंस O (कितनी बार होता है)','Occurrence O (how often)'],det:['Detection D (pakadna kitna mushkil)','डिटेक्शन D (पकड़ना कितना मुश्किल)','Detection D (how hard to catch)'],
+ rh:['HIGH: turant action lo','HIGH: तुरंत एक्शन लो','HIGH: act now'],rm:['MEDIUM: action plan banao','MEDIUM: एक्शन प्लान बनाओ','MEDIUM: plan an action'],rl:['LOW: monitor karo','LOW: मॉनिटर करो','LOW: monitor'],
+ fx:['RPN = S × O × D (max 1000). Dhyan rakho: S 9 ya 10 ho (safety) to RPN chhota ho tab bhi pehle action lo. Action ke baad O ya D kam karke RPN dobara nikalo.','RPN = S × O × D (अधिकतम 1000)। ध्यान रखो: S 9 या 10 हो (सेफ़्टी) तो RPN छोटा हो तब भी पहले एक्शन लो। एक्शन के बाद O या D घटाकर RPN दोबारा निकालो।','RPN = S × O × D (max 1000). Note: if S is 9 or 10 (safety), act first even when RPN is small. After the action, lower O or D and recalculate.'],
+ f1:['Brake line leak','ब्रेक लाइन लीक','Brake line leak'],f2:['Paint peel','पेंट छिलना','Paint peel'],f3:['Label misprint','लेबल मिसप्रिंट','Label misprint'],
+ sh:['WhatsApp par share karo','WhatsApp पर शेयर करो','Share on WhatsApp'],
+ shm:['Maine Padhopadao India ke Quality Labs try kiye (Cpk, GD&T, SPC, Pareto, FMEA). Free me seekho:','मैंने Padhopadao India के Quality Labs ट्राई किए (Cpk, GD&T, SPC, Pareto, FMEA)। फ्री में सीखो:','I tried the Padhopadao India Quality Labs (Cpk, GD&T, SPC, Pareto, FMEA). Learn free:']
 };
 function L(){try{return(window.S&&typeof S.l==='number')?S.l:0}catch(e){return 0}}
 function t(k){var a=T[k];return a[L()]||a[0]}
@@ -92,6 +102,24 @@ function spcHtml(){var a=data(),R=rules(a),W=300,H=170,x0=24,x1=292,X=function(i
   '<div class="lb-vd '+(hits.length?'r':'g')+'">'+(hits.length?'⚠ '+hits.length+' rule violate':'✓ In control')+'</div>'+
   '<ul class="lb-rl">'+(hits.length?hits.map(function(k){return '<li>'+t(k)+'</li>'}).join(''):'<li>'+t('ok')+'</li>')+'</ul><p class="lb-note">'+t('sx')+'</p>'}
 
+
+/* ---- Lab 4: Pareto ---- */
+function paretoHtml(){var names=T.pan[L()]?null:null,nm=['Scratch','Dent','Burr','Crack','Paint','Other'],it=PA.map(function(v,i){return{n:nm[i],v:v,i:i}}).sort(function(a,b){return b.v-a.v}),tot=it.reduce(function(a,b){return a+b.v},0)||1,cum=0,W=300,H=170,bw=34,mx=Math.max.apply(null,it.map(function(x){return x.v}))||1,g='',pts=[],vital=[],hit=false;
+ it.forEach(function(x,k){cum+=x.v;x.c=cum/tot*100;if(!hit){vital.push(x.n);if(x.c>=80)hit=true}var h=x.v/mx*105,bx=26+k*43;g+='<rect x="'+bx+'" y="'+(135-h)+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+(vital.indexOf(x.n)>-1?'#2f8a1f':'#9bb3c8')+'"/><text x="'+(bx+bw/2)+'" y="150" font-size="9" text-anchor="middle" fill="#0f1b2d">'+x.n+'</text><text x="'+(bx+bw/2)+'" y="'+(130-h)+'" font-size="9" text-anchor="middle" fill="#0f1b2d">'+x.v+'</text>';pts.push((bx+bw/2).toFixed(1)+','+(135-x.c/100*110).toFixed(1))});
+ g+='<line x1="22" x2="290" y1="'+(135-0.8*110)+'" y2="'+(135-0.8*110)+'" stroke="#b86a00" stroke-dasharray="4 3"/><text x="290" y="'+(135-0.8*110-3)+'" font-size="9" text-anchor="end" fill="#b86a00">80%</text><polyline fill="none" stroke="#cf2f35" stroke-width="2" points="'+pts.join(' ')+'"/>'+pts.map(function(p){var q=p.split(',');return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="3" fill="#cf2f35"/>'}).join('');
+ var sl=PA.map(function(v,i){return '<div class="lb-sl lb-sm"><label for="lbP'+i+'">'+nm[i]+': <b>'+v+'</b></label><input id="lbP'+i+'" data-pa="'+i+'" type="range" min="0" max="100" step="1" value="'+v+'"></div>'}).join('');
+ return '<div class="lb-g2">'+sl+'</div><svg viewBox="0 0 '+W+' '+H+'" class="lb-svg" role="img" aria-label="Pareto chart"><rect width="'+W+'" height="'+H+'" rx="10" fill="#fff"/>'+g+'</svg>'+
+  '<div class="lb-st"><div><b>'+tot+'</b><span>'+t('total')+'</span></div><div><b>'+vital.length+'</b><span>Vital few</span></div><div><b>'+Math.round(it[vital.length-1].c)+'%</b><span>Cumulative</span></div></div>'+
+  '<div class="lb-vd g">'+t('pav')+': '+vital.join(' + ')+'</div><p class="lb-note">'+t('pax')+'</p>'}
+
+/* ---- Lab 5: FMEA RPN ---- */
+function fmeaHtml(){var rpn=FM.s*FM.o*FM.d,lv=(rpn>=200||FM.s>=9)?['rh','r']:rpn>=100?['rm','y']:['rl','g'];
+ function sl(id,k,lb){return '<div class="lb-sl"><label for="'+id+'">'+t(lb)+': <b>'+FM[k]+'</b></label><input id="'+id+'" data-fm="'+k+'" type="range" min="1" max="10" step="1" value="'+FM[k]+'"></div>'}
+ var pc=Math.min(rpn/1000,1)*100;
+ return '<div class="lb-pre"><button type="button" data-fp="9,3,7">'+t('f1')+'</button><button type="button" data-fp="4,6,4">'+t('f2')+'</button><button type="button" data-fp="2,4,3">'+t('f3')+'</button></div>'+sl('lbS','s','sev')+sl('lbO','o','occ')+sl('lbD','d','det')+
+  '<div class="lb-st"><div><b>'+FM.s+'</b><span>S</span></div><div><b>'+FM.o+' × '+FM.d+'</b><span>O × D</span></div><div><b>'+rpn+'</b><span>RPN</span></div></div>'+
+  '<div class="lb-bar" aria-hidden="true"><i style="width:'+pc+'%"></i></div><div class="lb-vd '+lv[1]+'">'+t(lv[0])+' · RPN '+rpn+'</div><p class="lb-note">'+t('fx')+'</p>'}
+
 /* ---- card ---- */
 function css(){if(document.getElementById('lb-css'))return;var s=document.createElement('style');s.id='lb-css';s.textContent=
 '.lb{background:#fff;border:1px solid #dfe5da;border-radius:14px;padding:16px}.lb-sub{margin:4px 0 10px;color:#5b6779;font-size:14px}'+
@@ -102,18 +130,21 @@ function css(){if(document.getElementById('lb-css'))return;var s=document.create
 '.lb-st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.lb-st div{background:#f6f8f3;border:1px solid #dfe5da;border-radius:10px;padding:8px 10px}.lb-st b{display:block;font:800 21px Baloo 2,system-ui,sans-serif;color:#2f8a1f}.lb-st span{font-size:12px;color:#5b6779}'+
 '.lb-vd{border-radius:10px;padding:10px 12px;font-weight:800;margin:8px 0}.lb-vd.g{background:#e6f3e1;color:#1f5e14}.lb-vd.y{background:#fbefd9;color:#7a4600}.lb-vd.r{background:#fbe5e6;color:#8f1b20}'+
 '.lb-note{background:#f6f8f3;border-radius:10px;padding:10px 12px;font-size:14px;margin:8px 0 0}.lb-rl{margin:6px 0;padding-left:20px;font-size:14px}'+
-'.lb-fcf{display:inline-flex;border:2px solid #0f1b2d;border-radius:4px;font:700 16px ui-monospace,Menlo,monospace;margin:4px 0 8px}.lb-fcf span{padding:5px 12px;border-right:2px solid #0f1b2d}.lb-fcf span:last-child{border-right:0}';document.head.appendChild(s)}
-function body(c){var b=c.querySelector('#lbBody');b.innerHTML=tab==='cpk'?cpkHtml():tab==='bonus'?bonusHtml():spcHtml();
- c.querySelectorAll('.lb-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===tab)})}
+'.lb-g2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.lb-sm label{font-size:13px}.lb-bar{height:10px;background:#e7ecef;border-radius:99px;overflow:hidden;margin:8px 0}.lb-bar i{display:block;height:100%;background:linear-gradient(90deg,#2f8a1f,#b86a00,#cf2f35);transition:width .2s}.lb-sh{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:12px;border-radius:10px;background:#1fa855;color:#fff;font:800 15px Mukta,system-ui,sans-serif;text-decoration:none;min-height:44px}.lb-tabs{flex-wrap:wrap}.lb-tabs button{flex:1 1 30%}.lb-fcf{display:inline-flex;border:2px solid #0f1b2d;border-radius:4px;font:700 16px ui-monospace,Menlo,monospace;margin:4px 0 8px}.lb-fcf span{padding:5px 12px;border-right:2px solid #0f1b2d}.lb-fcf span:last-child{border-right:0}';document.head.appendChild(s)}
+function body(c){var b=c.querySelector('#lbBody');b.innerHTML=tab==='cpk'?cpkHtml():tab==='bonus'?bonusHtml():tab==='pa'?paretoHtml():tab==='fm'?fmeaHtml():spcHtml();
+ var sh=c.querySelector('#lbSh');if(sh)sh.href='https://wa.me/?text='+encodeURIComponent(t('shm')+' https://www.padhopadaoindia.com/');c.querySelectorAll('.lb-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===tab)})}
 function build(){var c=document.createElement('div');c.className='c2 lb no-print';c.id='lbLab';
- c.innerHTML='<div class="lb-h lb2">🧪 '+t('h')+'</div><p class="lb-sub">'+t('sub')+'</p><div class="lb-tabs" role="group"><button type="button" data-t="cpk">'+t('tcpk')+'</button><button type="button" data-t="bonus">'+t('tb')+'</button><button type="button" data-t="spc">'+t('tspc')+'</button></div><div id="lbBody"></div>';
+ c.innerHTML='<div class="lb-h lb2">🧪 '+t('h')+'</div><p class="lb-sub">'+t('sub')+'</p><div class="lb-tabs" role="group"><button type="button" data-t="cpk">'+t('tcpk')+'</button><button type="button" data-t="bonus">'+t('tb')+'</button><button type="button" data-t="spc">'+t('tspc')+'</button><button type="button" data-t="pa">'+t('tpa')+'</button><button type="button" data-t="fm">'+t('tfm')+'</button></div><div id="lbBody"></div><a class="lb-sh" id="lbSh" target="_blank" rel="noopener">💬 '+t('sh')+'</a>';
  body(c);
  c.addEventListener('input',function(e){var id=e.target.id;
   if(id==='lbMu'||id==='lbSg'){P.mu=+c.querySelector('#lbMu').value;P.sg=+c.querySelector('#lbSg').value;keep(c,id);xp('cpk')}
+  else if(e.target.dataset.pa!==undefined){PA[+e.target.dataset.pa]=+e.target.value;keep(c,id);xp('pa')}
+  else if(e.target.dataset.fm){FM[e.target.dataset.fm]=+e.target.value;keep(c,id);xp('fm')}
   else if(id==='lbSz'||id==='lbOf'){B.size=+c.querySelector('#lbSz').value;B.off=+c.querySelector('#lbOf').value;keep(c,id);xp('bonus')}});
  c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.t){tab=b.dataset.t;body(c)}
   else if(b.dataset.pre){var v=b.dataset.pre;if(v==='1'){P.mu=15;P.sg=0.9}else if(v==='2'){P.mu=18.2;P.sg=0.9}else{P.mu=15;P.sg=2.2}body(c);xp('cpk')}
+  else if(b.dataset.fp){var q=b.dataset.fp.split(',');FM.s=+q[0];FM.o=+q[1];FM.d=+q[2];body(c);xp('fm')}
   else if(b.dataset.sp){if(b.dataset.sp==='new')C.seed=Math.floor(Math.random()*1e6);else C.mode=b.dataset.sp;body(c);xp('spc')}});
  return c}
 function keep(c,id){var h=document.activeElement&&document.activeElement.id;body(c);var el=c.querySelector('#'+id);if(el)try{el.focus({preventScroll:true})}catch(e){}}
