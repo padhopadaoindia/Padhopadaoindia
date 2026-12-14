@@ -1,1 +1,1 @@
-[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.padhopadaoindia.qualitygyan","sha256_cert_fingerprints":["51:BF:27:45:CE:5A:F2:94:C0:AD:1A:53:D9:0A:5E:BD:D0:D1:3F:25:0C:D0:FC:29:FA:2C:B2:B9:81:A8:55:52"]}}]
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.padhopadaoindia.qualitygyan","sha256_cert_fingerprints":["3B:70:95:8F:63:82:FB:2C:95:8F:33:1B:FE:28:0D:8B:CF:52:8B:E7:D3:C6:B6:F1:4A:CF:54:92:DA:83:C2:39"]}}]
