@@ -2,25 +2,25 @@
 html[data-th=rangeela]{--th-body:linear-gradient(180deg,#fff7e6 0,#f3fbee 38%,#eef6ff 100%);--th-hero:linear-gradient(120deg,#17560d 0%,#2f8a1f 48%,#c98200 118%);--th-btn:linear-gradient(100deg,#2f8a1f,#4fae3a);--th-tab:linear-gradient(100deg,#2f8a1f,#58b947);--th-bar:rgba(255,247,230,.94);--th-glow:rgba(244,180,0,.35)}
 html[data-th=hara]{--th-body:linear-gradient(180deg,#eefaf0 0,#f6fcf3 50%,#fffdf3 100%);--th-hero:linear-gradient(120deg,#0e4a3a 0%,#1f8a4c 55%,#56b870 118%);--th-btn:linear-gradient(100deg,#1f8a4c,#3fae68);--th-tab:linear-gradient(100deg,#1f8a4c,#46b873);--th-bar:rgba(238,250,240,.94);--th-glow:rgba(63,174,104,.35)}
 html[data-th=neela]{--th-body:linear-gradient(180deg,#eaf3ff 0,#f4f9ff 50%,#fff9ec 100%);--th-hero:linear-gradient(120deg,#0b1730 0%,#0b5a8c 55%,#2f8a1f 125%);--th-btn:linear-gradient(100deg,#0b78b0,#2a9ad0);--th-tab:linear-gradient(100deg,#0b78b0,#2a9ad0);--th-bar:rgba(234,243,255,.94);--th-glow:rgba(11,120,176,.3)}
-html[data-th]:not([data-th=classic]) body{background:var(--th-body) fixed!important}
-html[data-th]:not([data-th=classic]) .tabs{background:var(--th-bar)!important}
-html[data-th]:not([data-th=classic]) header h1{background:linear-gradient(90deg,#1f6f12,#b86a00);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-th]:not([data-th=classic]) header img{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--th-glow)}
-html[data-th]:not([data-th=classic]) .c2,html[data-th]:not([data-th=classic]) .t,html[data-th]:not([data-th=classic]) .prem{border-radius:16px;border-color:rgba(15,27,45,.09);box-shadow:0 6px 22px rgba(15,27,45,.07)}
-html[data-th]:not([data-th=classic]) .tabs button{border-radius:999px;border-width:1px;background:#fff;box-shadow:0 2px 6px rgba(15,27,45,.06);transition:transform .15s,box-shadow .15s}
-html[data-th]:not([data-th=classic]) .tabs button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,27,45,.12)}
-html[data-th]:not([data-th=classic]) .tabs button[aria-pressed=true]{background:var(--th-tab)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px var(--th-glow)}
-html[data-th]:not([data-th=classic]) .btn:not(.alt):not(.gold):not(.light):not(.green){background:var(--th-btn);box-shadow:0 6px 16px var(--th-glow)}
-html[data-th]:not([data-th=classic]) #p5 .hero{background:var(--th-hero)!important;background-size:160% 160%;animation:thShift 14s ease-in-out infinite alternate;box-shadow:0 16px 40px var(--th-glow)!important}
-html[data-th]:not([data-th=classic]) #p5 .hero::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
-html[data-th]:not([data-th=classic]) #p5 .hero::after{content:"";position:absolute;left:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,196,94,.35),transparent 70%);pointer-events:none}
-html[data-th]:not([data-th=classic]) #p5 .hero .hn span{background:rgba(255,255,255,.16)}
-html[data-th]:not([data-th=classic]) #p5 .hero .btn:first-child{background:linear-gradient(100deg,#ffd45a,#fff0b8);color:#3a2a00;box-shadow:0 8px 20px rgba(0,0,0,.22)}
-html[data-th]:not([data-th=classic]) .qs-t:nth-child(1) i{background:#ffe9b8}html[data-th]:not([data-th=classic]) .qs-t:nth-child(2) i{background:#ffd9dc}html[data-th]:not([data-th=classic]) .qs-t:nth-child(3) i{background:#d9efd2}
-html[data-th]:not([data-th=classic]) .qs-t:nth-child(4) i{background:#d6ecf9}html[data-th]:not([data-th=classic]) .qs-t:nth-child(5) i{background:#e9defa}html[data-th]:not([data-th=classic]) .qs-t:nth-child(6) i{background:#ffe3cc}
-html[data-th]:not([data-th=classic]) .qs-t i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:8px}
-html[data-th]:not([data-th=classic]) .qs-t{border-radius:18px}
-html[data-th]:not([data-th=classic]) .c2,html[data-th]:not([data-th=classic]) .qs-t,html[data-th]:not([data-th=classic]) .t{animation:thUp .5s both}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) body{background:var(--th-body) fixed!important}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .tabs{background:var(--th-bar)!important}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) header h1{background:linear-gradient(90deg,#1f6f12,#b86a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) header img{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--th-glow)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .c2,html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .t,html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .prem{border-radius:16px;border-color:rgba(15,27,45,.09);box-shadow:0 6px 22px rgba(15,27,45,.07)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .tabs button{border-radius:999px;border-width:1px;background:#fff;box-shadow:0 2px 6px rgba(15,27,45,.06);transition:transform .15s,box-shadow .15s}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .tabs button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,27,45,.12)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .tabs button[aria-pressed=true]{background:var(--th-tab)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 6px 16px var(--th-glow)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .btn:not(.alt):not(.gold):not(.light):not(.green){background:var(--th-btn);box-shadow:0 6px 16px var(--th-glow)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) #p5 .hero{background:var(--th-hero)!important;background-size:160% 160%;animation:thShift 14s ease-in-out infinite alternate;box-shadow:0 16px 40px var(--th-glow)!important}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) #p5 .hero::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 70%);pointer-events:none}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) #p5 .hero::after{content:"";position:absolute;left:-40px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(244,196,94,.35),transparent 70%);pointer-events:none}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) #p5 .hero .hn span{background:rgba(255,255,255,.16)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) #p5 .hero .btn:first-child{background:linear-gradient(100deg,#ffd45a,#fff0b8);color:#3a2a00;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t:nth-child(1) i{background:#ffe9b8}html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t:nth-child(2) i{background:#ffd9dc}html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t:nth-child(3) i{background:#d9efd2}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t:nth-child(4) i{background:#d6ecf9}html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t:nth-child(5) i{background:#e9defa}html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t:nth-child(6) i{background:#ffe3cc}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t i{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:8px}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t{border-radius:18px}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .c2,html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .qs-t,html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) .t{animation:thUp .5s both}
 @keyframes thShift{from{background-position:0 50%}to{background-position:100% 50%}}
 @keyframes thUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html[data-th] *{animation:none!important;transition:none!important}}
@@ -32,4 +32,4 @@ html[data-th]:not([data-th=classic]) .c2,html[data-th]:not([data-th=classic]) .q
 #thPop button[aria-pressed=true]{border-color:#2f8a1f;background:#e6f3e1}#thPop i{width:26px;height:26px;border-radius:50%;flex:0 0 26px}
 @media print{#thFab,#thPop{display:none!important}}
 .qs-t{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start}
-html[data-th]:not([data-th=classic]) #p5 .hero .row .btn:nth-child(2){background:#fff!important;color:#1f5e14!important;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+html:is([data-th=rangeela],[data-th=hara],[data-th=neela]) #p5 .hero .row .btn:nth-child(2){background:#fff!important;color:#1f5e14!important;box-shadow:0 6px 16px rgba(0,0,0,.18)}
