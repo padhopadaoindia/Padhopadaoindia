@@ -18,6 +18,7 @@ jobs:
         env:
           KS_PASS_IN: ${{ secrets.KS_PASS }}
         run: |
+          KS_PASS_IN=$(printf %s "$KS_PASS_IN" | tr -d "[:space:]")
           if [ -n "$KS_PASS_IN" ]; then
             openssl enc -d -aes-256-cbc -pbkdf2 -in android/ppi.keystore.enc -out "$RUNNER_TEMP/ppi.keystore" -pass env:KS_PASS_IN
             echo "KS_PASS=$KS_PASS_IN" >> "$GITHUB_ENV"
