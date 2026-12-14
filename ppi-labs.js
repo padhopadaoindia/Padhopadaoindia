@@ -83,7 +83,7 @@ function bonusHtml(){var size=B.size,bonus=Math.max(0,size-10),zone=0.2+bonus,er
 /* ---- Lab 3: SPC chart ---- */
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function data(){var r=rng(C.seed),a=[],i,mu=50,sg=2;function nr(){var u=r()||1e-9,v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
- for(i=0;i<30;i++){var m=mu;if(C.mode==='shift'&&i>=16)m=mu+1.6*sg;if(C.mode==='trend'&&i>=14)m=mu+(i-13)*0.45*sg*0.6;a.push(m+nr()*sg*((C.mode==='trend'&&i>=14)?0.25:0.85))}return a}
+ for(i=0;i<30;i++){var m=mu;if(C.mode==='shift'&&i>=16)m=mu+1.6*sg;if(C.mode==='trend'&&i>=14)m=mu+(i-13)*0.6;a.push(m+nr()*((C.mode==='trend'&&i>=14)?0.15:sg*0.85))}return a}
 function rules(a){var mu=50,sg=2,bad={},hits={},i;
  for(i=0;i<a.length;i++){if(Math.abs(a[i]-mu)>3*sg){bad[i]=1;hits.r1=1}}
  for(i=2;i<a.length;i++){var w=[a[i-2],a[i-1],a[i]],up=w.filter(function(v){return v>mu+2*sg}).length,dn=w.filter(function(v){return v<mu-2*sg}).length;if(up>=2||dn>=2){w.forEach(function(v,k){if(v>mu+2*sg||v<mu-2*sg)bad[i-2+k]=1});hits.r2=1}}
