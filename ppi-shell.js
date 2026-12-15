@@ -31,4 +31,5 @@ var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;tabs
 function start(){frame();tabs();clean();var t=$('tabs');if(t)new MutationObserver(later).observe(t,{childList:true,subtree:true});var p=$('p5');if(p)new MutationObserver(later).observe(p,{childList:true,subtree:true});
  var lg=$('lang');if(lg)lg.addEventListener('click',function(){setTimeout(later,150)});setTimeout(later,900);setTimeout(later,2200)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+[400,1000,2300].forEach(function(t){setTimeout(function(){window.ppiPaintNav&&window.ppiPaintNav()},t)});
 })();

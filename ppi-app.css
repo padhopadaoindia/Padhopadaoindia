@@ -1,0 +1,32 @@
+/* App mode (Android app / installed PWA): app-like shell. Only active when html.app */
+html.app{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;-webkit-touch-callout:none}
+html.app button,html.app header,html.app .fx-nav,html.app .fx-sheet,html.app .qs-t{-webkit-user-select:none;user-select:none}
+html.app input,html.app textarea{-webkit-user-select:text;user-select:text}
+html.app body{padding-top:env(safe-area-inset-top,0px)}
+html.app #ft,html.app #seo-static,html.app .qs-app,html.app #qsApp,html.app #thFab,html.app #thPop,html.app .ppi-lg .fx-lbtn,html.app header.ppi-hd small{display:none!important}
+html.app header.ppi-hd{margin:0 0 12px;border:0;border-radius:0 0 18px 18px;background:linear-gradient(135deg,#0f3d1c,#1d6b12);box-shadow:0 4px 16px rgba(15,61,28,.25)}
+html.app header.ppi-hd h1,html[data-th=pro].app header.ppi-hd h1{color:#fff;-webkit-text-fill-color:#fff;font-size:19px}
+html.app header.ppi-hd>img{border-radius:50%;box-shadow:0 0 0 2px #f4b500!important}
+html.app header.ppi-hd .gsb{background:rgba(255,255,255,.96)}
+html.app .ppi-lg #lang{background:rgba(255,255,255,.18)}
+html.app .ppi-lg #lang button{color:#e6f4e1}
+html.app .ppi-lg #lang button[aria-pressed=true]{background:#fff;color:#1d6b12}
+html.app header.ppi-hd .fx-chip,html[data-th=pro].app header.ppi-hd .fx-chip{background:rgba(255,255,255,.95)!important}
+html.app #p5>.hero,html.app #p5 .hero{margin-top:0}
+/* app-style press feedback */
+html.app .qs-t,html.app .t,html.app .c2,html.app .btn,html.app .fx-nav button{transition:transform .12s ease}
+html.app .qs-t:active,html.app .t:active,html.app .c2:active,html.app .btn:active,html.app .fx-nav button:active{transform:scale(.96)}
+@keyframes ppiIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+html.app .ppi-in{animation:ppiIn .24s ease both}
+@media(max-width:720px){
+ html.app body #tabs{display:none!important}
+ html.app .fx-nav{border-top:0;box-shadow:0 -4px 22px rgba(15,27,45,.12);padding-top:8px}
+ html.app .fx-nav button{padding:6px 2px;gap:3px}
+ html.app .fx-nav button span{font-size:0;line-height:0;display:flex;height:26px;align-items:center}
+ html.app .fx-nav button[aria-current=page]{background:#e8f5e4;color:#1d6b12}
+ html.app .fx-nav button[aria-current=page] span{transform:none}
+ html.app body.fx-hasnav .wrap{padding-bottom:96px}
+}
+html[data-th=pro] .fx-nav button[aria-current=page]{background:#e8f5e4;color:#1d6b12}
+html[data-th=pro] .fx-nav button span{display:flex;height:26px;align-items:center;font-size:0}
+@media(max-width:720px){html.app header.ppi-hd{gap:8px;padding:10px 12px}html.app header.ppi-hd>div:nth-child(2){min-width:0;flex:1 1 0}html.app header.ppi-hd h1{font-size:17px;white-space:nowrap}html.app header.ppi-hd .fx-chip{padding:5px 8px;font-size:13px;white-space:nowrap}html.app header.ppi-hd .pa-chip{padding:5px 10px}}

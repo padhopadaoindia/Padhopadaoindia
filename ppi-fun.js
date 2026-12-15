@@ -245,9 +245,11 @@
     if (!nav) return; var c = curTab(), inNav = NAV.some(function (x) { return x[0] === c });
     nav.innerHTML = NAV.map(function (x) {
       var lb = x[0] === 10 ? t(['Library', 'लाइब्रेरी', 'Library']) : (tabLabel(x[0]).replace(/^\S+\s*/, '') || x[2]);
-      return '<button type="button" data-t="' + x[0] + '" aria-current="' + (c === x[0] ? 'page' : 'false') + '"><span>' + x[1] + '</span><small>' + esc(lb) + '</small></button>'
-    }).join('') + '<button type="button" data-more="1" aria-current="' + (!inNav ? 'page' : 'false') + '"><span>☰</span><small>' + t(TX.more) + '</small></button>';
+      var ic = (window.ppiIcon && document.documentElement.getAttribute('data-th') === 'pro') ? window.ppiIcon(x[0], 23) : x[1];
+      return '<button type="button" data-t="' + x[0] + '" aria-current="' + (c === x[0] ? 'page' : 'false') + '"><span>' + ic + '</span><small>' + esc(lb) + '</small></button>'
+    }).join('') + '<button type="button" data-more="1" aria-current="' + (!inNav ? 'page' : 'false') + '"><span>' + ((window.ppiIcon && document.documentElement.getAttribute('data-th') === 'pro') ? '<svg class="ic" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>' : '☰') + '</span><small>' + t(TX.more) + '</small></button>';
   }
+  window.ppiPaintNav = function () { paintNav() };
   function openSheet() {
     if (!sheet) {
       sheet = el('div', 'fx-sheet no-print'); sheet.hidden = true; document.body.appendChild(sheet);
