@@ -2840,7 +2840,7 @@ var T={
 var LOCAL_VIDEOS=[{id:'local-msa-grr-ndc',src:'videos/msa-gage-rr-ndc.mp4',embed:'',thumb:'videos/msa-gage-rr-ndc.jpg',link:'https://www.padhopadaoindia.com/learn/grr.html',cap:'MSA: Gage R&R Acceptance Criteria aur ndc kya hai? Repeatability, Reproducibility aur AIAG guidelines aasan Hindi me.',title:'MSA: Gage R&R Acceptance Criteria & ndc',ts:'2026-12-12T00:00:00'},
 {id:'local-ppap-18',src:'videos/ppap-18-elements.mp4',embed:'',thumb:'videos/ppap-18-elements.jpg',link:'https://www.padhopadaoindia.com/learn/ppap.html',cap:'PPAP kya hai? Production Part Approval Process ke 18 elements aur 5 submission levels aasan Hindi me. Daily Quality Knowledge.',title:'PPAP kya hai? 18 Elements aur 5 Submission',ts:'2026-12-12T12:00:00'},
 {id:'local-bonus-tol-gdt',src:'videos/bonus-tolerance-gdt.mp4',embed:'',thumb:'videos/bonus-tolerance-gdt.jpg',link:'https://www.padhopadaoindia.com/learn/gdt.html',cap:'Bonus Tolerance in GD&T: MMC par size badalne se extra tolerance kaise milti hai? Hole aur Shaft ka example aasan Hindi me.',title:'Bonus Tolerance in GD&T (MMC)',ts:'2026-12-15T12:00:00'},
-{id:'ig-DhF66dBI5dC',src:'',embed:'https://www.instagram.com/reel/DhF66dBI5dC/embed',thumb:'',link:'https://www.instagram.com/reel/DhF66dBI5dC/',cap:'GD&T video from Padhopadao India Instagram.',title:'GD&T Video (Instagram)',ts:'2026-12-18T12:00:00'}];
+{id:'ig-DhF66dBI5dC',src:'',ext:1,embed:'https://www.instagram.com/reel/DhF66dBI5dC/embed',thumb:'',link:'https://www.instagram.com/reel/DhF66dBI5dC/',cap:'GD&T video from Padhopadao India Instagram.',title:'GD&T Video (Instagram)',ts:'2026-12-18T12:00:00'}];
 function mergeLocal(l){var ids={};LOCAL_VIDEOS.forEach(function(x){ids[x.id]=1});return LOCAL_VIDEOS.concat((l||[]).filter(function(x){return !ids[x.id]}))}
 var V={list:[],cur:0,auto:true,state:'idle',q:'',t:0};
 function ck(){try{return JSON.parse(localStorage.getItem('ppiVid')||'null')}catch(e){return null}}
@@ -2869,7 +2869,7 @@ function qaKey(v){return 'ppiQA_'+v.id}
 function getQA(v){try{return JSON.parse(localStorage.getItem(qaKey(v))||'[]')}catch(e){return[]}}
 function player(v){
  if(v.src)return '<video id="vPl" controls playsinline preload="metadata" poster="'+E(v.thumb)+'" src="'+E(v.src)+'"></video>';
- if(V.ld!==v.id)return '<button type="button" id="vPl" class="vfc" data-vp="1" aria-label="Play"><span class="vfp">&#9654;</span><b>'+E(v.title)+'</b><small>Instagram video &mdash; chalane ke liye tap karo</small></button>';
+ if(V.ld!==v.id)return '<button type="button" id="vPl" class="vfc" data-vp="1" aria-label="Play"><span class="vfp">&#9654;</span><b>'+E(v.title)+'</b><small>'+(v.ext?'Instagram par dekhne ke liye tap karo':'Instagram video &mdash; chalane ke liye tap karo')+'</small></button>';
  return '<iframe id="vPl" title="'+E(v.title)+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="'+E(v.embed)+'"></iframe>';
 }
 function qaHtml(v){var qa=getQA(v),h='<div class="vq"><div class="lb2">'+XL(T.qh)+'</div><input id="vqN" maxlength="40" placeholder="'+E(XL(T.qn))+'" value="'+E(localStorage.getItem('ppiQN')||'')+'"><textarea id="vqT" rows="3" maxlength="600" placeholder="'+E(XL(T.qt))+'"></textarea><div class="row"><button class="btn" type="button" data-vq="mail">✉️ '+XL(T.qs)+'</button><a class="btn alt" target="_blank" rel="noopener" href="'+E(v.link)+'">📷 '+XL(T.qc)+'</a></div><p class="nlpick" style="margin:8px 0 0">'+XL(T.qm)+'</p>';
@@ -2893,7 +2893,7 @@ window.rVid=function(){load(false);var el=document.getElementById('p19');
 function go(i,play){if(!V.list.length)return;V.cur=(i+V.list.length)%V.list.length;V.play=!!play;rVid();if(!play||true){var p=document.getElementById('vPl');if(p&&window.innerWidth<900)p.scrollIntoView({block:'center',behavior:'smooth'})}}
 var p19=document.getElementById('p19');
 p19.addEventListener('click',function(e){var b=e.target.closest('[data-vi],[data-vq],[data-vp]');if(!b)return;
- if(b.dataset.vp){V.ld=V.list[V.cur].id;rVid();return}
+ if(b.dataset.vp){var cv=V.list[V.cur];if(cv.ext){window.open(cv.link,'_blank','noopener');return}V.ld=cv.id;rVid();return}
  if(b.dataset.vi!==undefined){go(+b.dataset.vi,true);return}
  var k=b.dataset.vq,v=V.list[V.cur];
  if(k==='prev')go(V.cur-1,true);else if(k==='next')go(V.cur+1,true);
