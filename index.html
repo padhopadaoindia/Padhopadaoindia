@@ -93,6 +93,7 @@ input[type=search]{width:100%;padding:12px 16px;border-radius:999px;border:2px s
 .hero{background:linear-gradient(135deg,#dcebfb,#f4f9ff);border-color:var(--blue)}.hero h2{font-size:34px}
 .av{width:84px;height:84px;border-radius:50%;background:var(--blue);color:#fff;font:800 34px 'Sora','Baloo 2',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
 .ab2{margin-top:12px}.ab2 .lb2{margin-bottom:8px}.mn{display:flex;align-items:center;gap:12px;font-size:18px}.mi{width:42px;height:42px;border-radius:50%;background:#e8f5e4;color:#1d6b12;display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}.cr{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid #e5e9f0;text-align:left}.cr:first-of-type{border-top:0}.cb{min-width:52px;height:42px;padding:0 8px;border-radius:10px;background:#0f1b2d;color:#f4b500;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}.cr b{font-size:15px;line-height:1.3}.cs{color:#5b6677;font-size:13px;margin-top:2px}
+.vfc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;aspect-ratio:9/12;max-height:520px;border:0;border-radius:14px;background:linear-gradient(135deg,#0f3d1c,#1d6b12);color:#fff;cursor:pointer;padding:16px;text-align:center}.vfc b{font-size:17px}.vfc small{opacity:.85}.vfp{width:64px;height:64px;border-radius:50%;background:#fff;color:#1d6b12;display:grid;place-items:center;font-size:26px;padding-left:5px}
 .ab{text-align:center}.ab h2{font-size:30px}.chips2{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.chips2 span{padding:6px 14px;border-radius:999px;background:var(--green);color:#fff;font-weight:600;font-size:15px}
 
 body{background-color:var(--bg);background-image:linear-gradient(rgba(15,27,45,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,27,45,.045) 1px,transparent 1px);background-size:28px 28px;font-size:17px;line-height:1.65}
@@ -2838,7 +2839,8 @@ var T={
 };
 var LOCAL_VIDEOS=[{id:'local-msa-grr-ndc',src:'videos/msa-gage-rr-ndc.mp4',embed:'',thumb:'videos/msa-gage-rr-ndc.jpg',link:'https://www.padhopadaoindia.com/learn/grr.html',cap:'MSA: Gage R&R Acceptance Criteria aur ndc kya hai? Repeatability, Reproducibility aur AIAG guidelines aasan Hindi me.',title:'MSA: Gage R&R Acceptance Criteria & ndc',ts:'2026-12-12T00:00:00'},
 {id:'local-ppap-18',src:'videos/ppap-18-elements.mp4',embed:'',thumb:'videos/ppap-18-elements.jpg',link:'https://www.padhopadaoindia.com/learn/ppap.html',cap:'PPAP kya hai? Production Part Approval Process ke 18 elements aur 5 submission levels aasan Hindi me. Daily Quality Knowledge.',title:'PPAP kya hai? 18 Elements aur 5 Submission',ts:'2026-12-12T12:00:00'},
-{id:'local-bonus-tol-gdt',src:'videos/bonus-tolerance-gdt.mp4',embed:'',thumb:'videos/bonus-tolerance-gdt.jpg',link:'https://www.padhopadaoindia.com/learn/gdt.html',cap:'Bonus Tolerance in GD&T: MMC par size badalne se extra tolerance kaise milti hai? Hole aur Shaft ka example aasan Hindi me.',title:'Bonus Tolerance in GD&T (MMC)',ts:'2026-12-15T12:00:00'}];
+{id:'local-bonus-tol-gdt',src:'videos/bonus-tolerance-gdt.mp4',embed:'',thumb:'videos/bonus-tolerance-gdt.jpg',link:'https://www.padhopadaoindia.com/learn/gdt.html',cap:'Bonus Tolerance in GD&T: MMC par size badalne se extra tolerance kaise milti hai? Hole aur Shaft ka example aasan Hindi me.',title:'Bonus Tolerance in GD&T (MMC)',ts:'2026-12-15T12:00:00'},
+{id:'ig-DhF66dBI5dC',src:'',embed:'https://www.instagram.com/reel/DhF66dBI5dC/embed',thumb:'',link:'https://www.instagram.com/reel/DhF66dBI5dC/',cap:'GD&T video from Padhopadao India Instagram.',title:'GD&T Video (Instagram)',ts:'2026-12-18T12:00:00'}];
 function mergeLocal(l){var ids={};LOCAL_VIDEOS.forEach(function(x){ids[x.id]=1});return LOCAL_VIDEOS.concat((l||[]).filter(function(x){return !ids[x.id]}))}
 var V={list:[],cur:0,auto:true,state:'idle',q:'',t:0};
 function ck(){try{return JSON.parse(localStorage.getItem('ppiVid')||'null')}catch(e){return null}}
@@ -2867,6 +2869,7 @@ function qaKey(v){return 'ppiQA_'+v.id}
 function getQA(v){try{return JSON.parse(localStorage.getItem(qaKey(v))||'[]')}catch(e){return[]}}
 function player(v){
  if(v.src)return '<video id="vPl" controls playsinline preload="metadata" poster="'+E(v.thumb)+'" src="'+E(v.src)+'"></video>';
+ if(V.ld!==v.id)return '<button type="button" id="vPl" class="vfc" data-vp="1" aria-label="Play"><span class="vfp">&#9654;</span><b>'+E(v.title)+'</b><small>Instagram video &mdash; chalane ke liye tap karo</small></button>';
  return '<iframe id="vPl" title="'+E(v.title)+'" loading="lazy" allow="autoplay; encrypted-media; fullscreen" allowfullscreen src="'+E(v.embed)+'"></iframe>';
 }
 function qaHtml(v){var qa=getQA(v),h='<div class="vq"><div class="lb2">'+XL(T.qh)+'</div><input id="vqN" maxlength="40" placeholder="'+E(XL(T.qn))+'" value="'+E(localStorage.getItem('ppiQN')||'')+'"><textarea id="vqT" rows="3" maxlength="600" placeholder="'+E(XL(T.qt))+'"></textarea><div class="row"><button class="btn" type="button" data-vq="mail">✉️ '+XL(T.qs)+'</button><a class="btn alt" target="_blank" rel="noopener" href="'+E(v.link)+'">📷 '+XL(T.qc)+'</a></div><p class="nlpick" style="margin:8px 0 0">'+XL(T.qm)+'</p>';
@@ -2889,7 +2892,8 @@ window.rVid=function(){load(false);var el=document.getElementById('p19');
 };
 function go(i,play){if(!V.list.length)return;V.cur=(i+V.list.length)%V.list.length;V.play=!!play;rVid();if(!play||true){var p=document.getElementById('vPl');if(p&&window.innerWidth<900)p.scrollIntoView({block:'center',behavior:'smooth'})}}
 var p19=document.getElementById('p19');
-p19.addEventListener('click',function(e){var b=e.target.closest('[data-vi],[data-vq]');if(!b)return;
+p19.addEventListener('click',function(e){var b=e.target.closest('[data-vi],[data-vq],[data-vp]');if(!b)return;
+ if(b.dataset.vp){V.ld=V.list[V.cur].id;rVid();return}
  if(b.dataset.vi!==undefined){go(+b.dataset.vi,true);return}
  var k=b.dataset.vq,v=V.list[V.cur];
  if(k==='prev')go(V.cur-1,true);else if(k==='next')go(V.cur+1,true);
