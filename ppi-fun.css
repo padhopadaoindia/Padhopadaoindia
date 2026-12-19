@@ -257,3 +257,4 @@ img[alt*="logo"]{transition:transform .3s}img[alt*="logo"]:hover{transform:rotat
 #seo-static li a,#seo-static p a{display:inline-block;padding:10px 2px;min-height:40px;line-height:1.3}
 /* every term is free: hide the Free/Premium switch and the premium panel */
 #plan,#prem{display:none!important}
+.chp,#p8 .chip,#p8 button.sm{min-height:40px;padding:8px 14px}
