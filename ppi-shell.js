@@ -31,5 +31,15 @@ var q=0;function later(){if(q)return;q=requestAnimationFrame(function(){q=0;tabs
 function start(){frame();tabs();clean();var t=$('tabs');if(t)new MutationObserver(later).observe(t,{childList:true,subtree:true});var p=$('p5');if(p)new MutationObserver(later).observe(p,{childList:true,subtree:true});
  var lg=$('lang');if(lg)lg.addEventListener('click',function(){setTimeout(later,150)});setTimeout(later,900);setTimeout(later,2200)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+
+/* mobile: language switch folded behind a globe button; page guide cards collapsible */
+function langBtn(){var hd=document.querySelector('header.ppi-hd'),g=$('gsw');if(!hd||!g||hd.querySelector('.ppi-gl'))return;var b=document.createElement('button');b.type='button';b.className='ppi-gl';b.setAttribute('aria-label','Language / भाषा');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>';b.addEventListener('click',function(){hd.classList.toggle('lg-open')});g.insertAdjacentElement('afterend',b);var lg=$('lang');if(lg)lg.addEventListener('click',function(e){if(e.target.closest('button')&&window.matchMedia('(max-width:720px)').matches)setTimeout(function(){hd.classList.remove('lg-open')},250)})}
+function pfigs(){var seen={};try{seen=JSON.parse(localStorage.getItem('ppiPf')||'{}')}catch(e){}
+ document.querySelectorAll('.pfig:not([data-pf])').forEach(function(f){f.setAttribute('data-pf','1');var pg=f.closest('[id^=p]'),id=pg?pg.id:'x',h=f.querySelector('.pfh');if(!h)return;var first=!seen[id];if(first){seen[id]=1;try{localStorage.setItem('ppiPf',JSON.stringify(seen))}catch(e){}}else{f.classList.add('pf-c')}
+  h.setAttribute('role','button');h.setAttribute('tabindex','0');h.addEventListener('click',function(){f.classList.toggle('pf-c')});h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('pf-c')}})})}
+function extra(){langBtn();pfigs()}
+document.addEventListener('DOMContentLoaded',function(){});
+new MutationObserver(function(){pfigs()}).observe(document.body,{childList:true,subtree:true});
+[300,900,2200].forEach(function(t){setTimeout(extra,t)});
 [400,1000,2300].forEach(function(t){setTimeout(function(){window.ppiPaintNav&&window.ppiPaintNav()},t)});
 })();

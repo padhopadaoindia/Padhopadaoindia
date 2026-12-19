@@ -115,3 +115,21 @@ body #tabs button[data-t="6"]{order:11}
 body #tabs button[data-t="8"]{order:12}
 body #tabs button[data-t="18"],body #tabs button[data-t="19"],body #tabs button[data-t="6"]{margin-left:8px;position:relative}
 body #tabs button[data-t="18"]::before,body #tabs button[data-t="19"]::before,body #tabs button[data-t="6"]::before{content:"";position:absolute;left:-7px;top:22%;bottom:22%;width:1px;background:#d5dde9}
+
+/* student-first tweaks */
+.ppi-gl{display:none}
+.pfig .pfh{cursor:pointer;display:flex;align-items:center;gap:8px}
+.pfig .pfh::after{content:"\25BE";margin-left:auto;color:#64748b;transition:transform .2s}
+.pfig:not(.pf-c) .pfh::after{transform:rotate(180deg)}
+.pfig.pf-c>:not(.pfh){display:none!important}
+.pfig.pf-c{padding-top:10px!important;padding-bottom:10px!important}
+.pfig.pf-c .pfh{margin:0!important;font-size:15px}
+@media(max-width:720px){
+ header.ppi-hd #gsw{flex:1 1 calc(100% - 56px);order:5}
+ .ppi-gl{display:grid;place-items:center;order:5;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff}
+ header.ppi-hd .ppi-lg{display:none;order:6}
+ header.ppi-hd.lg-open .ppi-lg{display:flex}
+ html[data-th=pro] #p5 .hero .hx>p:not(.tg){display:none}
+ html[data-th=pro] #p5 .hero .hn{padding:6px 10px!important;gap:6px}
+}
+@media(max-width:720px){header.ppi-hd #gsw{flex:1 1 220px;min-width:0;max-width:none}}
