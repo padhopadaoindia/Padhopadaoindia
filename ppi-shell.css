@@ -61,3 +61,12 @@ html[data-th=pro] header.ppi-hd .fx-chip{background:#f8fafc!important;border:1px
 html[data-th=pro] #p5 .hero h2{text-wrap:balance}
 @media(min-width:760px){body #tabs{-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}}
 @media(max-width:759px){header.ppi-hd #gsw{max-width:none}}
+@media(max-width:720px){
+ header.ppi-hd{gap:8px;padding:10px 12px}
+ header.ppi-hd>div:nth-child(2){min-width:0;flex:1 1 0}
+ header.ppi-hd h1{font-size:17px;white-space:nowrap}
+ header.ppi-hd .fx-chip{padding:5px 8px;font-size:13px;white-space:nowrap}
+ header.ppi-hd .pa-chip{padding:5px 10px}
+ #thFab{width:34px!important;height:34px!important;font-size:16px!important;opacity:.6}
+ #thFab:active,#thFab:focus{opacity:1}
+}
