@@ -23,7 +23,10 @@ function saveTest(r){if(!user||!F)return Promise.resolve();var S=F.S;
  return S.setDoc(S.doc(F.db,'users',user.uid,'tests',d.id),d).then(function(){tests=null;if(dashEl&&dashEl.style.display!=='none')dash()}).catch(function(){})}
 function syncLocal(){try{var L=JSON.parse(localStorage.getItem('qgcerts')||'[]');L.forEach(function(c){
  var pct=c.n?Math.round(c.sc/c.n*100):0;saveTest({id:c.id,name:c.name,title:c.title,sc:c.sc,n:c.n,pct:pct,grade:pct>=90?'Distinction':pct>=75?'Merit':'Pass',k:(c.o&&c.o.k)||'',t:c.t})})}catch(e){}}
-window.ppiCloud.record=function(r){if(!F){load().then(function(){setTimeout(function(){saveTest(r)},1200)}).catch(function(){});return}saveTest(r)};
+function saveCert(r){if(!F)return;var S=F.S,id=String(r.id||'');if(!/^PPI-[A-Z0-9]{2,8}-[0-9]{8}-[A-Za-z0-9]{2,16}$/.test(id))return;
+ var d={id:id,name:String(r.name||'').slice(0,60),title:String(r.title||'').slice(0,120),sc:+r.sc||0,n:+r.n||0,pct:+r.pct||0,grade:String(r.grade||'').slice(0,20),k:String(r.k||'').slice(0,10),t:+r.t||Date.now(),uid:user?user.uid:'',email:user&&user.email?String(user.email).slice(0,100):''};
+ S.setDoc(S.doc(F.db,'certs',id),d).catch(function(){})}
+window.ppiCloud.record=function(r){if(!F){load().then(function(){setTimeout(function(){saveTest(r);saveCert(r)},1200)}).catch(function(){});return}saveTest(r);saveCert(r)};
 
 /* ---------- UI ---------- */
 var css=document.createElement('style');css.textContent=

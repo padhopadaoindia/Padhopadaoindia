@@ -26,7 +26,7 @@ code{background:var(--gs);color:#1f5e14;padding:2px 6px;border-radius:6px;font:6
  <div class="g" id="st" style="margin-top:10px"></div>
  <div class="two"><div class="c"><h2>Pichhle 14 din ke test</h2><div id="ch1"></div></div><div class="c"><h2>Test type ke hisaab se</h2><div id="ch2"></div></div></div>
  <div class="c"><h2>Top students</h2><div class="tw"><table style="min-width:420px"><thead><tr><th>#</th><th>Student</th><th>Test</th><th>Average</th><th>Certificates</th></tr></thead><tbody id="top"></tbody></table></div></div>
- <div class="c"><div class="row np" style="margin-bottom:8px"><h2 style="margin:0">Saare test</h2><input id="q" type="search" placeholder="Naam, email ya certificate no. search karo"></div><div class="tw"><table><thead><tr><th>Date</th><th>Student</th><th>Email</th><th>Test</th><th>Score</th><th>Certificate no.</th></tr></thead><tbody id="tb"></tbody></table></div></div>
+ <div class="c"><div class="row np" style="margin-bottom:8px"><h2 style="margin:0">Saare test aur certificates</h2><input id="q" type="search" placeholder="Naam, email ya certificate no. search karo"></div><div class="tw"><table><thead><tr><th>Date</th><th>Student</th><th>Email</th><th>Test</th><th>Score</th><th>Certificate no.</th><th>Account</th></tr></thead><tbody id="tb"></tbody></table></div></div>
  <div class="c"><h2>Students</h2><div class="tw"><table><thead><tr><th>Naam</th><th>Email</th><th>Test</th><th>Last active</th></tr></thead><tbody id="ub"></tbody></table></div></div>
 </div>
 <div class="pf"><img src="logo.png" alt="" width="26" height="26" style="vertical-align:middle;border-radius:50%"> &copy; 2026 Padhopadao India &middot; www.padhopadaoindia.com &middot; Founder: Ajay Yadav</div>
@@ -48,15 +48,17 @@ function gate(u){
  if(!u.email||u.email.toLowerCase()!==OWN||!u.emailVerified){gm('Access nahi mila: '+(u.email||'')+' owner account nahi hai.');F.A.signOut(F.auth);return}
  $('gate').hidden=true;$('main').hidden=false;$('who').textContent='Login: '+u.email;load()}
 function load(){var S=F.S;
- Promise.all([S.getDocs(S.collection(F.db,'users')),S.getDocs(S.collectionGroup(F.db,'tests'))]).then(function(r){
+ Promise.all([S.getDocs(S.collection(F.db,'users')),S.getDocs(S.collectionGroup(F.db,'tests')),S.getDocs(S.collection(F.db,'certs')).catch(function(){window.NOCERTS=1;return []})]).then(function(r){
   var U={};r[0].forEach(function(d){var x=d.data();x.uid=d.id;x.n=0;U[d.id]=x});
   rows=[];r[1].forEach(function(d){var t=d.data(),uid=d.ref.parent.parent.id,u=U[uid]||{};if(U[uid])U[uid].n++;rows.push({t:t.t||0,name:t.name||u.name||'',email:u.email||'',title:t.title||'',sc:t.sc,n:t.n,pct:t.pct,id:t.id})});
+  var seen={};rows.forEach(function(x){seen[x.id]=1;x.src='Login'});
+  r[2].forEach(function(d){var t=d.data();if(seen[t.id])return;seen[t.id]=1;rows.push({t:t.t||0,name:t.name||'',email:t.email||'',title:t.title||'',sc:t.sc,n:t.n,pct:t.pct,id:t.id,src:t.uid?'Login':'Bina login'})});
   rows.sort(function(a,b){return b.t-a.t});
   var us=Object.keys(U).map(function(k){return U[k]}).sort(function(a,b){return (b.lastSeen||0)-(a.lastSeen||0)});
   var cert=rows.filter(function(x){return x.pct>=60}).length,wk=rows.filter(function(x){return Date.now()-x.t<7*864e5}).length;
   $('st').innerHTML='<div><b>'+us.length+'</b><span>Students</span></div><div><b>'+rows.length+'</b><span>Total test</span></div><div><b>'+cert+'</b><span>Certificates</span></div><div><b>'+wk+'</b><span>Test (pichhle 7 din)</span></div>';
   $('ub').innerHTML=us.map(function(u){return '<tr><td>'+esc(u.name)+'</td><td>'+esc(u.email)+'</td><td>'+u.n+'</td><td>'+fd(u.lastSeen)+'</td></tr>'}).join('')||'<tr><td colspan="4">Abhi koi student nahi.</td></tr>';
-  extras(us);draw('')}).catch(function(e){$('st').innerHTML='<div class="m e" style="grid-column:1/-1">Data load nahi hua ('+esc(e&&e.code||'error')+'). Firestore rules publish kiye? FIREBASE_SETUP.md dekho.</div>'})}
+  if(window.NOCERTS)$('st').insertAdjacentHTML('beforeend','<div class="m e" style="grid-column:1/-1">Bina-login students ke certificates abhi nahi dikh rahe: Firestore rules me naya certs block publish karo.</div>');extras(us);draw('')}).catch(function(e){$('st').innerHTML='<div class="m e" style="grid-column:1/-1">Data load nahi hua ('+esc(e&&e.code||'error')+'). Firestore rules publish kiye? FIREBASE_SETUP.md dekho.</div>'})}
 var TY={MCQ:'MCQ Test',CQE:'ASQ CQE Mock',GDT:'GD&T Mock',MQC:'Manufacturing Quality',INT:'Mock Interview',INSQ:'Instruments Quiz'};
 function extras(us){var day=864e5,t0=new Date();t0.setHours(0,0,0,0);var cnt=[],lab=[];for(var i=13;i>=0;i--){var s=t0.getTime()-i*day;cnt.push(rows.filter(function(r){return r.t>=s&&r.t<s+day}).length);lab.push(new Date(s).getDate())}
  var mx=Math.max.apply(null,cnt.concat([1])),W=320,H=110,g=Math.floor(280/14),bw=g-5,h='<svg viewBox="0 0 '+W+' '+(H+22)+'" width="100%" role="img" aria-label="Test per day">';
@@ -69,11 +71,11 @@ function extras(us){var day=864e5,t0=new Date();t0.setHours(0,0,0,0);var cnt=[],
  $('top').innerHTML=L.map(function(o,i){return '<tr><td>'+(i+1)+'</td><td><span class="stu" data-q="'+esc(o.email||o.name)+'">'+esc(o.name)+'</span><br><small>'+esc(o.email)+'</small></td><td>'+o.n+'</td><td>'+Math.round(o.s/o.n)+'%</td><td>'+o.c+'</td></tr>'}).join('')||'<tr><td colspan="5">Abhi koi test nahi.</td></tr>'}
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.stu');if(t){$('q').value=t.dataset.q;draw(t.dataset.q);$('q').scrollIntoView({behavior:'smooth',block:'center'})}});
 function draw(q){q=(q||'').toLowerCase();var a=rows.filter(function(r){return !q||(r.name+' '+r.email+' '+r.id+' '+r.title).toLowerCase().indexOf(q)>-1});
- $('tb').innerHTML=a.map(function(r){return '<tr><td>'+fd(r.t)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.title)+'</td><td>'+r.sc+'/'+r.n+' ('+r.pct+'%)</td><td>'+(r.pct>=60?'<code>'+esc(r.id)+'</code>':'-')+'</td></tr>'}).join('')||'<tr><td colspan="6">Koi record nahi mila.</td></tr>'}
+ $('tb').innerHTML=a.map(function(r){return '<tr><td>'+fd(r.t)+'</td><td>'+esc(r.name)+'</td><td>'+esc(r.email)+'</td><td>'+esc(r.title)+'</td><td>'+r.sc+'/'+r.n+' ('+r.pct+'%)</td><td>'+(r.pct>=60?'<code>'+esc(r.id)+'</code>':'-')+'</td><td>'+esc(r.src||'')+'</td></tr>'}).join('')||'<tr><td colspan="7">Koi record nahi mila.</td></tr>'}
 $('q').oninput=function(){draw(this.value)};
 $('prn').onclick=function(){window.print()};
-$('csv').onclick=function(){var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'},l=[['Date','Student','Email','Test','Score','Percent','Certificate no.'].map(q).join(',')];
- rows.forEach(function(r){l.push([fd(r.t),r.name,r.email,r.title,r.sc+'/'+r.n,r.pct+'%',r.pct>=60?r.id:''].map(q).join(','))});
+$('csv').onclick=function(){var q=function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'},l=[['Date','Student','Email','Test','Score','Percent','Certificate no.','Account'].map(q).join(',')];
+ rows.forEach(function(r){l.push([fd(r.t),r.name,r.email,r.title,r.sc+'/'+r.n,r.pct+'%',r.pct>=60?r.id:'',r.src||''].map(q).join(','))});
  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+l.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='Padhopadao_India_Student_Tests.csv';document.body.appendChild(a);a.click();a.remove()};
 $('out').onclick=function(){F.A.signOut(F.auth)};
 $('gin').onclick=function(){gm('',1);init().then(function(f){return f.A.signInWithPopup(f.auth,new f.A.GoogleAuthProvider())}).catch(function(e){gm(e&&e.code==='auth/popup-closed-by-user'?'':'Login nahi hua. Firebase me Google sign-in on hai?')})};

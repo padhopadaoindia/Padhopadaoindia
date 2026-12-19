@@ -23,6 +23,19 @@ service cloud.firestore {
       }
     }
 
+    // Certificates: har student (login ho ya na ho) ka certificate record. Sirf owner padh sakta hai.
+    match /certs/{id} {
+      allow read, delete: if isOwner();
+      allow create: if id.matches('PPI-[A-Z0-9]+-[0-9]{8}-[A-Za-z0-9]+')
+        && request.resource.data.keys().hasOnly(['id','name','title','sc','n','pct','grade','k','t','uid','email'])
+        && request.resource.data.id == id
+        && request.resource.data.name is string && request.resource.data.name.size() <= 60
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.t is number
+        && request.resource.data.email is string && request.resource.data.email.size() <= 100
+        && (request.resource.data.uid == '' || (request.auth != null && request.auth.uid == request.resource.data.uid));
+    }
+
     // Owner ko saare students ke tests ek saath padhne ke liye
     match /{path=**}/tests/{id} {
       allow read: if isOwner();
