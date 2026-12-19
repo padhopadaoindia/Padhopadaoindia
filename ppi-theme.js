@@ -4,7 +4,7 @@ var TH=[['pro',{n:['Pro (naya)','प्रो (नया)','Pro (new)']},'linear
 H=['Rang chuno','रंग चुनो','Pick colours'];
 function L(){try{return typeof S.l==='number'?S.l:0}catch(e){return 0}}
 function get(){try{return localStorage.getItem('ppiTh')||'pro'}catch(e){return 'pro'}}
-function set(v){document.documentElement.setAttribute('data-th',v);try{localStorage.setItem('ppiTh',v)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',v==='classic'?'#2f8a1f':v==='pro'?'#1d6b12':v==='neela'?'#0b5a8c':v==='hara'?'#1f8a4c':'#2f8a1f')}
+function set(v){document.documentElement.setAttribute('data-th',v);try{localStorage.setItem('ppiTh',v)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',v==='classic'?'#2f8a1f':v==='pro'?'#0c1829':v==='neela'?'#0b5a8c':v==='hara'?'#1f8a4c':'#2f8a1f')}
 function draw(pop){pop.innerHTML='<b>🎨 '+H[L()]+'</b>'+TH.map(function(t){return '<button type="button" data-th="'+t[0]+'" aria-pressed="'+(get()===t[0])+'"><i style="background:'+t[2]+'"></i>'+t[1].n[L()]+'</button>'}).join('')}
 function init(){if(document.getElementById('thFab'))return;var f=document.createElement('button');f.id='thFab';f.type='button';f.setAttribute('aria-label','Colours');f.textContent='🎨';var p=document.createElement('div');p.id='thPop';p.setAttribute('role','dialog');p.setAttribute('aria-label','Colours');
  f.onclick=function(){draw(p);p.classList.toggle('on')};

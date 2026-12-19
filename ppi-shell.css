@@ -70,3 +70,32 @@ html[data-th=pro] #p5 .hero h2{text-wrap:balance}
  #thFab{width:34px!important;height:34px!important;font-size:16px!important;opacity:.6}
  #thFab:active,#thFab:focus{opacity:1}
 }
+/* ===== Pro "Royal" palette: navy + emerald + gold (logo colours), bright cards ===== */
+html[data-th=pro] body{background:linear-gradient(180deg,#e9f4ea 0,#f4f7fb 380px,#f4f7fb 100%)!important;background-attachment:scroll}
+html[data-th=pro] header.ppi-hd,html[data-th=pro].app header.ppi-hd{background:linear-gradient(135deg,#0c1829 0%,#16304f 100%);border:0;border-radius:0 0 20px 20px;box-shadow:0 8px 24px rgba(12,24,41,.22)}
+html[data-th=pro] header.ppi-hd h1,html[data-th=pro].app header.ppi-hd h1{color:#fff;-webkit-text-fill-color:#fff}
+html[data-th=pro] header.ppi-hd small{color:#b8c7de}
+html[data-th=pro] header.ppi-hd>img{border-radius:50%;box-shadow:0 0 0 2px #f4b500}
+html[data-th=pro] header.ppi-hd .pa-chip{background:#fff;border-color:#f4b500;color:#0c1829}
+html[data-th=pro] header.ppi-hd .fx-chip{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important}
+html[data-th=pro] .ppi-lg #lang{background:rgba(255,255,255,.12)}
+html[data-th=pro] .ppi-lg #lang button{color:#dbe6f6}
+html[data-th=pro] .ppi-lg #lang button[aria-pressed=true]{background:#f4b500;color:#0c1829}
+html[data-th=pro] .ppi-lg .fx-lbtn{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+html[data-th=pro] header.ppi-hd .gsb{background:#fff}
+html[data-th=pro] header.ppi-hd #gsw .btn,html[data-th=pro] header.ppi-hd #gsw button{background:#16a34a;color:#fff}
+html[data-th=pro] body #tabs button[aria-pressed=true]{color:#0c1829;border-bottom-color:#f4b500}
+html[data-th=pro] body #tabs button[aria-pressed=true] svg{color:#b86a00}
+html[data-th=pro] #p5 .hero{background:radial-gradient(120% 140% at 100% 0%,rgba(244,181,0,.28) 0,rgba(244,181,0,0) 45%),linear-gradient(135deg,#0c1829 0%,#124d2a 55%,#1b8a3c 100%)!important}
+html[data-th=pro] #p5 .hero .btn:first-child{background:#f4b500!important;color:#0c1829!important}
+html[data-th=pro] .btn:not(.alt):not(.gold):not(.light):not(.green){background:linear-gradient(135deg,#16a34a,#0f7a35)}
+html[data-th=pro] .qs-t{border-top:3px solid #16a34a}
+html[data-th=pro] .qs-t:nth-child(4n+2){border-top-color:#f4b500}
+html[data-th=pro] .qs-t:nth-child(4n+3){border-top-color:#cf2f35}
+html[data-th=pro] .qs-t:nth-child(4n+4){border-top-color:#16304f}
+html[data-th=pro] .qs-t:nth-child(4n+2) i{background:#fff4d1;color:#9a5b00}
+html[data-th=pro] .qs-t:nth-child(4n+3) i{background:#fde6e7;color:#b42327}
+html[data-th=pro] .qs-t:nth-child(4n+4) i{background:#e3ebf7;color:#16304f}
+html[data-th=pro] .fx-nav button[aria-current=page]{background:#fff4d1;color:#0c1829}
+html[data-th=pro] .fx-nav button[aria-current=page] svg{color:#b86a00}
+html[data-th=pro] #thFab{background:#f4b500;color:#0c1829}
