@@ -99,3 +99,19 @@ html[data-th=pro] .qs-t:nth-child(4n+4) i{background:#e3ebf7;color:#16304f}
 html[data-th=pro] .fx-nav button[aria-current=page]{background:#fff4d1;color:#0c1829}
 html[data-th=pro] .fx-nav button[aria-current=page] svg{color:#b86a00}
 html[data-th=pro] #thFab{background:#f4b500;color:#0c1829}
+/* Grouped menu order: Seekho | Practice | Videos | About */
+body #tabs button[data-t="5"]{order:0}
+body #tabs button[data-t="10"]{order:1}
+body #tabs button[data-t="16"]{order:2}
+body #tabs button[data-t="2"]{order:3}
+body #tabs button[data-t="4"]{order:4}
+body #tabs button[data-t="9"]{order:5}
+body #tabs button[data-t="18"]{order:6}
+body #tabs button[data-t="1"]{order:7}
+body #tabs button[data-t="7"]{order:8}
+body #tabs button[data-t="12"]{order:9}
+body #tabs button[data-t="19"]{order:10}
+body #tabs button[data-t="6"]{order:11}
+body #tabs button[data-t="8"]{order:12}
+body #tabs button[data-t="18"],body #tabs button[data-t="19"],body #tabs button[data-t="6"]{margin-left:8px;position:relative}
+body #tabs button[data-t="18"]::before,body #tabs button[data-t="19"]::before,body #tabs button[data-t="6"]::before{content:"";position:absolute;left:-7px;top:22%;bottom:22%;width:1px;background:#d5dde9}

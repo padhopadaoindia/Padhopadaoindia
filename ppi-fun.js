@@ -229,7 +229,7 @@
   function tabLabel(n) { var b = document.querySelector('#tabs button[data-t="' + n + '"]'); return b ? b.textContent.trim() : '' }
 
   /* ---------- mobile bottom nav ---------- */
-  var NAV = [[5, '🏠', 'Home'], [1, '🧠', 'Quiz'], [18, '🏆', 'Tests'], [10, '📚', 'Library']];
+  var NAV = [[5, '🏠', 'Home'], [10, '📚', 'Seekho'], [18, '🏆', 'Practice'], [2, '🧰', 'Tools']];
   var nav, sheet;
   function makeNav() {
     nav = el('nav', 'fx-nav no-print'); nav.setAttribute('aria-label', 'Quick menu');
