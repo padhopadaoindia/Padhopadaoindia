@@ -13,7 +13,7 @@ function load(){
  busy=Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]).then(function(m){
   var app=m[0].initializeApp({apiKey:C.apiKey,authDomain:C.authDomain,projectId:C.projectId,appId:C.appId});
   F={A:m[1],S:m[2],auth:m[1].getAuth(app),db:m[2].getFirestore(app)};
-  F.A.onAuthStateChanged(F.auth,function(u){user=u;tests=null;paint();if(u){syncUser();syncLocal();if(modal&&modal.style.display==='flex')show()}});
+  F.A.onAuthStateChanged(F.auth,function(u){user=u;tests=null;resolved=1;try{if(u)localStorage.setItem('ppiWho',(u.displayName||u.email||'Account').split(' ')[0]);else localStorage.removeItem('ppiWho')}catch(e){}paint();if(u){syncUser();syncLocal();if(modal&&modal.style.display==='flex')show()}});
   window.ppiCloud.ready=true;return F}).catch(function(e){busy=null;throw e});
  return busy}
 function syncUser(){if(!user||!F)return;var S=F.S;
@@ -54,7 +54,8 @@ function mk(){
  modal=document.createElement('div');modal.className='pa-bg';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.onclick=function(e){if(e.target===modal)close()};document.body.appendChild(modal);
  dashEl=document.createElement('div');dashEl.className='pa-bg pd';dashEl.setAttribute('role','dialog');dashEl.setAttribute('aria-modal','true');document.body.appendChild(dashEl);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();dashEl.style.display='none'}});paint()}
-function paint(){if(!chip)return;chip.innerHTML='<img src="logo.png" alt="" width="22" height="22"><span>'+(user?esc((user.displayName||user.email||'Account').split(' ')[0]):'Login')+'</span>'}
+var resolved=0;
+function paint(){if(!chip)return;var nm=user?(user.displayName||user.email||'Account').split(' ')[0]:'';if(!user&&!resolved){try{nm=localStorage.getItem('ppiWho')||''}catch(e){}}chip.innerHTML='<img src="logo.png" alt="" width="22" height="22"><span>'+(nm?esc(nm):'Login')+'</span>'}
 function open(){modal.style.display='flex';show();load().catch(function(){msgM('Internet ya Firebase se connect nahi ho paya. Thodi der baad try karo.',0)})}
 function close(){modal.style.display='none'}
 function msgM(t,ok){var m=modal&&modal.querySelector('.pa-m');if(m){m.textContent=t;m.className='pa-m '+(ok?'o':'e')}}
