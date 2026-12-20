@@ -1,5 +1,5 @@
 /* Quality Sathi: Padhopadao India site assistant (runs in the browser, no server, no API key).
-   Answers site-help questions and searches the site's own 360 terms, lessons, instruments, interview Q&A, tools. */
+   Answers site-help questions and searches the site's own 384 terms, lessons, instruments, interview Q&A, tools. */
 (function(){
 var UI={
  title:['Quality Sathi','क्वालिटी साथी','Quality Sathi'],

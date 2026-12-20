@@ -1183,7 +1183,7 @@ var LOGO=(document.querySelector("header img")||{}).src||"";
 
 var L={cat:'All',q:'',id:0,n:60},LC={};LT.forEach(function(t){LC[t.category]=(LC[t.category]||0)+1});
 Object.assign(U,{lh:['Quality Terms Library','क्वालिटी टर्म्स लाइब्रेरी','Quality Terms Library'],
-ls:['Manufacturing quality ke 384 terms: meaning, kahan use hota hai, step-by-step, interview tips aur editable practical format.','मैन्युफैक्चरिंग क्वालिटी के 360 टर्म्स: मतलब, कहाँ इस्तेमाल होता है, स्टेप-बाय-स्टेप, इंटरव्यू टिप्स और एडिटेबल प्रैक्टिकल फॉर्मेट।','360 manufacturing quality terms: meaning, where to use, step by step, interview tips and an editable practical format.'],
+ls:['Manufacturing quality ke 384 terms: meaning, kahan use hota hai, step-by-step, interview tips aur editable practical format.','मैन्युफैक्चरिंग क्वालिटी के 384 टर्म्स: मतलब, कहाँ इस्तेमाल होता है, स्टेप-बाय-स्टेप, इंटरव्यू टिप्स और एडिटेबल प्रैक्टिकल फॉर्मेट।','360 manufacturing quality terms: meaning, where to use, step by step, interview tips and an editable practical format.'],
 lq:['Term, full form ya meaning search karo…','टर्म, फुल फॉर्म या मतलब खोजो…','Search term, full form or meaning…'],
 la:['Sab','सब','All'],lm:['Aur dikhao','और दिखाओ','Show more'],lx:['384-Term Index CSV download karo','360-टर्म इंडेक्स CSV डाउनलोड करो','Download 360-term index CSV'],
 lsw:['Dikha rahe hain','दिखा रहे हैं','Showing'],lof:['me se','में से','of'],tk:['Knowledge Today, Leader Tomorrow','Knowledge Today, Leader Tomorrow','Knowledge Today, Leader Tomorrow']});
@@ -2276,7 +2276,7 @@ function ftab(t){var k=fkey(t);return k?fbody(k):'<div class="fbox"><h3>🧮 '+e
 function fmList(){var q=NL.fq.toLowerCase().trim(),a=Object.keys(NLF).filter(function(k){return !q||k.indexOf(q)>-1||NLF[k].formula.toLowerCase().indexOf(q)>-1});document.getElementById('nlfl').innerHTML=a.length?a.map(function(k){return '<details class="c2"><summary><b>'+esc(flab(k))+'</b> <span class="nlpick">'+esc(NLF[k].formula.slice(0,70))+'</span></summary>'+fbody(k)+'</details>'}).join(''):'<p class="empty">'+u('none')+'</p>'}
 function rFm(){var el=document.getElementById('p10');el.classList.remove('nlopen');el.innerHTML=sw()+'<div class="c2"><h2>🧮 Formulas</h2><p style="margin:0">'+X(FH)+'</p></div><input type="search" id="nlfq" placeholder="'+esc(X(FQ))+'" aria-label="'+esc(X(FQ))+'" value="'+esc(NL.fq).replace(/"/g,'&quot;')+'"><div id="nlfl"></div>';fmList()}
 function sw(){if(NL.m===3)return '';return '<div class="nlsw"><button class="in-chip" type="button" data-nlm="3" aria-pressed="false">⬅ '+X(QA.b)+'</button></div>'}
-function swOld(){return '<div class="nlsw"><button class="in-chip" type="button" data-nlm="0" aria-pressed="'+(NL.m===0)+'">📘 360 Terms</button><button class="in-chip" type="button" data-nlm="1" aria-pressed="'+(NL.m===1)+'">🎓 868 Lessons</button><button class="in-chip" type="button" data-nlm="2" aria-pressed="'+(NL.m===2)+'">🧮 Formulas</button></div>'}
+function swOld(){return '<div class="nlsw"><button class="in-chip" type="button" data-nlm="0" aria-pressed="'+(NL.m===0)+'">📘 384 Terms</button><button class="in-chip" type="button" data-nlm="1" aria-pressed="'+(NL.m===1)+'">🎓 868 Lessons</button><button class="in-chip" type="button" data-nlm="2" aria-pressed="'+(NL.m===2)+'">🧮 Formulas</button></div>'}
 function ul(a){return '<ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'}
 function filt(){var q=NL.q.toLowerCase().trim();return D.lessons.filter(function(l){return(NL.sec<0||l.si===NL.sec)&&(!q||(l.term+' '+l.section).toLowerCase().indexOf(q)>-1)})}
 function nlList(){var a=filt(),v=a.slice(0,NL.n),mini='';
@@ -2310,7 +2310,7 @@ nlList()}
 
 /* ===== Quality Library: Terms + Lessons + Formulas in ONE list ===== */
 var QA={h:['📚 Quality Library','📚 क्वालिटी लाइब्रेरी','📚 Quality Library'],
-s:['360 Terms + 868 Lessons + 160 Formulas, sab ek hi jagah. Upar search karo ya list se chuno.','360 टर्म्स + 868 लेसन + 160 फ़ॉर्मूले, सब एक ही जगह। ऊपर सर्च करें या लिस्ट से चुनें।','360 Terms + 868 Lessons + 160 Formulas, all in one place. Search above or pick from the list.'],
+s:['384 Terms + 868 Lessons + 160 Formulas, sab ek hi jagah. Upar search karo ya list se chuno.','384 टर्म्स + 868 लेसन + 160 फ़ॉर्मूले, सब एक ही जगह। ऊपर सर्च करें या लिस्ट से चुनें।','384 Terms + 868 Lessons + 160 Formulas, all in one place. Search above or pick from the list.'],
 p:['Kuch bhi search karo: term, lesson ya formula…','कुछ भी सर्च करें: टर्म, लेसन या फ़ॉर्मूला…','Search anything: term, lesson or formula…'],
 a:['Sab','सब','All'],t:['Terms','टर्म्स','Terms'],l:['Lessons','लेसन','Lessons'],f:['Formulas','फ़ॉर्मूले','Formulas'],
 b:['Quality Library (sab kuch)','क्वालिटी लाइब्रेरी (सब कुछ)','Quality Library (everything)'],
@@ -3174,5 +3174,5 @@ render();
 </script>
 <link rel="stylesheet" href="ppi-fun.css?v=22x">
 <script src="ppi-fun.js?v=19"></script><script src="ppi-config.js?v=2"></script><script src="ppi-auth.js?v=7" defer></script><script src="ppi-pwa.js?v=2" defer></script><script src="ppi-proj.js?v=1" defer></script><script src="ppi-labs.js?v=4" defer></script><script src="ppi-home.js?v=9" defer></script><script src="ppi-theme.js?v=2" defer></script><script src="ppi-shell.js?v=3" defer></script><script src="ppi-ins2.js?v=2" defer></script>
-<link rel="stylesheet" href="ppi-theme.css?v=5"><link rel="stylesheet" href="ppi-shell.css?v=9"><link rel="stylesheet" href="ppi-app.css?v=2"><script src="ppi-app.js?v=2" defer></script><script src="ppi-news.js?v=2" defer></script><script src="ppi-bot.js?v=4" defer></script><script src="ppi-path.js?v=2" defer></script></body>
+<link rel="stylesheet" href="ppi-theme.css?v=5"><link rel="stylesheet" href="ppi-shell.css?v=9"><link rel="stylesheet" href="ppi-app.css?v=2"><script src="ppi-app.js?v=2" defer></script><script src="ppi-news.js?v=2" defer></script><script src="ppi-bot.js?v=4" defer></script><script src="ppi-path.js?v=2" defer></script><script src="ppi-hub.js?v=2" defer></script></body>
 </html>
