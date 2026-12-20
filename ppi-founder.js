@@ -1,6 +1,6 @@
 /* Padhopadao India: founder credit, Ajay Yadav, in the important places (header, home, footer). */
 (function(){
-var N='Ajay Yadav',R=['Founder & Mentor','फ़ाउंडर और मेंटर','Founder & Mentor'],
+var N='Ajay Yadav',R=['Founder','फ़ाउंडर','Founder'],
 T=['Padhopadao India aur Quality Gyan ke founder. 10 saal ke quality experience se aasan bhasha me sikhate hain.','पढ़ोपढ़ाओ इंडिया और क्वालिटी ज्ञान के फ़ाउंडर। 10 साल के क्वालिटी अनुभव से आसान भाषा में सिखाते हैं।','Founder of Padhopadao India and Quality Gyan. Teaches in simple language from 10 years of quality experience.'],
 B=['Ajay Yadav se milo','अजय यादव से मिलो','Meet Ajay Yadav'],FL=['Founder','फ़ाउंडर','Founder'];
 function L(){try{return typeof S.l==='number'?S.l:0}catch(e){return 0}}
