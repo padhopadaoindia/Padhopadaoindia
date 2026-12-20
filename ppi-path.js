@@ -8,7 +8,7 @@ var ST=[
  {t:7,i:'🎓',n:['Certificate','सर्टिफ़िकेट','Certificate'],d:['60% ya zyada laao, certificate pao','60% या ज़्यादा लाओ, सर्टिफ़िकेट पाओ','Score 60%+ and earn your certificate'],c:1}
 ],H=['Aapka Learning Path','आपका लर्निंग पाथ','Your Learning Path'],
 SUB=['5 kadam me Quality Engineer ki taraf. Har kadam khud tick hota jata hai.','5 कदम में क्वालिटी इंजीनियर की ओर। हर कदम अपने आप टिक होता जाता है।','5 steps toward becoming a Quality Engineer. Each step ticks itself.'],
-CONT=['Jahan chhoda wahin se','जहाँ छोड़ा वहीं से','Continue where you left'],DONE=['Poora!','पूरा!','Done!'],GO=['Shuru karo','शुरू करो','Start'],
+WIN=['Shabaash! Aapne saare 5 kadam poore kar liye. Ab naye terms, interview sawal aur mock tests se aur aage badho.','शाबाश! आपने सारे 5 कदम पूरे कर लिए। अब नए टर्म्स, इंटरव्यू सवाल और मॉक टेस्ट से और आगे बढ़ो।','Well done! You completed all 5 steps. Keep going with new terms, interview questions and mock tests.'],CONT=['Jahan chhoda wahin se','जहाँ छोड़ा वहीं से','Continue where you left'],DONE=['Poora!','पूरा!','Done!'],GO=['Shuru karo','शुरू करो','Start'],
 NAMES={10:['Quality Library','क्वालिटी लाइब्रेरी','Quality Library'],1:['Quiz','क्विज़','Quiz'],2:['Quality Tools','क्वालिटी टूल्स','Quality Tools'],18:['Mock Tests','मॉक टेस्ट','Mock Tests'],7:['MCQ','MCQ','MCQ'],12:['Interview Prep','इंटरव्यू प्रेप','Interview Prep'],16:['Instrument Study','इंस्ट्रूमेंट स्टडी','Instrument Study'],4:['Quality Table','क्वालिटी टेबल','Quality Table'],19:['Videos','वीडियो','Videos'],9:['Courses','कोर्स','Courses']};
 function L(){try{return typeof S.l==='number'?S.l:0}catch(e){return 0}}
 function get(k,d){try{return JSON.parse(localStorage.getItem(k)||d)}catch(e){return JSON.parse(d)}}
@@ -27,6 +27,7 @@ function mount(){var p5=document.getElementById('p5');if(!p5)return;var old=p5.q
  var c=document.createElement('section');c.className='lp no-print';c.setAttribute('aria-label',H[l]);
  c.innerHTML='<div class="lp-h"><div class="lp-r" style="--p:'+pc+'%"><span>'+pc+'%</span></div><div><b>'+H[l]+'</b><small>'+SUB[l]+'</small></div></div>'+
  (last&&NAMES[last]?'<button type="button" class="lp-c" data-t="'+last+'">▶ '+CONT[l]+': '+NAMES[last][l]+'<em>&rarr;</em></button>':'')+
+ (pc===100?'<div class="lp-win"><i aria-hidden="true">🎉</i><span>'+WIN[l]+'</span></div>':'')+
  '<ul class="lp-l">'+ST.map(function(s,k){var ok=!!v[s.t],c2=ok?'ok':(k===nx?'nx':'');return '<li class="lp-s '+c2+'"><button type="button" data-t="'+s.t+'"><span class="lp-n" aria-hidden="true">'+(ok?'✓':s.i)+'</span><span style="flex:1"><b>'+(k+1)+'. '+s.n[l]+'</b><span>'+s.d[l]+'</span></span><i>'+(ok?DONE[l]:(k===nx?GO[l]:''))+'</i></button></li>'}).join('')+'</ul>';
  c.addEventListener('click',function(e){var b=e.target.closest("[data-t]");if(!b)return;var tb=document.querySelector('#tabs button[data-t="'+b.getAttribute('data-t')+'"]');if(tb)tb.click();try{window.scrollTo(0,0)}catch(x){}});
  g.insertAdjacentElement('beforebegin',c)}

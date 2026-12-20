@@ -153,3 +153,13 @@ html.ppi-sc #ppiBot,html.ppi-sc #thFab{opacity:0!important;pointer-events:none}
 /* new look: gold accent under section headings, softer lifted cards */
 html[data-th=pro] .qs-t,html[data-th=pro] .c2{box-shadow:0 1px 2px rgba(12,24,41,.05),0 8px 22px -12px rgba(12,24,41,.22)}
 html[data-th=pro] #p5 h2.nw-h::after,html[data-th=pro] #p5 .hm-h::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,#f4b500,#2f8a1f)}
+/* Home: wide screens. Founder + Learning Path span the full row; path becomes a horizontal journey */
+#p5>.fd,#p5>.lp,#p5>#qsGrid,#p5>.hm-grp,#p5>.ppi-news,#p5>.fx-home,#p5>.fx-dc,#p5>.pfig{grid-column:1/-1}
+@media(min-width:760px){
+ #p5>.fd{padding:18px 24px}#p5>.fd img{width:92px;height:92px}#p5>.fd b{font-size:28px}#p5>.fd p{font-size:15px;max-width:640px}
+ .lp-l{display:grid!important;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px!important}.lp-l:before{display:none!important}
+ .lp-s{display:block!important;padding:0!important;background:#f8faf6;border:1px solid #e3e9df;border-radius:16px}.lp-s button{flex-direction:column;align-items:flex-start;gap:8px;padding:14px!important;height:100%}
+ .lp-s button>span:nth-child(2){flex:none!important}.lp-s i{margin:0!important;align-self:flex-start}
+}
+.lp-win{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff4d1,#e6f3e1);border:1px solid #ecd9a0;font:700 14.5px Mukta,system-ui,sans-serif;color:#0c1829}.lp-win i{font-style:normal;font-size:26px}
+.lp-r span{font-size:13.5px;letter-spacing:-.3px}.lp-s.ok .lp-n{line-height:1}
