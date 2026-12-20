@@ -18,7 +18,7 @@ html body #p5 .hero.hr:after{display:none!important}
 .hr .hn span{background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:14px!important;padding:10px 6px!important;text-align:center;font-size:11.5px!important;line-height:1.25;color:#cfd9e8!important;min-width:0!important;flex:none!important;backdrop-filter:blur(2px)}
 .hr .hn b{display:block;font:800 24px Baloo 2,Mukta,system-ui,sans-serif!important;color:#fff!important;margin:0 0 2px!important}
 .hr>svg{display:none!important}
-.hr-cv{display:none;position:relative;z-index:1;background:rgba(255,255,255,.96);border-radius:20px;padding:14px 16px 12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
+.hr-cv{display:block;position:relative;z-index:1;background:rgba(255,255,255,.96);border-radius:20px;padding:14px 16px 12px;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
 .hr-cv svg{width:100%;height:auto;display:block}.hr-cv .cv-p{stroke-dasharray:700;stroke-dashoffset:700;animation:hrDraw 2.4s .2s ease forwards}.hr-cv small{display:block;text-align:center;font:700 12.5px Mukta,system-ui,sans-serif;color:#33425a;margin-top:6px}
 @keyframes hrDraw{to{stroke-dashoffset:0}}
 .hr-tp{position:relative;z-index:1;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:2px}.hr-tp::-webkit-scrollbar{display:none}
@@ -29,3 +29,9 @@ html body #p5 .hero.hr:after{display:none!important}
 @media(prefers-reduced-motion:reduce){.hr .row .btn:first-child{animation:none}.hr-cv .cv-p{animation:none;stroke-dashoffset:0}}
 @media(max-width:520px){.hr-flow{flex-wrap:nowrap;gap:4px}.hr-flow>span{padding:6px 9px;font-size:12.5px;gap:4px;white-space:nowrap}}
 .hr-by{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(244,181,0,.5);color:#fff;border-radius:999px;padding:4px 14px 4px 4px;margin:0 0 10px;font:600 13px Mukta,system-ui,sans-serif;cursor:pointer}.hr-by img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #f4b500}.hr-by b{color:#f4b500;font:800 13.5px Mukta,system-ui,sans-serif;margin:0;display:inline}
+
+.hr-cv{padding:12px 14px 10px;cursor:pointer}.hr-cv .cv-s{display:none}.hr-cv .cv-s.on{display:block;animation:cvIn .5s ease}@keyframes cvIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.cv-t{display:block;font:800 16px Baloo 2,Mukta,system-ui,sans-serif;color:#0c1829;margin:0 0 4px}.hr-cv small{min-height:36px;display:block;margin-top:4px}
+.cv-d{display:flex;justify-content:center;gap:6px;margin-top:6px}.cv-d button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#cfd8e6;cursor:pointer;position:relative}.cv-d button:before{content:"";position:absolute;inset:-9px}.cv-d button[aria-current=true]{width:22px;border-radius:6px;background:#f4b500}
+@media(max-width:899px){.hr-cv{margin:0}}
+html body #p5 .hero.hr .hr-cv svg{display:block!important;width:100%;height:auto}
