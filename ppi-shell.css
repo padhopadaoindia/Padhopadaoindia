@@ -144,3 +144,12 @@ body #tabs button[data-t="18"]::before,body #tabs button[data-t="19"]::before,bo
  #ppiBot,#thFab{transition:opacity .25s ease}
 }
 html.ppi-sc #ppiBot,html.ppi-sc #thFab{opacity:0!important;pointer-events:none}
+/* compact mobile header: [chip + search + globe] share one row */
+@media(max-width:720px){
+ header.ppi-hd .fx-chip{order:4}header.ppi-hd .pa-chip{order:3}
+ header.ppi-hd #gsw{order:5;flex:1 1 150px!important;min-width:0}
+ header.ppi-hd .ppi-lg{order:6;flex:0 0 auto!important}
+}
+/* new look: gold accent under section headings, softer lifted cards */
+html[data-th=pro] .qs-t,html[data-th=pro] .c2{box-shadow:0 1px 2px rgba(12,24,41,.05),0 8px 22px -12px rgba(12,24,41,.22)}
+html[data-th=pro] #p5 h2.nw-h::after,html[data-th=pro] #p5 .hm-h::after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,#f4b500,#2f8a1f)}
