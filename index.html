@@ -968,6 +968,16 @@ function makeCert(name,title,sc,n,o){o=o||{};
  t('AJAY YADAV',W-300,fy+42,'700 19px Sora,Inter,Arial,sans-serif',NAVY,'center',3);
  t('Founder, Padhopadao India · Quality Professional',W-300,fy+68,'400 16px Sora,Inter,Arial,sans-serif',INK);
  t('Certificate ID: '+id,cx,H-100,'600 18px Sora,Inter,Arial,sans-serif',INK,'center',2);
+ // score ring (left) and grade medal (right), stars under the score line
+ if(n){var gr=certGrade(pct),GC=gr==='Distinction'?['#b8892b','#e2c36b']:gr==='Merit'?['#6b7785','#c9d1da']:['#2f8a1f','#8ccf7c'],ry=898;
+  x.save();x.translate(236,ry);x.lineWidth=14;x.strokeStyle='#e8e2d2';x.beginPath();x.arc(0,0,58,0,Math.PI*2);x.stroke();
+  x.strokeStyle=GC[0];x.lineCap='round';x.beginPath();x.arc(0,0,58,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.02,Math.min(1,pct/100)));x.stroke();x.lineCap='butt';
+  t(pct+'%',0,12,'800 34px Sora,Inter,Arial,sans-serif',NAVY);t('SCORE',0,38,'600 11px Sora,Inter,Arial,sans-serif',INK,'center',3);x.restore();
+  x.save();x.translate(W-236,ry);x.fillStyle=GC[1];x.beginPath();for(var q=0;q<24;q++){var aa=q/24*Math.PI*2,rr=q%2?58:66;x.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}x.closePath();x.fill();
+  x.fillStyle=GC[0];x.beginPath();x.arc(0,0,50,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(0,0,44,0,7);x.stroke();
+  x.fillStyle='#fff';x.beginPath();for(var q2=0;q2<10;q2++){var a2=-Math.PI/2+q2*Math.PI/5,r3=q2%2?9:20;x.lineTo(Math.cos(a2)*r3,-10+Math.sin(a2)*r3)}x.closePath();x.fill();
+  t(gr.toUpperCase(),0,33,'800 11px Sora,Inter,Arial,sans-serif','#fff','center',0);x.restore();
+  }
  var url=c.toDataURL('image/png');CU[id]=url;return {url:url,id:id}
 }
 
