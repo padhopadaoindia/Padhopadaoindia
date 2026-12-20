@@ -163,3 +163,13 @@ html[data-th=pro] #p5 h2.nw-h::after,html[data-th=pro] #p5 .hm-h::after{content:
 }
 .lp-win{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#fff4d1,#e6f3e1);border:1px solid #ecd9a0;font:700 14.5px Mukta,system-ui,sans-serif;color:#0c1829}.lp-win i{font-style:normal;font-size:26px}
 .lp-r span{font-size:13.5px;letter-spacing:-.3px}.lp-s.ok .lp-n{line-height:1}
+/* top-of-home tidy: compact hero logo + founder strip, collapsed path when complete, header/nav stacking safety */
+header.ppi-hd{position:relative;z-index:3}#ppiHub{position:relative;z-index:2}
+#p5 .hero>img.pplg,#p5 .hero .hx>img.pplg{width:72px!important;height:72px!important}
+.fd{padding:12px 14px!important;gap:12px!important}.fd img{width:60px!important;height:60px!important}.fd b{font-size:20px!important;margin:0 0 2px!important}.fd p{font-size:12.5px!important}.fd button{margin-top:6px!important;min-height:36px!important}
+@media(min-width:760px){.fd{padding:14px 20px!important}.fd img{width:72px!important;height:72px!important}.fd b{font-size:24px!important}.fd>div{flex:1}.fd button{float:right;margin-top:-34px!important}}
+.lp-done .lp-l{display:none!important}.lp-done.lp-open .lp-l{display:grid!important}
+.lp-tg{margin-left:auto;flex:none;background:#fff;border:1px solid #ecd9a0;border-radius:999px;padding:7px 12px;min-height:36px;font:700 12.5px Mukta,system-ui,sans-serif;color:#0c1829;cursor:pointer}
+.lp-done .lp-win{margin-top:10px}
+@media(max-width:759px){.lp-done.lp-open .lp-l{display:block!important}}
+.lp-win{flex-wrap:wrap}.lp-win span{flex:1 1 200px;min-width:0}@media(max-width:759px){.lp-tg{margin-left:38px}}
