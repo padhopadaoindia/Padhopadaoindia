@@ -133,3 +133,14 @@ body #tabs button[data-t="18"]::before,body #tabs button[data-t="19"]::before,bo
  html[data-th=pro] #p5 .hero .hn{padding:6px 10px!important;gap:6px}
 }
 @media(max-width:720px){header.ppi-hd #gsw{flex:1 1 220px;min-width:0;max-width:none}}
+/* overlap fixes (mobile): title never runs under chips; floating buttons never block reading */
+@media(max-width:720px){
+ header.ppi-hd>div:nth-child(2){overflow:hidden;flex:1 1 130px}
+ header.ppi-hd h1{white-space:normal;font-size:clamp(15px,4.4vw,18px);overflow-wrap:anywhere}
+ header.ppi-hd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header.ppi-hd .pa-chip,header.ppi-hd .pa-chip.pa-in{flex:none;max-width:48vw}
+ header.ppi-hd .fx-chip{flex:none}
+ #ppiBot{width:48px!important;height:48px!important}
+ #ppiBot,#thFab{transition:opacity .25s ease}
+}
+html.ppi-sc #ppiBot,html.ppi-sc #thFab{opacity:0!important;pointer-events:none}

@@ -62,6 +62,7 @@ function fill(){var l=lang();P.querySelector('.bt-h b').textContent=UI.title[l];
 function toggle(){open?close():show()}
 function show(){if(!P)return;fill();open=true;P.hidden=false;I.style.display='none';if(!greeted){greeted=true;bubble(esc(UI.hi[lang()]),'bot')}setTimeout(function(){var i=P.querySelector('input');if(i&&window.matchMedia('(min-width:760px)').matches)i.focus()},50)}
 function close(){open=false;if(P)P.hidden=true;if(I)I.style.display=''}
+var st;window.addEventListener('scroll',function(){document.documentElement.classList.add('ppi-sc');clearTimeout(st);st=setTimeout(function(){document.documentElement.classList.remove('ppi-sc')},900)},{passive:true});
 function start(){if(document.getElementById('ppiBot'))return;build();document.getElementById('lang')&&document.getElementById('lang').addEventListener('click',function(){setTimeout(function(){if(P)fill()},300)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
