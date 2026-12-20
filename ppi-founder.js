@@ -11,9 +11,9 @@ document.head.appendChild(s)}
 function hdr(){var sm=document.querySelector('header .pn small,header small');if(sm&&!sm.classList.contains('fdh')){sm.classList.add('fdh');sm.textContent='Founder: '+N+' • Padhopadao India'}}
 function ftr(){var f=document.getElementById('ft');if(f&&!f.querySelector('.ft-fd')&&f.children.length){var p=document.createElement('p');p.className='ft-fd';p.textContent='© Padhopadao India • '+FL[L()]+': '+N;f.appendChild(p)}}
 function home(){var p5=document.getElementById('p5');if(!p5)return;var hero=p5.querySelector('.hero');if(!hero)return;var old=p5.querySelector('.fd');var l=L();
- if(old&&old.getAttribute('data-l')==l&&old.previousElementSibling===hero)return;if(old)old.remove();css();
+ var g=p5.querySelector('#qsGrid');if(!g)return;if(old&&old.getAttribute('data-l')==l&&old.previousElementSibling===g)return;if(old)old.remove();css();
  var d=document.createElement('section');d.className='fd no-print';d.setAttribute('data-l',l);d.innerHTML='<img src="ajay.jpg" alt="'+N+'" width="72" height="72"><div><small>'+R[l]+'</small><b>'+N+'</b><p>'+T[l]+'</p><button type="button">'+B[l]+' &rarr;</button></div>';
- d.querySelector('button').onclick=function(){var tb=document.querySelector('#tabs button[data-t="6"]');if(tb)tb.click();try{scrollTo(0,0)}catch(e){}};hero.insertAdjacentElement('afterend',d)}
+ d.querySelector('button').onclick=function(){var tb=document.querySelector('#tabs button[data-t="6"]');if(tb)tb.click();try{scrollTo(0,0)}catch(e){}};g.insertAdjacentElement('afterend',d)}
 var q=0;function tick(){clearTimeout(q);q=setTimeout(function(){css();hdr();ftr();home()},80)}
 function init(){tick();new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

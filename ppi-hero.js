@@ -7,6 +7,7 @@ PP=['Popular','पॉपुलर','Popular'],TP=['GD&T','FMEA','SPC','Cpk','PPA
 function L(){try{return typeof S.l==='number'?S.l:0}catch(e){return 0}}
 var PATH='M10 138 C70 138 104 22 160 22 C216 22 250 138 310 138 Z';
 function enhance(){var h=document.querySelector('#p5 .hero');if(!h||h.classList.contains('hr'))return;h.classList.add('hr');var l=L(),hx=h.querySelector('.hx');if(!hx)return;
+ var by=document.createElement('button');by.type='button';by.className='hr-by';by.innerHTML='<img src="ajay.jpg" alt="" width="28" height="28"><span>Founder: <b>Ajay Yadav</b></span>';by.onclick=function(){var tb=document.querySelector('#tabs button[data-t="6"]');if(tb)tb.click();try{scrollTo(0,0)}catch(e){}};hx.insertBefore(by,hx.firstChild);
  var fl=(l===0?FL:FLT[l]).map(function(x,i){return '<span><b class="hf-i" aria-hidden="true">'+x[0]+'</b>'+x[1]+'</span>'+(i<2?'<i aria-hidden="true">&rarr;</i>':'')}).join('');
  var f=document.createElement('div');f.className='hr-flow';f.innerHTML=fl;var row=hx.querySelector('.row');if(row)row.parentNode.insertBefore(f,row);
  var cv=document.createElement('div');cv.className='hr-cv';cv.setAttribute('aria-hidden','true');

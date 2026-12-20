@@ -28,3 +28,4 @@ html body #p5 .hero.hr:after{display:none!important}
 @media(max-width:380px){.hr .hn b{font-size:20px!important}}
 @media(prefers-reduced-motion:reduce){.hr .row .btn:first-child{animation:none}.hr-cv .cv-p{animation:none;stroke-dashoffset:0}}
 @media(max-width:520px){.hr-flow{flex-wrap:nowrap;gap:4px}.hr-flow>span{padding:6px 9px;font-size:12.5px;gap:4px;white-space:nowrap}}
+.hr-by{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(244,181,0,.5);color:#fff;border-radius:999px;padding:4px 14px 4px 4px;margin:0 0 10px;font:600 13px Mukta,system-ui,sans-serif;cursor:pointer}.hr-by img{width:28px;height:28px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid #f4b500}.hr-by b{color:#f4b500;font:800 13.5px Mukta,system-ui,sans-serif;margin:0;display:inline}
