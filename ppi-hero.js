@@ -33,12 +33,12 @@ var SL=[
 ];
 var cvTimer=0,cvIdx=0;
 function goSlide(i){var cv=document.querySelector('.hr-cv');if(!cv)return;cvIdx=(i+SL.length)%SL.length;cv.querySelectorAll('.cv-s').forEach(function(e,k){e.classList.toggle('on',k===cvIdx)});cv.querySelectorAll('.cv-d button').forEach(function(e,k){e.setAttribute('aria-current',k===cvIdx)});}
-function cvRun(){clearInterval(cvTimer);try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}cvTimer=setInterval(function(){if(document.hidden)return;goSlide(cvIdx+1)},10000)}
+function cvRun(){clearInterval(cvTimer);try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}cvTimer=setInterval(function(){if(document.hidden)return;goSlide(cvIdx+1)},5000)}
 function buildCv(l){var cv=document.createElement('div');cv.className='hr-cv';
  cv.innerHTML=SL.map(function(s,k){return '<div class="cv-s'+(k===0?' on':'')+'" data-k="'+k+'"><b class="cv-t">'+s.n[l]+'</b><svg viewBox="0 0 320 170" role="img" aria-label="'+s.n[l]+'">'+s.v+'</svg><small>'+s.c[l]+'</small></div>'}).join('')+'<div class="cv-d">'+SL.map(function(s,k){return '<button type="button" data-d="'+k+'" aria-label="'+(k+1)+'"'+(k===0?' aria-current="true"':'')+'></button>'}).join('')+'</div>';
  cv.addEventListener('click',function(e){var d=e.target.closest('[data-d]');if(d){goSlide(+d.getAttribute('data-d'));cvRun();return}var sl=e.target.closest('.cv-s');if(!sl)return;var s=SL[+sl.getAttribute('data-k')];if(s.tab){var tb=document.querySelector('#tabs button[data-t="'+s.tab+'"]');if(tb)tb.click();try{scrollTo(0,0)}catch(x){}return}
   if(window.ppiAsk){var r=window.ppiAsk.find(s.q).filter(function(x){return x.t!=='page'});if(r[0])window.ppiAsk.open(r[0])}});
- cv.addEventListener('pointerdown',function(){clearInterval(cvTimer);setTimeout(cvRun,15000)});
+ cv.addEventListener('pointerdown',function(){clearInterval(cvTimer);setTimeout(cvRun,9000)});
  var sx=0;cv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});cv.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){goSlide(cvIdx+(dx<0?1:-1));cvRun()}});
  cvIdx=0;setTimeout(cvRun,50);return cv}
 function enhance(){var h=document.querySelector('#p5 .hero');if(!h||h.classList.contains('hr'))return;h.classList.add('hr');var l=L(),hx=h.querySelector('.hx');if(!hx)return;
