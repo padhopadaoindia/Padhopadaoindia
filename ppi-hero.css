@@ -32,6 +32,6 @@ html body #p5 .hero.hr:after{display:none!important}
 
 .hr-cv{padding:12px 14px 10px;cursor:pointer}.hr-cv .cv-s{display:none}.hr-cv .cv-s.on{display:block;animation:cvIn .5s ease}@keyframes cvIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .cv-t{display:block;font:800 16px Baloo 2,Mukta,system-ui,sans-serif;color:#0c1829;margin:0 0 4px}.hr-cv small{min-height:36px;display:block;margin-top:4px}
-.cv-d{display:flex;justify-content:center;gap:6px;margin-top:6px}.cv-d button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#cfd8e6;cursor:pointer;position:relative}.cv-d button:before{content:"";position:absolute;inset:-9px}.cv-d button[aria-current=true]{width:22px;border-radius:6px;background:#f4b500}
+.cv-d{display:flex;justify-content:center;gap:12px;margin-top:6px}.cv-d button{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:#cfd8e6;cursor:pointer;position:relative}.cv-d button:before{content:"";position:absolute;inset:-12px -6px}.cv-d button[aria-current=true]{width:22px;border-radius:6px;background:#f4b500}
 @media(max-width:899px){.hr-cv{margin:0}}
 html body #p5 .hero.hr .hr-cv svg{display:block!important;width:100%;height:auto}
