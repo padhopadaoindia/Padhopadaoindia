@@ -1,0 +1,42 @@
+/* Padhopadao India: "Kiske liye?" audience cards, quality-tip ticker and Home FAQ. */
+(function(){
+function L(){try{return typeof S.l==='number'?S.l:0}catch(e){return 0}}
+var WH=['Aap kaun ho? Seedha apne raste par chalo','आप कौन हो? सीधे अपने रास्ते पर चलो','Who are you? Jump straight to your path'],
+A=[
+['🎓','Student / Fresher','स्टूडेंट / फ्रेशर','Student / Fresher',['Basic terms se shuru karo','बेसिक टर्म्स से शुरू करो','Start with the basic terms'],10],
+['🏭','Shop-floor Engineer','शॉप-फ्लोर इंजीनियर','Shop-floor Engineer',['Cpk, control chart, QC tools calculator','Cpk, कंट्रोल चार्ट, QC टूल्स कैलकुलेटर','Cpk, control chart and QC tool calculators'],2],
+['📏','Inspector / Metrology','इंस्पेक्टर / मेट्रोलॉजी','Inspector / Metrology',['Instruments aur reading seekho','इंस्ट्रूमेंट और रीडिंग सीखो','Learn instruments and readings'],16],
+['💼','Interview ki tayari','इंटरव्यू की तैयारी','Interview prep',['Common sawal aur jawab','आम सवाल और जवाब','Common questions and answers'],12],
+['🏅','ASQ / Exam','ASQ / एग्ज़ाम','ASQ / Exam',['Mock test aur certificate','मॉक टेस्ट और सर्टिफिकेट','Mock tests and a certificate'],18]],
+TK=[['Tip: Cpk 1.33 ya zyada = capable process.','टिप: Cpk 1.33 या ज़्यादा = कैपेबल प्रोसेस।','Tip: Cpk 1.33 or more = capable process.'],
+['Tip: Control chart me bahar gaya point = turant jaanch.','टिप: कंट्रोल चार्ट में बाहर गया पॉइंट = तुरंत जाँच।','Tip: a point outside the control limits = investigate now.'],
+['Tip: RPN = Severity × Occurrence × Detection.','टिप: RPN = Severity × Occurrence × Detection।','Tip: RPN = Severity × Occurrence × Detection.'],
+['Tip: Pareto 80/20: kuch hi causes zyadatar defects banate hain.','टिप: पारेटो 80/20: कुछ ही कारण ज़्यादातर डिफेक्ट बनाते हैं।','Tip: Pareto 80/20: a few causes create most defects.'],
+['Tip: 5 Why tab roko jab root cause par action ho sake.','टिप: 5 Why तब रोको जब root cause पर एक्शन हो सके।','Tip: stop 5 Why when you reach a cause you can act on.'],
+['Tip: Gauge R&R 10% se kam = measurement system achha.','टिप: Gauge R&R 10% से कम = मेज़रमेंट सिस्टम अच्छा।','Tip: Gauge R&R under 10% = a good measurement system.'],
+['Naya: ISO 9001:2026 16 Sep 2026 ko publish hua.','नया: ISO 9001:2026 16 सितंबर 2026 को पब्लिश हुआ।','New: ISO 9001:2026 was published on 16 Sep 2026.'],
+['Tip: Corrective action me pehle containment, phir root cause.','टिप: करेक्टिव एक्शन में पहले containment, फिर root cause।','Tip: in corrective action, contain first, then find the root cause.']],
+FH=['Aksar pooche jaane wale sawaal','अक्सर पूछे जाने वाले सवाल','Frequently asked questions'],
+F=[[['Kya ye sach me free hai?','क्या ये सच में फ्री है?','Is it really free?'],['Haan. Library, guides, tools, quiz aur mock test free hain. Certificate bhi test pass karne par milta hai.','हाँ। लाइब्रेरी, गाइड, टूल्स, क्विज़ और मॉक टेस्ट फ्री हैं। टेस्ट पास करने पर सर्टिफिकेट भी मिलता है।','Yes. The library, guides, tools, quiz and mock tests are free. You also get a certificate when you pass a test.']],
+[['Shuru kahan se karun?','शुरू कहाँ से करूँ?','Where do I start?'],['Upar "Aap kaun ho?" me apna raasta chuno, ya Learning Path ke 5 kadam follow karo.','ऊपर "आप कौन हो?" में अपना रास्ता चुनो, या Learning Path के 5 कदम फॉलो करो।','Pick your path above, or follow the 5 steps of the Learning Path.']],
+[['Login zaroori hai?','लॉगिन ज़रूरी है?','Is login required?'],['Padhne ke liye nahi. Progress aur certificate save karne ke liye student login kar sakte ho.','पढ़ने के लिए नहीं। प्रोग्रेस और सर्टिफिकेट सेव करने के लिए स्टूडेंट लॉगिन कर सकते हो।','Not to read. Log in as a student to save progress and certificates.']],
+[['Kya sab kuch audio me sun sakte hain?','क्या सब कुछ ऑडियो में सुन सकते हैं?','Can I listen to everything?'],['Haan. Kisi bhi page par "Suno" dabao. Awaaz aapke phone ki hoti hai, isliye Hindi voice phone par depend karti hai.','हाँ। किसी भी पेज पर "Suno" दबाओ। आवाज़ आपके फ़ोन की होती है, इसलिए हिंदी voice फ़ोन पर निर्भर है।','Yes. Press "Suno" on any page. The voice comes from your phone, so Hindi depends on your device.']],
+[['Mera topic nahi mila to?','मेरा टॉपिक नहीं मिला तो?','What if my topic is missing?'],['Contact tab me topic batao, hum naya lesson ya guide banayenge.','Contact टैब में टॉपिक बताओ, हम नया लेसन या गाइड बनाएँगे।','Tell us in the Contact tab and we will build a new lesson or guide.']]];
+function css(){if(document.getElementById('wh-css'))return;var s=document.createElement('style');s.id='wh-css';s.textContent=
+'.wh-box{min-width:0;max-width:100%;grid-column:1/-1;background:#fff;border:1px solid #dfe5da;border-radius:20px;padding:16px;margin:0 0 16px;box-shadow:0 8px 24px -16px rgba(12,24,41,.3)}.wh-box h2{margin:0 0 10px;font:800 21px Baloo 2,Mukta,system-ui,sans-serif;color:#0c1829;line-height:1.15}.wh-box h2:after{content:"";display:block;width:44px;height:3px;border-radius:3px;margin-top:6px;background:linear-gradient(90deg,#f4b500,#2f8a1f)}'+
+'.wh-tk{min-width:0;max-width:100%;contain:paint;overflow:hidden;background:#0c1829;color:#fff;border-radius:14px;margin:0 0 12px;padding:9px 0;white-space:nowrap}.wh-tk div{display:inline-block;padding-left:100%;animation:whs 60s linear infinite;font:700 13.5px Mukta,system-ui,sans-serif}.wh-tk span{margin-right:42px}.wh-tk span:before{content:"●";color:#f4b500;margin-right:10px;font-size:10px}@keyframes whs{to{transform:translateX(-100%)}}@media(hover:hover){.wh-tk:hover div{animation-play-state:paused}}@media(prefers-reduced-motion:reduce){.wh-tk{white-space:normal}.wh-tk div{animation:none;padding:0 14px}.wh-tk span{display:block;margin:0}}'+
+'.wh-g{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:560px){.wh-g{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.wh-g{grid-template-columns:repeat(5,1fr)}}'+
+'.wh-c{display:flex;align-items:center;gap:12px;text-align:left;background:linear-gradient(#fff,#f6f9f4);border:1px solid #dfe5da;border-radius:16px;padding:12px;min-height:64px;cursor:pointer;font-family:inherit;color:#0c1829}@media(min-width:900px){.wh-c{flex-direction:column;align-items:flex-start;gap:6px}}.wh-c:active{transform:scale(.98)}.wh-c i{font-style:normal;font-size:28px;line-height:1}.wh-c b{display:block;font:800 15.5px Baloo 2,Mukta,system-ui,sans-serif}.wh-c small{display:block;font-size:12.5px;color:#5b6779;line-height:1.3}'+
+'.wh-f details{border:1px solid #dfe5da;border-radius:14px;background:#fff;margin:0 0 8px}.wh-f summary{cursor:pointer;padding:12px 14px;min-height:44px;font:800 14.5px Mukta,system-ui,sans-serif;color:#0c1829;list-style:none;display:flex;justify-content:space-between;gap:10px}.wh-f summary::-webkit-details-marker{display:none}.wh-f summary:after{content:"+";color:#b86a00;font-size:20px;line-height:1}.wh-f details[open] summary:after{content:"\\2212"}.wh-f p{margin:0;padding:0 14px 12px;font-size:14px;line-height:1.5;color:#33425a}';
+document.head.appendChild(s)}
+function mount(){var p5=document.getElementById('p5');if(!p5)return;var anchor=p5.querySelector('.cc-core')||p5.querySelector('#qsGrid');if(!anchor)return;var l=L(),old=p5.querySelectorAll('.wh-box');if(old.length&&old[0].getAttribute('data-l')==l)return;old.forEach(function(x){x.remove()});css();
+ var a=document.createElement('section');a.className='wh-box no-print';a.setAttribute('data-l',l);
+ a.innerHTML='<h2>'+WH[l]+'</h2><div class="wh-tk" aria-label="Quality tips"><div>'+TK.map(function(t){return '<span>'+t[l]+'</span>'}).join('')+'</div></div><div class="wh-g">'+A.map(function(x,k){return '<button type="button" class="wh-c" data-t="'+x[5]+'"><i aria-hidden="true">'+x[0]+'</i><span><b>'+x[1+l]+'</b><small>'+x[4][l]+'</small></span></button>'}).join('')+'</div>';
+ a.addEventListener('click',function(e){var b=e.target.closest('[data-t]');if(!b)return;var tb=document.querySelector('#tabs button[data-t="'+b.getAttribute('data-t')+'"]');if(tb){tb.click();try{scrollTo(0,0)}catch(x){}}});
+ var f=document.createElement('section');f.className='wh-box wh-f no-print';f.setAttribute('data-l',l);
+ f.innerHTML='<h2>'+FH[l]+'</h2>'+F.map(function(x){return '<details><summary>'+x[0][l]+'</summary><p>'+x[1][l]+'</p></details>'}).join('');
+ anchor.insertAdjacentElement('afterend',a);a.insertAdjacentElement('afterend',f)}
+var q=0;function tick(){if(q)return;q=setTimeout(function(){q=0;mount()},120)}
+function init(){tick();new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
