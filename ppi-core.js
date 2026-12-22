@@ -6,6 +6,7 @@ G=['Guide padho','गाइड पढ़ो','Read guide'],LB=['Library me dekho
 RQ=['Kaunsa topic chahiye? Batao, hum banayenge','कौन सा टॉपिक चाहिए? बताओ, हम बनाएँगे','Which topic do you need? Tell us and we will cover it'],RB=['Topic request karo','टॉपिक रिक्वेस्ट करो','Request a topic'],
 ALL=['Saare guides dekho','सारे गाइड देखो','See all guides'];
 var T=[
+ ['ISO 9001:2026','🆕','learn/iso-9001-2026.html',['Kya badla: clause-wise changes aur transition','क्या बदला: क्लॉज़-वाइज़ बदलाव और ट्रांज़िशन','What changed: clause-wise changes and transition']],
  ['FMEA','🛡️','learn/fmea.html',['Risk pehle pakdo: DFMEA, PFMEA, RPN aur AP','रिस्क पहले पकड़ो: DFMEA, PFMEA, RPN और AP','Catch risks early: DFMEA, PFMEA, RPN and AP']],
  ['8D','🧩','learn/8d.html',['Problem solving: D0 se D8 tak','प्रॉब्लम सॉल्विंग: D0 से D8 तक','Problem solving: D0 to D8']],
  ['APQP','🗺️','learn/apqp.html',['Naya product launch: 5 phases aur outputs','नया प्रोडक्ट लॉन्च: 5 फ़ेज़ और आउटपुट','New product launch: 5 phases and outputs']],
