@@ -1,12 +1,12 @@
 /* Padhopadao India: "Quality me naya kya hai" (latest standards, dated, with sources) */
 (function(){
-var ASOF='20 Dec 2026';
+var ASOF='23 Dec 2026';
 var HD=['Quality me naya kya hai','क्वालिटी में नया क्या है','What\'s new in quality'],
 AS=['Updated: ','अपडेट: ','Updated: '],SRC=['Sources','स्रोत','Sources'];
 var IT=[
 {b:['ISO 9001:2026 aa gaya','ISO 9001:2026 आ गया','ISO 9001:2026 is out'],tg:['16 Sep 2026','16 Sep 2026','16 Sep 2026'],
  p:['Naya edition 16 Sep 2026 ko publish hua. ISO 9001:2015 wale certified companies ko badalne ke liye 3 saal (Sep 2029 tak) milenge. Bade badlav: quality culture aur ethical behaviour par zor (Clause 5, 7), Risks aur Opportunities ab alag subclauses me (Clause 6), changes ki planning par zyada dhyan, continual improvement ki guidance. Clause 8 (Operation) me bahut kam badlav.','नया एडिशन 16 सितंबर 2026 को प्रकाशित हुआ। ISO 9001:2015 वाली कंपनियों को बदलाव के लिए 3 साल (सितंबर 2029 तक) मिलेंगे। बड़े बदलाव: क्वालिटी कल्चर और एथिकल बिहेवियर पर ज़ोर (Clause 5, 7), रिस्क और अपॉर्चुनिटी अब अलग सबक्लॉज़ में (Clause 6), बदलावों की प्लानिंग पर ज़्यादा ध्यान। Clause 8 (Operation) में बहुत कम बदलाव।','The new edition was published on 16 Sep 2026. Companies certified to ISO 9001:2015 get a 3-year transition (to Sep 2029). Key changes: more focus on quality culture and ethical behaviour (Clauses 5, 7), risks and opportunities now in separate subclauses (Clause 6), stronger planning of changes and continual-improvement guidance. Clause 8 (Operation) changes very little.'],
- l:'https://www.iso.org/standard/88464.html',ln:'ISO'},
+ l:'https://www.iso.org/quality-management/iso-9001-2026',ln:'ISO'},
 {b:['IATF 16949 ka 2nd edition aa raha hai','IATF 16949 का 2nd एडिशन आ रहा है','IATF 16949 2nd edition is coming'],tg:['Plan: 2027','प्लान: 2027','Planned: 2027'],
  p:['Abhi development me hai. Publication mid-2027 ke aas-paas planned hai (indicative, final date confirm nahi). Focus: simplification, software quality assurance, Tier-N supplier management, launch management aur customer-specific requirements. Transition ki lambai abhi confirm nahi hui.','अभी डेवलपमेंट में है। पब्लिकेशन 2027 के मध्य के आसपास प्लान है (संकेतात्मक, फ़ाइनल तारीख़ कन्फ़र्म नहीं)। फ़ोकस: सिंपलिफ़िकेशन, सॉफ़्टवेयर क्वालिटी एश्योरेंस, Tier-N सप्लायर मैनेजमेंट, लॉन्च मैनेजमेंट और कस्टमर-स्पेसिफ़िक रिक्वायरमेंट्स। ट्रांज़िशन की अवधि अभी कन्फ़र्म नहीं।','In development. Publication is planned around mid-2027 (indicative, not final). Focus: simplification, software quality assurance, Tier-N supplier management, launch management and customer-specific requirements. Transition length is not confirmed yet.'],
  l:'https://www.smithers.com/resources/2026/august/iatf-16949-second-edition-update',ln:'Smithers'},
