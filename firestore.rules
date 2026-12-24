@@ -36,6 +36,15 @@ service cloud.firestore {
         && (request.resource.data.uid == '' || (request.auth != null && request.auth.uid == request.resource.data.uid));
     }
 
+    // App installs: har device ek anonymous record (sirf count ke liye). Sirf owner padh sakta hai.
+    match /installs/{id} {
+      allow read, delete: if isOwner();
+      allow create: if id.matches('I[a-z0-9]{10,30}')
+        && request.resource.data.keys().hasOnly(['t','src'])
+        && request.resource.data.t is number
+        && request.resource.data.src in ['apk','pwa'];
+    }
+
     // Owner ko saare students ke tests ek saath padhne ke liye
     match /{path=**}/tests/{id} {
       allow read: if isOwner();

@@ -30,3 +30,15 @@ html.app .ppi-in{animation:ppiIn .24s ease both}
 html[data-th=pro] .fx-nav button[aria-current=page]{background:#e8f5e4;color:#1d6b12}
 html[data-th=pro] .fx-nav button span{display:flex;height:26px;align-items:center;font-size:0}
 @media(max-width:720px){html.app header.ppi-hd{gap:8px;padding:10px 12px}html.app header.ppi-hd>div:nth-child(2){min-width:0;flex:1 1 0}html.app header.ppi-hd h1{font-size:17px;white-space:nowrap}html.app header.ppi-hd .fx-chip{padding:5px 8px;font-size:13px;white-space:nowrap}html.app header.ppi-hd .pa-chip{padding:5px 10px}}
+
+/* APK fixes: header title never clipped, compact login chip, no overlap */
+html.app header.ppi-hd h1{white-space:nowrap;overflow:visible;font-size:clamp(16px,5vw,19px)}
+html.app header.ppi-hd>div:first-of-type,html.app header.ppi-hd>div:nth-of-type(1){flex:0 0 auto!important;min-width:0}
+html.app header.ppi-hd .pa-chip,html.app header.ppi-hd .pa-chip.pa-in{max-width:104px!important;min-width:0;padding:5px 9px;gap:5px}
+html.app header.ppi-hd .pa-chip span{min-width:0;max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.app header.ppi-hd .pa-chip img{width:20px;height:20px;flex:none}
+html.app header.ppi-hd small{display:none}
+html.app header.ppi-hd .fx-chip{flex:none}
+html.app header.ppi-hd .gsgo{padding:0 11px!important;font-size:13px!important;min-width:0}
+html.app header.ppi-hd .gsq{min-width:0}
+html.app header.ppi-hd .fx-chip,html.app header.ppi-hd .fx-chip *{color:#0c1829!important;-webkit-text-fill-color:#0c1829!important}

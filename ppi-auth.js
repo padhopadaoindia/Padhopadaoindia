@@ -53,7 +53,10 @@ function mk(){
  chip=document.createElement('button');chip.type='button';chip.className='pa-chip';chip.setAttribute('aria-label','Student login');chip.onclick=function(){user?dash():open()};var hd0=document.querySelector('header');if(hd0&&!hd0.closest('#fx-x')){chip.className+=' pa-in';hd0.appendChild(chip)}else document.body.appendChild(chip);
  modal=document.createElement('div');modal.className='pa-bg';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.onclick=function(e){if(e.target===modal)close()};document.body.appendChild(modal);
  dashEl=document.createElement('div');dashEl.className='pa-bg pd';dashEl.setAttribute('role','dialog');dashEl.setAttribute('aria-modal','true');document.body.appendChild(dashEl);
- document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();dashEl.style.display='none'}});paint()}
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();dashEl.style.display='none'}});paint();setTimeout(installPing,4000)}
+
+function installPing(){try{if(!document.documentElement.classList.contains('app')||localStorage.getItem('ppiInst'))return;var id='I'+Math.random().toString(36).slice(2,12)+Date.now().toString(36);
+ load().then(function(F){return F.S.setDoc(F.S.doc(F.db,'installs',id),{t:Date.now(),src:/[?&]source=pwa/.test(location.search)?'pwa':'apk'})}).then(function(){try{localStorage.setItem('ppiInst',id)}catch(e){}}).catch(function(){})}catch(e){}}
 var resolved=0;
 function paint(){if(!chip)return;var nm=user?(user.displayName||user.email||'Account').split(' ')[0]:'';if(!user&&!resolved){try{nm=localStorage.getItem('ppiWho')||''}catch(e){}}chip.innerHTML='<img src="logo.png" alt="" width="22" height="22"><span>'+(nm?esc(nm):'Login')+'</span>'}
 function open(){modal.style.display='flex';show();load().catch(function(){msgM('Internet ya Firebase se connect nahi ho paya. Thodi der baad try karo.',0)})}

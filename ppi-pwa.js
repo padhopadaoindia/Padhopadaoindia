@@ -1,6 +1,6 @@
 /* Registers the service worker and offers an "install app" banner (Android / desktop Chrome). */
 (function(){
-if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').then(function(reg){var had=!!navigator.serviceWorker.controller,rl=0;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=1;try{location.reload()}catch(e){}}});document.addEventListener('visibilitychange',function(){if(!document.hidden)try{reg.update()}catch(e){}})}).catch(function(){})})}
 var dp=null,KEY='ppiInstallNo';
 function no(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;if(no())return;
