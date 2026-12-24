@@ -15,3 +15,7 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=
 window.ppiInstall=function(){if(!dp)return false;dp.prompt();dp.userChoice.then(function(){dp=null});return true};
 window.addEventListener('appinstalled',function(){var d=document.getElementById('ppi-inst');if(d)d.remove()});
 })();
+
+/* Safety net: if no navigation is visible a few seconds after load, bring back the classic tab bar. */
+(function(){function vis(s){var e=document.querySelector(s);if(!e)return false;var r=e.getBoundingClientRect(),c=getComputedStyle(e);return c.display!=='none'&&c.visibility!=='hidden'&&r.width>20&&r.height>20}
+setTimeout(function(){try{if(vis('#ppiHub')||vis('.fx-nav')||vis('#tabs'))return;var s=document.createElement('style');s.textContent='html body #tabs,body.fx-hasnav #tabs{display:flex!important;flex-wrap:wrap!important;visibility:visible!important;height:auto!important;position:static!important}';document.head.appendChild(s)}catch(e){}},4500)})();
