@@ -54,12 +54,13 @@ function build(l){
  +'<footer class="nh-fo"><div class="nh-fg">'+FOOT.map(function(col,i){return'<div><h3>'+t(T.fl[i],l)+'</h3>'+col.map(function(x){return link(x[1],x[0],'')}).join('')+'</div>'}).join('')+'</div><p><img src="logo.png" alt="Padhopadao India logo" width="28" height="28"> © 2026 Padhopadao India · '+t(T.fo,l)+' · www.padhopadaoindia.com</p></footer>';
  return h}
 function go(n){var b=document.querySelector('#tabs button[data-t="'+n+'"]');if(b){b.click();try{scrollTo(0,0)}catch(e){}}}
-function mount(){var p5=document.getElementById('p5');if(!p5)return;var l=L(),r=p5.querySelector('.nh-root');if(r&&r.getAttribute('data-l')==String(l))return;if(r)r.remove();
+function on(){return document.documentElement.classList.contains('nh')}
+function mount(){var p5=document.getElementById('p5');if(!p5)return;if(!on()){var o=p5.querySelector('.nh-root');if(o)o.remove();return}var l=L(),r=p5.querySelector('.nh-root');if(r&&r.getAttribute('data-l')==String(l))return;if(r)r.remove();
  r=document.createElement('div');r.className='nh-root';r.setAttribute('data-l',l);r.innerHTML=build(l);
  r.addEventListener('click',function(e){var a=e.target.closest('a[data-t]');if(!a)return;e.preventDefault();go(a.getAttribute('data-t'))});
  p5.insertBefore(r,p5.firstChild)}
 var NI=[['home','Home'],['book','Library'],['award','Tests'],['wrench','Tools'],['more','Aur']];
-function icons(){document.querySelectorAll('#ppiHub .hb-m button,.fx-nav button').forEach(function(b,i){if(b.getAttribute('data-nhi'))return;var e=b.querySelector('i,span.ic,.hb-i');if(!NI[i]){return}var s=ic(NI[i][0],22);var tgt=b.querySelector('i');if(tgt){tgt.innerHTML=s;tgt.style.fontSize='0';b.setAttribute('data-nhi','1')}else{var f=b.firstChild;if(f&&f.nodeType===3&&/\p{Extended_Pictographic}/u.test(f.nodeValue)){f.nodeValue='';b.insertAdjacentHTML('afterbegin',s);b.setAttribute('data-nhi','1')}}})}
+function icons(){if(!on())return;document.querySelectorAll('#ppiHub .hb-m button,.fx-nav button').forEach(function(b,i){if(b.getAttribute('data-nhi'))return;var e=b.querySelector('i,span.ic,.hb-i');if(!NI[i]){return}var s=ic(NI[i][0],22);var tgt=b.querySelector('i');if(tgt){tgt.innerHTML=s;tgt.style.fontSize='0';b.setAttribute('data-nhi','1')}else{var f=b.firstChild;if(f&&f.nodeType===3&&/\p{Extended_Pictographic}/u.test(f.nodeValue)){f.nodeValue='';b.insertAdjacentHTML('afterbegin',s);b.setAttribute('data-nhi','1')}}})}
 var q=0;function tick(){if(q)return;q=setTimeout(function(){q=0;try{if(S.tab===5)mount();icons()}catch(e){}},120)}
 function init(){tick();new MutationObserver(tick).observe(document.body,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
