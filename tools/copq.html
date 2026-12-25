@@ -1,0 +1,177 @@
+<title>COPQ Format</title>
+<meta name="claude:search" content="Cost of Poor Quality (COPQ) format and calculator for quality engineers. Fill internal failure, external failure, appraisal and prevention costs by quarter, see COPQ as a percent of sales, a Pareto of the biggest cost items, and print or export the sheet. Also called Cost of Quality or COQ worksheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Free COPQ (Cost of Poor Quality) format: internal failure, external failure, appraisal and prevention cost sheet with automatic totals, % of sales, Pareto chart, print and Excel/CSV download. Padhopadao India.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/tools/copq.html">
+<link rel="icon" href="../favicon-48x48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+/* Layout: one light worksheet. Header band with logo, inputs, four cost blocks as tables, summary tiles, Pareto, print footer. */
+:root{--bg:#f5f8f2;--card:#ffffff;--ink:#0c1829;--mute:#5b6779;--line:#dfe5da;--green:#2f8a1f;--green-d:#1d6b12;--gold:#f4b500;--gold-d:#b86a00;--red:#cf2f35;--navy:#0f1b2d;--soft:#eef5ea;--in:#fffdf3;--fh:"Baloo 2","Mukta",system-ui,sans-serif;--fb:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1520;--card:#14202f;--ink:#eaf0f7;--mute:#9fb0c4;--line:#27374b;--green:#5fcb4b;--green-d:#8be07a;--gold:#f4b500;--gold-d:#f4b500;--red:#ff6b70;--navy:#0a111b;--soft:#182a1f;--in:#1b2a3d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1520;--card:#14202f;--ink:#eaf0f7;--mute:#9fb0c4;--line:#27374b;--green:#5fcb4b;--green-d:#8be07a;--gold:#f4b500;--gold-d:#f4b500;--red:#ff6b70;--navy:#0a111b;--soft:#182a1f;--in:#1b2a3d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb)}
+.w{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.top{background:var(--navy);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+.top img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.top b{font:800 18px var(--fh);display:block;line-height:1.1}.top small{color:#c9d3e0;font-size:12.5px}
+.top a{margin-left:auto;color:var(--gold);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+h1{font:800 clamp(24px,5vw,34px)/1.1 var(--fh);margin:22px 0 6px;text-wrap:balance}
+h1:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--green))}
+.lead{margin:8px 0 16px;color:var(--mute);max-width:70ch}
+.formula{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;margin:0 0 16px;overflow-x:auto}
+.formula span{color:var(--green-d)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:0 0 18px}
+label.f{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.f input,td input{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:10px;padding:9px 10px;min-height:40px}
+.f input{margin-top:4px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 16px;overflow:hidden}
+.bh{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bh i{width:6px;align-self:stretch;border-radius:3px;background:var(--c)}
+.bh h2{font:800 18px var(--fh);margin:0}.bh small{display:block;color:var(--mute);font-size:12.5px}
+.bh .sub{margin-left:auto;text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:900px;font-variant-numeric:tabular-nums}
+th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:right;padding:8px 8px;background:var(--soft)}
+th:first-child{text-align:left}
+td{padding:5px 6px;border-top:1px solid var(--line)}
+td.n{text-align:right;min-width:104px}td:first-child{min-width:230px}
+td input.num{text-align:right}
+td.t{text-align:right;font-weight:700;padding-right:10px;white-space:nowrap}
+td.x{width:34px;text-align:center}
+td.x button{border:0;background:none;color:var(--mute);font-size:18px;cursor:pointer;min-width:30px;min-height:30px;border-radius:8px}
+td.x button:hover{color:var(--red)}
+.add{margin:10px 12px;border:1px dashed var(--green);background:none;color:var(--green-d);font:700 13.5px var(--fb);padding:8px 12px;border-radius:10px;cursor:pointer;min-height:40px}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.tile small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.tile b{display:block;font:800 26px/1.15 var(--fh);font-variant-numeric:tabular-nums}
+.tile em{font-style:normal;color:var(--mute);font-size:13px}
+.tile.k{background:var(--navy);color:#fff;border-color:var(--navy)}.tile.k small,.tile.k em{color:#c9d3e0}.tile.k b{color:var(--gold)}
+.tile.bad b{color:var(--red)}
+.chart{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 16px}
+.chart h2{font:800 18px var(--fh);margin:0 0 2px}.chart p{margin:0 0 10px;color:var(--mute);font-size:13.5px}
+.pr{display:grid;grid-template-columns:minmax(90px,190px) 1fr 112px;gap:8px;align-items:center;margin:6px 0;font-size:13.5px}
+.pr span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:16px;border-radius:5px;background:var(--soft);position:relative;overflow:hidden}.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px;background:var(--c)}
+.pr b{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.acts button{font:700 14px var(--fb);min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.acts .p{background:var(--gold);border-color:var(--gold);color:#0c1829}
+.how{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.how h2{font:800 18px var(--fh);margin:0 0 6px}.how ul{margin:0;padding-left:18px}.how li{margin:3px 0}
+.note{font-size:13px;color:var(--mute)}
+.foot{margin-top:24px;padding-top:12px;border-top:2px solid var(--gold);font-size:12.5px;color:var(--mute);text-align:center}
+.ph,.pf{display:none}
+@media(max-width:560px){.pr{grid-template-columns:1fr 112px}.pr .bar{grid-column:1/-1;order:3}}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ body{background:#fff;color:#000;font-size:11px}.top,.acts,.how,.add,td.x,.noprint{display:none!important}
+ .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #f4b500;padding-bottom:6px;margin-bottom:8px}.ph img{width:56px;height:56px}.ph b{font:800 18px var(--fh);display:block}
+ .pf{display:block;margin-top:10px;border-top:2px solid #f4b500;padding-top:5px;font-size:10px;text-align:center}
+ .w{max-width:none;padding:0}.blk,.tile,.chart{break-inside:avoid;border-color:#bbb;background:#fff}
+ table{min-width:0}.tw{overflow:visible}.f input,td input{border:0;background:none;padding:2px}
+ .tile.k{background:#fff;color:#000}.tile.k b{color:#b86a00}.tile.k small,.tile.k em{color:#555}
+ .bar,.bar i,.bh i,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ h1{margin-top:4px}
+}
+</style>
+<div class="w">
+<div class="top"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India</b><small>Quality Gyan · Free Quality Formats</small></div><a href="../">Home &rarr;</a></div>
+<div class="ph"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India · COPQ Sheet</b><span>Cost of Poor Quality worksheet</span></div></div>
+
+<h1>COPQ Format: Cost of Poor Quality</h1>
+<p class="lead">Defect, rework aur complaint ki asli keemat ek jagah. Amount bharo, totals aur % of sales apne aap nikalenge, aur Pareto batayega ki paisa kahan ja raha hai. Neeche ke numbers example hain: apna data daalne se pehle "Khali karo" dabao.</p>
+<div class="formula">COPQ = <span>Internal Failure</span> + <span>External Failure</span> &nbsp;|&nbsp; COQ = COPQ + <span>Appraisal</span> + <span>Prevention</span> &nbsp;|&nbsp; COPQ % = COPQ ÷ Sales × 100</div>
+
+<div class="meta">
+<label class="f" for="co">Company / Plant<input id="co" value="ABC Auto Components Pvt Ltd"></label>
+<label class="f" for="dp">Department / Line<input id="dp" value="Machining Line 2"></label>
+<label class="f" for="yr">Financial year<input id="yr" value="FY 2026-27"></label>
+<label class="f" for="pb">Prepared by<input id="pb" value=""></label>
+<label class="f" for="sales">Annual sales / turnover (₹)<input id="sales" class="num" inputmode="numeric" value="120000000"></label>
+</div>
+
+<div class="acts noprint">
+<button class="p" id="bPrint" type="button">🖨️ Print / PDF</button>
+<button id="bCsv" type="button">⬇️ Excel (CSV) download</button>
+<button id="bEx" type="button">📋 Example dalo</button>
+<button id="bClr" type="button">🧹 Khali karo</button>
+</div>
+
+<div id="blocks"></div>
+
+<div class="sum" id="sum"></div>
+<div class="chart"><h2>Pareto: kahan sabse zyada paisa ja raha hai</h2><p>Sirf failure aur appraisal ke top items. Bade bars se shuru karo.</p><div id="par"></div></div>
+
+<div class="how">
+<h2>Kaise use karein</h2>
+<ul>
+<li><b>Internal failure:</b> customer tak jaane se pehle pakda gaya nuksaan: scrap, rework, retest, downtime.</li>
+<li><b>External failure:</b> customer ke paas jaakar mila: return, warranty, complaint handling, penalty.</li>
+<li><b>Appraisal:</b> check karne ka kharcha: inspection, testing, calibration, audit.</li>
+<li><b>Prevention:</b> problem roke rakhne ka kharcha: training, FMEA, SPC, supplier development.</li>
+<li>COPQ sirf pehle do hisse hain. Appraisal aur prevention "achhi quality ki keemat" hai.</li>
+<li>Sirf jo cost accounts se verify ho wahi bharo. Estimate ho to remark me likho.</li>
+</ul>
+<p class="note">Rule of thumb: prevention me thoda zyada kharch karne se failure cost aam taur par kam hoti hai. Apne plant ke numbers se khud check karo.</p>
+</div>
+<div class="pf">© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com · Learning format: apne company ke accounting rules ke hisaab se use karein.</div>
+<div class="foot noprint">© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="../" style="color:inherit">www.padhopadaoindia.com</a></div>
+</div>
+<script>
+(function(){
+var Q=['Q1 (Apr-Jun)','Q2 (Jul-Sep)','Q3 (Oct-Dec)','Q4 (Jan-Mar)'];
+var CATS=[
+{k:'if',t:'Internal Failure',s:'Customer tak jaane se pehle pakda gaya',c:'#cf2f35',cop:1,rows:[['Scrap (reject material)',[420000,380000,450000,360000]],['Rework / repair labour',[310000,290000,335000,270000]],['Re-inspection and retest',[90000,85000,95000,80000]],['Line stoppage / downtime',[150000,120000,180000,110000]],['Sorting and containment',[60000,45000,70000,40000]]]},
+{k:'ef',t:'External Failure',s:'Customer ke paas jaakar mila',c:'#b86a00',cop:1,rows:[['Customer returns / replacement',[240000,200000,310000,180000]],['Warranty claims',[180000,160000,220000,140000]],['Complaint handling and 8D time',[55000,50000,65000,45000]],['Penalty / debit notes',[70000,0,120000,30000]],['Freight and field service',[40000,35000,50000,30000]]]},
+{k:'ap',t:'Appraisal',s:'Check karne ka kharcha',c:'#0f1b2d',cop:0,rows:[['Incoming and final inspection',[200000,200000,210000,210000]],['Testing and lab',[90000,90000,95000,95000]],['Calibration of gauges',[35000,35000,35000,35000]],['Internal and supplier audits',[40000,40000,40000,40000]]]},
+{k:'pr',t:'Prevention',s:'Problem roke rakhne ka kharcha',c:'#2f8a1f',cop:0,rows:[['Quality training',[60000,60000,60000,60000]],['FMEA, control plan, SPC',[50000,50000,50000,50000]],['Supplier development',[45000,45000,45000,45000]],['Poka-yoke and process improvement',[80000,80000,80000,80000]]]}];
+var D=null,KEY='ppiCopq1';
+function clone(ex){return CATS.map(function(c){return c.rows.map(function(r){return{n:r[0],v:ex?r[1].slice():[0,0,0,0],r:''}})})}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.length===4)return s}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+D=load()||clone(true);
+function inr(n){n=Math.round(n||0);var neg=n<0;n=Math.abs(n)+'';var l=n.slice(-3),o=n.slice(0,-3);if(o)l=o.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l;return(neg?'-':'')+'₹'+l}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function num(v){v=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(v)?0:v}
+function tot(r){return r.v.reduce(function(a,b){return a+b},0)}
+function build(){
+ var h='';CATS.forEach(function(c,ci){
+  h+='<section class="blk" style="--c:'+c.c+'"><div class="bh"><i></i><div><h2>'+(ci+1)+'. '+c.t+(c.cop?' (COPQ)':'')+'</h2><small>'+c.s+'</small></div><div class="sub" id="st'+ci+'"></div></div><div class="tw"><table><thead><tr><th>Cost item</th>'+Q.map(function(q){return'<th>'+q+'</th>'}).join('')+'<th>Total</th><th style="text-align:left">Remark</th><th class="noprint"></th></tr></thead><tbody>';
+  D[ci].forEach(function(r,ri){h+='<tr><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="n" aria-label="Cost item" value="'+esc(r.n)+'"></td>'+r.v.map(function(v,qi){return'<td class="n"><input class="num" inputmode="numeric" data-c="'+ci+'" data-r="'+ri+'" data-q="'+qi+'" aria-label="'+Q[qi]+'" value="'+(v||'')+'" placeholder="0"></td>'}).join('')+'<td class="t" id="rt'+ci+'_'+ri+'"></td><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="r" aria-label="Remark" value="'+esc(r.r)+'"></td><td class="x"><button type="button" data-del="'+ci+'_'+ri+'" aria-label="Row hatao">×</button></td></tr>'});
+  h+='</tbody></table></div><button class="add noprint" type="button" data-add="'+ci+'">+ Naya cost item</button></section>'});
+ document.getElementById('blocks').innerHTML=h;calc()}
+function calc(){
+ var sales=num(document.getElementById('sales').value),T=[],items=[];
+ D.forEach(function(rows,ci){var s=0;rows.forEach(function(r,ri){var t=tot(r);s+=t;var el=document.getElementById('rt'+ci+'_'+ri);if(el)el.textContent=inr(t);if(ci<3&&t>0)items.push([r.n||'(naam nahi)',t,CATS[ci].c])});T.push(s);var e=document.getElementById('st'+ci);if(e)e.textContent=inr(s)});
+ var cop=T[0]+T[1],coq=cop+T[2]+T[3],pct=function(x){return sales>0?(x/sales*100).toFixed(2)+'%':'-'};
+ document.getElementById('sum').innerHTML=
+ '<div class="tile k"><small>COPQ (Internal + External)</small><b>'+inr(cop)+'</b><em>'+pct(cop)+' of sales</em></div>'+
+ '<div class="tile bad"><small>Internal failure</small><b>'+inr(T[0])+'</b><em>'+pct(T[0])+' of sales</em></div>'+
+ '<div class="tile bad"><small>External failure</small><b>'+inr(T[1])+'</b><em>'+pct(T[1])+' of sales</em></div>'+
+ '<div class="tile"><small>Total COQ</small><b>'+inr(coq)+'</b><em>'+pct(coq)+' of sales</em></div>'+
+ '<div class="tile"><small>Appraisal + Prevention</small><b>'+inr(T[2]+T[3])+'</b><em>Achhi quality ki keemat</em></div>'+
+ '<div class="tile"><small>Failure : Prevention</small><b>'+(T[3]>0?(cop/T[3]).toFixed(1)+' : 1':'-')+'</b><em>Failure par har ₹1 prevention ke saamne</em></div>';
+ items.sort(function(a,b){return b[1]-a[1]});var top=items.slice(0,8),mx=top.length?top[0][1]:1,cum=0,all=items.reduce(function(a,b){return a+b[1]},0);
+ document.getElementById('par').innerHTML=top.length?top.map(function(x){cum+=x[1];return'<div class="pr" style="--c:'+x[2]+'"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="bar"><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(1)+'%"></i></span><b>'+inr(x[1])+' <small style="font-weight:400;color:var(--mute)">'+(cum/all*100).toFixed(0)+'%</small></b></div>'}).join(''):'<p class="note">Abhi koi amount nahi bhara.</p>';
+ save()}
+var root=document.querySelector('.w');
+root.addEventListener('input',function(e){var t=e.target;if(t.id==='sales'){calc();return}
+ if(t.dataset.c==null)return;var r=D[+t.dataset.c][+t.dataset.r];if(t.dataset.q!=null)r.v[+t.dataset.q]=num(t.value);else if(t.dataset.f==='n')r.n=t.value;else r.r=t.value;calc()});
+root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.add!=null){D[+b.dataset.add].push({n:'',v:[0,0,0,0],r:''});build();return}
+ if(b.dataset.del){var p=b.dataset.del.split('_');D[+p[0]].splice(+p[1],1);build();return}
+ if(b.id==='bEx'){D=clone(true);build()}
+ if(b.id==='bClr'){D=clone(false);build()}
+ if(b.id==='bPrint'){try{window.print()}catch(x){}}
+ if(b.id==='bCsv'){var L=[['Company',val('co')],['Department',val('dp')],['Year',val('yr')],['Prepared by',val('pb')],['Sales (INR)',val('sales')],[],['Category','Item'].concat(Q,['Total','Remark'])];
+  D.forEach(function(rows,ci){rows.forEach(function(r){L.push([CATS[ci].t,r.n].concat(r.v,[tot(r),r.r]))})});
+  var csv='\ufeff'+L.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
+  try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='COPQ-Padhopadao-India.csv';document.body.appendChild(a);a.click();a.remove()}catch(x){}}});
+function val(id){return document.getElementById(id).value}
+build();
+})();
+</script>
