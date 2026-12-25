@@ -65,6 +65,28 @@ td.x button:hover{color:var(--red)}
 .note{font-size:13px;color:var(--mute)}
 .foot{margin-top:24px;padding-top:12px;border-top:2px solid var(--gold);font-size:12.5px;color:var(--mute);text-align:center}
 .ph,.pf{display:none}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 16px;counter-reset:st}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px 52px;position:relative;font-size:14px}
+.steps div:before{counter-increment:st;content:counter(st);position:absolute;left:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#0c1829;font:800 16px/30px var(--fh);text-align:center}
+.steps b{display:block;font:800 15.5px var(--fh)}
+.ban{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff6d6;color:#5a3a00;border:1px solid var(--gold);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-weight:600}
+.ban button{margin-left:auto;font:700 13.5px var(--fb);min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--gold);color:#0c1829;cursor:pointer}
+.def{padding:10px 14px 0;color:var(--mute);font-size:13.5px}
+.def b{color:var(--ink)}
+td small.h{display:block;color:var(--mute);font-size:12px;line-height:1.3;padding:3px 2px 0}
+.sg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 12px 10px;font-size:12.5px;color:var(--mute)}
+.sg button{font:600 12.5px var(--fb);border:1px solid var(--line);background:var(--soft);color:var(--green-d);border-radius:999px;padding:6px 11px;min-height:34px;cursor:pointer}
+.ins{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:14.5px}
+.ins b{color:var(--green-d)}
+@media(max-width:700px){
+ table{min-width:0}.tw{overflow:visible}thead{display:none}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;padding:12px;border-top:1px solid var(--line);position:relative}
+ td{border:0;padding:0;min-width:0}td:first-child{grid-column:1/-1;min-width:0;padding-right:34px}
+ td.n{min-width:0}td.n:before{content:attr(data-l);display:block;font-size:11px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+ td.t{grid-column:1/-1;text-align:left;padding:0}td.t:before{content:"Total: ";color:var(--mute);font-weight:600}
+ td.r{grid-column:1/-1}td.x{position:absolute;right:6px;top:8px;width:auto}
+}
 @media(max-width:560px){.pr{grid-template-columns:1fr 112px}.pr .bar{grid-column:1/-1;order:3}}
 @media print{
  @page{size:A4 landscape;margin:10mm}
@@ -84,6 +106,7 @@ td.x button:hover{color:var(--red)}
 
 <h1>COPQ Format: Cost of Poor Quality</h1>
 <p class="lead">Defect, rework aur complaint ki asli keemat ek jagah. Amount bharo, totals aur % of sales apne aap nikalenge, aur Pareto batayega ki paisa kahan ja raha hai. Neeche ke numbers example hain: apna data daalne se pehle "Khali karo" dabao.</p>
+<div class="steps"><div><b>Details bharo</b>Company, saal aur annual sales (₹) upar likho.</div><div><b>Amount bharo</b>Har cost item ke saamne quarter-wise ₹ daalo. Samajh na aaye to item ke neeche likha hint padho.</div><div><b>Result dekho</b>COPQ %, Pareto aur "Pehle kya karein" neeche apne aap aayega.</div></div>
 <div class="formula">COPQ = <span>Internal Failure</span> + <span>External Failure</span> &nbsp;|&nbsp; COQ = COPQ + <span>Appraisal</span> + <span>Prevention</span> &nbsp;|&nbsp; COPQ % = COPQ ÷ Sales × 100</div>
 
 <div class="meta">
@@ -101,9 +124,11 @@ td.x button:hover{color:var(--red)}
 <button id="bClr" type="button">🧹 Khali karo</button>
 </div>
 
+<div class="ban noprint" id="ban" hidden><span>👀 Abhi jo numbers dikh rahe hain wo <b>example</b> hain (kalpanik plant). Apna data daalne ke liye:</span><button id="bClr2" type="button">Khali karo aur shuru karo</button></div>
 <div id="blocks"></div>
 
 <div class="sum" id="sum"></div>
+<div class="ins" id="ins"></div>
 <div class="chart"><h2>Pareto: kahan sabse zyada paisa ja raha hai</h2><p>Sirf failure aur appraisal ke top items. Bade bars se shuru karo.</p><div id="par"></div></div>
 
 <div class="how">
@@ -129,10 +154,13 @@ var CATS=[
 {k:'ef',t:'External Failure',s:'Customer ke paas jaakar mila',c:'#b86a00',cop:1,rows:[['Customer returns / replacement',[240000,200000,310000,180000]],['Warranty claims',[180000,160000,220000,140000]],['Complaint handling and 8D time',[55000,50000,65000,45000]],['Penalty / debit notes',[70000,0,120000,30000]],['Freight and field service',[40000,35000,50000,30000]]]},
 {k:'ap',t:'Appraisal',s:'Check karne ka kharcha',c:'#0f1b2d',cop:0,rows:[['Incoming and final inspection',[200000,200000,210000,210000]],['Testing and lab',[90000,90000,95000,95000]],['Calibration of gauges',[35000,35000,35000,35000]],['Internal and supplier audits',[40000,40000,40000,40000]]]},
 {k:'pr',t:'Prevention',s:'Problem roke rakhne ka kharcha',c:'#2f8a1f',cop:0,rows:[['Quality training',[60000,60000,60000,60000]],['FMEA, control plan, SPC',[50000,50000,50000,50000]],['Supplier development',[45000,45000,45000,45000]],['Poka-yoke and process improvement',[80000,80000,80000,80000]]]}];
-var D=null,KEY='ppiCopq1';
-function clone(ex){return CATS.map(function(c){return c.rows.map(function(r){return{n:r[0],v:ex?r[1].slice():[0,0,0,0],r:''}})})}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.length===4)return s}catch(e){}return null}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+var DEF={if:'<b>Kya hai:</b> Defect customer tak jaane se <b>pehle</b> pakda gaya, aur uski wajah se hua nuksaan.',ef:'<b>Kya hai:</b> Defect <b>customer ke paas</b> jaakar mila. Ye sabse mehnga hota hai.',ap:'<b>Kya hai:</b> Quality check karne me lagne wala kharcha, chahe defect mile ya na mile.',pr:'<b>Kya hai:</b> Defect hone se <b>pehle</b> hi rokne ka kharcha.'};
+var SUG={if:['Failure analysis','Overtime to recover lost output','Yield loss','Concession / deviation handling'],ef:['Recall / field campaign','Customer visit and travel','Replacement part logistics','Rebate for late or poor supply'],ap:['Supplier rating and visits','Product audit','First-article / PPAP approval','Gauge R&R study'],pr:['Quality planning (APQP)','Procedures and work instructions','Preventive maintenance','Process capability study']};
+var HINT=[['Reject hua material ki keemat, uspe lagi mazdoori samet','Dobara theek karne me lagi mazdoori aur machine time','Rework ke baad dobara check karne ka time','Quality problem se line ruki: ruka hua time × hourly cost','Shak wale lot ko chhantne ka kharcha'],['Wapas aaye maal ki keemat aur naya bhejne ka kharcha','Warranty me di gayi repair ya replacement ki keemat','Complaint par 8D aur investigation me lagi manpower','Customer ne kaata hua paisa ya penalty','Return freight, field visit, travel'],['Inspectors ki salary aur inspection ka time','Lab testing, test material, equipment','Gauge calibration ka kharcha','Internal aur supplier audit me lagi manpower'],['Quality training ka kharcha aur time','FMEA, control plan, SPC banane me lagi manpower','Supplier ko sikhane aur sudharne ka kharcha','Error-proofing aur improvement projects']];
+var D=null,KEY='ppiCopq2',MODE='ex';
+function clone(ex){return CATS.map(function(c){return c.rows.map(function(r){return{n:r[0],v:ex?r[1].slice():[0,0,0,0],r:'',h:HINT[CATS.indexOf(c)][c.rows.indexOf(r)]||''}})})}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.d&&s.d.length===4){MODE=s.m||'own';return s.d}}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({m:MODE,d:D}))}catch(e){}}
 D=load()||clone(true);
 function inr(n){n=Math.round(n||0);var neg=n<0;n=Math.abs(n)+'';var l=n.slice(-3),o=n.slice(0,-3);if(o)l=o.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+l;return(neg?'-':'')+'₹'+l}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -140,9 +168,9 @@ function num(v){v=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(v)
 function tot(r){return r.v.reduce(function(a,b){return a+b},0)}
 function build(){
  var h='';CATS.forEach(function(c,ci){
-  h+='<section class="blk" style="--c:'+c.c+'"><div class="bh"><i></i><div><h2>'+(ci+1)+'. '+c.t+(c.cop?' (COPQ)':'')+'</h2><small>'+c.s+'</small></div><div class="sub" id="st'+ci+'"></div></div><div class="tw"><table><thead><tr><th>Cost item</th>'+Q.map(function(q){return'<th>'+q+'</th>'}).join('')+'<th>Total</th><th style="text-align:left">Remark</th><th class="noprint"></th></tr></thead><tbody>';
-  D[ci].forEach(function(r,ri){h+='<tr><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="n" aria-label="Cost item" value="'+esc(r.n)+'"></td>'+r.v.map(function(v,qi){return'<td class="n"><input class="num" inputmode="numeric" data-c="'+ci+'" data-r="'+ri+'" data-q="'+qi+'" aria-label="'+Q[qi]+'" value="'+(v||'')+'" placeholder="0"></td>'}).join('')+'<td class="t" id="rt'+ci+'_'+ri+'"></td><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="r" aria-label="Remark" value="'+esc(r.r)+'"></td><td class="x"><button type="button" data-del="'+ci+'_'+ri+'" aria-label="Row hatao">×</button></td></tr>'});
-  h+='</tbody></table></div><button class="add noprint" type="button" data-add="'+ci+'">+ Naya cost item</button></section>'});
+  h+='<section class="blk" style="--c:'+c.c+'"><div class="bh"><i></i><div><h2>'+(ci+1)+'. '+c.t+(c.cop?' (COPQ)':'')+'</h2><small>'+c.s+'</small></div><div class="sub" id="st'+ci+'"></div></div><div class="def">'+DEF[c.k]+'</div><div class="tw"><table><thead><tr><th>Cost item</th>'+Q.map(function(q){return'<th>'+q+'</th>'}).join('')+'<th>Total</th><th style="text-align:left">Remark</th><th class="noprint"></th></tr></thead><tbody>';
+  D[ci].forEach(function(r,ri){h+='<tr><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="n" aria-label="Cost item" value="'+esc(r.n)+'" placeholder="Cost item ka naam">'+(r.h?'<small class="h">'+esc(r.h)+'</small>':'')+'</td>'+r.v.map(function(v,qi){return'<td class="n" data-l="'+Q[qi]+'"><input class="num" inputmode="numeric" data-c="'+ci+'" data-r="'+ri+'" data-q="'+qi+'" aria-label="'+Q[qi]+'" value="'+(v||'')+'" placeholder="0"></td>'}).join('')+'<td class="t" id="rt'+ci+'_'+ri+'"></td><td class="r"><input placeholder="Remark (optional)" data-c="'+ci+'" data-r="'+ri+'" data-f="r" aria-label="Remark" value="'+esc(r.r)+'"></td><td class="x"><button type="button" data-del="'+ci+'_'+ri+'" aria-label="Row hatao">×</button></td></tr>'});
+  h+='</tbody></table></div><div class="sg noprint">Suggestion (dabao to row judegi):'+SUG[c.k].map(function(x,xi){return'<button type="button" data-sg="'+ci+'_'+xi+'">+ '+x+'</button>'}).join('')+'</div><button class="add noprint" type="button" data-add="'+ci+'">+ Apna cost item</button></section>'});
  document.getElementById('blocks').innerHTML=h;calc()}
 function calc(){
  var sales=num(document.getElementById('sales').value),T=[],items=[];
@@ -157,15 +185,26 @@ function calc(){
  '<div class="tile"><small>Failure : Prevention</small><b>'+(T[3]>0?(cop/T[3]).toFixed(1)+' : 1':'-')+'</b><em>Failure par har ₹1 prevention ke saamne</em></div>';
  items.sort(function(a,b){return b[1]-a[1]});var top=items.slice(0,8),mx=top.length?top[0][1]:1,cum=0,all=items.reduce(function(a,b){return a+b[1]},0);
  document.getElementById('par').innerHTML=top.length?top.map(function(x){cum+=x[1];return'<div class="pr" style="--c:'+x[2]+'"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="bar"><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(1)+'%"></i></span><b>'+inr(x[1])+' <small style="font-weight:400;color:var(--mute)">'+(cum/all*100).toFixed(0)+'%</small></b></div>'}).join(''):'<p class="note">Abhi koi amount nahi bhara.</p>';
+
+ document.getElementById('ban').hidden=MODE!=='ex';
+ var ins=document.getElementById('ins');
+ if(all<=0){ins.innerHTML='<b>Shuru kaise karein:</b> pehle ek hi cost item chuno (jaise Scrap) aur uske 4 quarter ke ₹ bharo. Baaki baad me bhar sakte ho. Result yahin dikhega.'}
+ else{var names=['Internal failure','External failure','Appraisal','Prevention'],mi=T.indexOf(Math.max.apply(null,T)),t3=top.slice(0,3),t3s=t3.reduce(function(a,b){return a+b[1]},0),m='<b>Pehle kya karein:</b> ';
+  if(cop>0){m+='Aapka COPQ '+inr(cop)+(sales>0?' ('+pct(cop)+' of sales)':'')+' hai. '}
+  m+='Sabse bada hissa <b>'+names[mi]+'</b> ('+inr(T[mi])+') ka hai. Sabse bade items ('+t3.map(function(x){return esc(x[0])}).join(', ')+') milkar '+inr(t3s)+' hain, yaani failure aur appraisal ki cost ka '+(t3s/all*100).toFixed(0)+'%. Inhi par pehle 8D ya root cause analysis lagao.';
+  if(cop>0&&T[3]<cop*0.1)m+=' Prevention bahut kam hai: training, FMEA aur poka-yoke me thoda aur lagane se failure kam ho sakta hai.';
+  if(sales<=0)m+=' (% of sales dekhne ke liye upar annual sales bharo.)';
+  ins.innerHTML=m}
  save()}
 var root=document.querySelector('.w');
-root.addEventListener('input',function(e){var t=e.target;if(t.id==='sales'){calc();return}
- if(t.dataset.c==null)return;var r=D[+t.dataset.c][+t.dataset.r];if(t.dataset.q!=null)r.v[+t.dataset.q]=num(t.value);else if(t.dataset.f==='n')r.n=t.value;else r.r=t.value;calc()});
+root.addEventListener('input',function(e){var t=e.target;if(t.id==='sales'){MODE='own';calc();return}
+ MODE='own';if(t.dataset.c==null)return;var r=D[+t.dataset.c][+t.dataset.r];if(t.dataset.q!=null)r.v[+t.dataset.q]=num(t.value);else if(t.dataset.f==='n')r.n=t.value;else r.r=t.value;calc()});
 root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.add!=null){D[+b.dataset.add].push({n:'',v:[0,0,0,0],r:''});build();return}
+ if(b.dataset.sg){var q=b.dataset.sg.split('_');D[+q[0]].push({n:SUG[CATS[+q[0]].k][+q[1]],v:[0,0,0,0],r:'',h:''});MODE='own';build();return}
  if(b.dataset.del){var p=b.dataset.del.split('_');D[+p[0]].splice(+p[1],1);build();return}
- if(b.id==='bEx'){D=clone(true);build()}
- if(b.id==='bClr'){D=clone(false);build()}
+ if(b.id==='bEx'){D=clone(true);MODE='ex';build()}
+ if(b.id==='bClr'||b.id==='bClr2'){D=clone(false);MODE='own';document.getElementById('sales').value='';build();document.getElementById('co').focus()}
  if(b.id==='bPrint'){try{window.print()}catch(x){}}
  if(b.id==='bCsv'){var L=[['Company',val('co')],['Department',val('dp')],['Year',val('yr')],['Prepared by',val('pb')],['Sales (INR)',val('sales')],[],['Category','Item'].concat(Q,['Total','Remark'])];
   D.forEach(function(rows,ci){rows.forEach(function(r){L.push([CATS[ci].t,r.n].concat(r.v,[tot(r),r.r]))})});
