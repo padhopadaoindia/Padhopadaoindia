@@ -173,3 +173,16 @@ header.ppi-hd{position:relative;z-index:3}#ppiHub{position:relative;z-index:2}
 .lp-done .lp-win{margin-top:10px}
 @media(max-width:759px){.lp-done.lp-open .lp-l{display:block!important}}
 .lp-win{flex-wrap:wrap}.lp-win span{flex:1 1 200px;min-width:0}@media(max-width:759px){.lp-tg{margin-left:38px}}
+
+/* Compact Home: full-width sections, tighter tiles (fixes tall narrow game and core cards on wide phones) */
+#p5>.gm-card,#p5>.cc-core,#p5>.wh-box{grid-column:1/-1}
+.gm-card{padding:12px 14px!important;margin-bottom:12px!important}.gm-i{width:52px!important;height:52px!important}
+.cc-core{padding:14px!important;margin-bottom:12px!important}
+.cc-core .cc-g{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))!important;gap:8px!important}
+.cc-core .cc-t{min-height:0!important;padding:10px 12px!important;border-radius:12px!important}
+.cc-core .cc-t small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.wh-box{padding:14px!important;margin-bottom:12px!important}
+.wh-g{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
+@media(min-width:900px){.wh-g{grid-template-columns:repeat(5,1fr)!important}}
+.wh-c{min-height:0!important;padding:10px!important}.wh-c i{font-size:22px!important}.wh-c small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:480px){.cc-core .cc-t small{display:none}.cc-core .cc-g{grid-template-columns:repeat(2,1fr)!important}.wh-c small{display:none}}
