@@ -42,7 +42,7 @@ function buildCv(l){var cv=document.createElement('div');cv.className='hr-cv';
  var sx=0;cv.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});cv.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){goSlide(cvIdx+(dx<0?1:-1));cvRun()}});
  cvIdx=0;setTimeout(cvRun,50);return cv}
 function enhance(){var h=document.querySelector('#p5 .hero');if(!h||h.classList.contains('hr'))return;h.classList.add('hr');var l=L(),hx=h.querySelector('.hx');if(!hx)return;
- var by=document.createElement('button');by.type='button';by.className='hr-by';by.innerHTML='<img src="ajay.jpg" alt="" width="28" height="28"><span>Founder: <b>Ajay Yadav</b></span>';by.onclick=function(){var tb=document.querySelector('#tabs button[data-t="6"]');if(tb)tb.click();try{scrollTo(0,0)}catch(e){}};hx.insertBefore(by,hx.firstChild);
+ var by=document.createElement('button');by.type='button';by.className='hr-by';by.innerHTML='<img src="ajay.jpg" alt="" width="28" height="28"><span>Founder: <b>Ajay Yadav</b></span>';by.onclick=function(){var tb=document.querySelector('#tabs button[data-t="6"]');if(tb)tb.click();try{scrollTo(0,0)}catch(e){}};/* founder chip removed from hero (name stays in header and footer) */
  var fl=(l===0?FL:FLT[l]).map(function(x,i){return '<span><b class="hf-i" aria-hidden="true">'+x[0]+'</b>'+x[1]+'</span>'+(i<2?'<i aria-hidden="true">&rarr;</i>':'')}).join('');
  var f=document.createElement('div');f.className='hr-flow';f.innerHTML=fl;var row=hx.querySelector('.row');if(row)row.parentNode.insertBefore(f,row);
  var cv=buildCv(l);

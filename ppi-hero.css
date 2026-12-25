@@ -39,3 +39,6 @@ html body #p5 .hero.hr .hr-cv svg{display:block!important;width:100%;height:auto
 /* Hero: logo beside the founder chip (top-right), not floating alone; pills wrap; CTA clear of the chat button */
 @media(max-width:700px){.hr .hx>img.pplg{position:absolute!important;top:0;right:0;width:54px!important;height:54px!important;margin:0!important}.hr .hx>.hr-by{max-width:calc(100% - 66px)}.hr .hr-flow{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px}.hr .hx{padding-bottom:6px}}
 @media(max-width:700px){html body #p5 .hr .hx>img.pplg{width:46px!important;height:46px!important;top:-2px}}
+
+/* hero: no founder chip, no lone logo (logo is in the header) */
+html body #p5 .hr .hx>img.pplg,html body #p5 .hr .hx>.hr-by{display:none!important}
