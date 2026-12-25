@@ -16,7 +16,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb)}
 .top{background:var(--navy);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
 .top img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff}
 .top b{font:800 18px var(--fh);display:block;line-height:1.1}.top small{color:#c9d3e0;font-size:12.5px}
-.top a{margin-left:auto;color:var(--gold);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.top a{margin-left:10px;color:var(--gold);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
 h1{font:800 clamp(24px,5vw,34px)/1.1 var(--fh);margin:22px 0 6px;text-wrap:balance}
 h1:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--green))}
 .lead{margin:8px 0 16px;color:var(--mute);max-width:70ch}
@@ -88,7 +88,13 @@ td small.h{display:block;color:var(--mute);font-size:12px;line-height:1.3;paddin
  td.r{grid-column:1/-1}td.x{position:absolute;right:6px;top:8px;width:auto}
 }
 @media(max-width:560px){.pr{grid-template-columns:1fr 112px}.pr .bar{grid-column:1/-1;order:3}}
-@media print{
+
+.lg{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;margin-left:auto}
+.lg button{font:700 13px var(--fb);color:#fff;background:none;border:0;border-radius:999px;min-height:34px;padding:0 12px;cursor:pointer}
+.lg button[aria-pressed=true]{background:var(--gold);color:#0c1829}
+.top a{margin-left:10px}
+@media(max-width:520px){.top>div:nth-child(2){display:none}.top{gap:8px}.lg{margin-left:0}.lg button{padding:0 9px;font-size:12.5px}.top a{margin-left:auto;font-size:13px}}
+@media print{.lg{display:none}
  @page{size:A4 landscape;margin:10mm}
  body{background:#fff;color:#000;font-size:11px}.top,.acts,.how,.add,td.x,.noprint{display:none!important}
  .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #f4b500;padding-bottom:6px;margin-bottom:8px}.ph img{width:56px;height:56px}.ph b{font:800 18px var(--fh);display:block}
@@ -101,64 +107,121 @@ td small.h{display:block;color:var(--mute);font-size:12px;line-height:1.3;paddin
 }
 </style>
 <div class="w">
-<div class="top"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India</b><small>Quality Gyan · Free Quality Formats</small></div><a href="../">Home &rarr;</a></div>
-<div class="ph"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India · COPQ Sheet</b><span>Cost of Poor Quality worksheet</span></div></div>
+<div class="top"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India</b><small data-k="sub"></small></div><div class="lg" role="group" aria-label="Language"><button type="button" data-lg="0">Hinglish</button><button type="button" data-lg="1">हिन्दी</button><button type="button" data-lg="2">English</button></div><a href="../" data-k="home"></a></div>
+<div class="ph"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India · COPQ</b><span data-k="phsub"></span></div></div>
 
-<h1>COPQ Format: Cost of Poor Quality</h1>
-<p class="lead">Defect, rework aur complaint ki asli keemat ek jagah. Amount bharo, totals aur % of sales apne aap nikalenge, aur Pareto batayega ki paisa kahan ja raha hai. Neeche ke numbers example hain: apna data daalne se pehle "Khali karo" dabao.</p>
-<div class="steps"><div><b>Details bharo</b>Company, saal aur annual sales (₹) upar likho.</div><div><b>Amount bharo</b>Har cost item ke saamne quarter-wise ₹ daalo. Samajh na aaye to item ke neeche likha hint padho.</div><div><b>Result dekho</b>COPQ %, Pareto aur "Pehle kya karein" neeche apne aap aayega.</div></div>
-<div class="formula">COPQ = <span>Internal Failure</span> + <span>External Failure</span> &nbsp;|&nbsp; COQ = COPQ + <span>Appraisal</span> + <span>Prevention</span> &nbsp;|&nbsp; COPQ % = COPQ ÷ Sales × 100</div>
+<h1 data-k="h1"></h1>
+<p class="lead" data-k="lead"></p>
+<div class="steps"><div><b data-k="s1t"></b><span data-k="s1"></span></div><div><b data-k="s2t"></b><span data-k="s2"></span></div><div><b data-k="s3t"></b><span data-k="s3"></span></div></div>
+<div class="formula" data-k="formula"></div>
 
 <div class="meta">
-<label class="f" for="co">Company / Plant<input id="co" value="ABC Auto Components Pvt Ltd"></label>
-<label class="f" for="dp">Department / Line<input id="dp" value="Machining Line 2"></label>
-<label class="f" for="yr">Financial year<input id="yr" value="FY 2026-27"></label>
-<label class="f" for="pb">Prepared by<input id="pb" value=""></label>
-<label class="f" for="sales">Annual sales / turnover (₹)<input id="sales" class="num" inputmode="numeric" value="120000000"></label>
+<label class="f" for="co"><span data-k="lco"></span><input id="co" value="ABC Auto Components Pvt Ltd"></label>
+<label class="f" for="dp"><span data-k="ldp"></span><input id="dp" value="Machining Line 2"></label>
+<label class="f" for="yr"><span data-k="lyr"></span><input id="yr" value="FY 2026-27"></label>
+<label class="f" for="pb"><span data-k="lpb"></span><input id="pb" value=""></label>
+<label class="f" for="sales"><span data-k="lsales"></span><input id="sales" class="num" inputmode="numeric" value="120000000"></label>
 </div>
 
 <div class="acts noprint">
-<button class="p" id="bPrint" type="button">🖨️ Print / PDF</button>
-<button id="bCsv" type="button">⬇️ Excel (CSV) download</button>
-<button id="bEx" type="button">📋 Example dalo</button>
-<button id="bClr" type="button">🧹 Khali karo</button>
+<button class="p" id="bPrint" type="button" data-k="bprint"></button>
+<button id="bCsv" type="button" data-k="bcsv"></button>
+<button id="bEx" type="button" data-k="bex"></button>
+<button id="bClr" type="button" data-k="bclr"></button>
 </div>
+<div class="ban noprint" id="ban" hidden><span data-k="ban"></span><button id="bClr2" type="button" data-k="bclr2"></button></div>
 
-<div class="ban noprint" id="ban" hidden><span>👀 Abhi jo numbers dikh rahe hain wo <b>example</b> hain (kalpanik plant). Apna data daalne ke liye:</span><button id="bClr2" type="button">Khali karo aur shuru karo</button></div>
 <div id="blocks"></div>
-
 <div class="sum" id="sum"></div>
 <div class="ins" id="ins"></div>
-<div class="chart"><h2>Pareto: kahan sabse zyada paisa ja raha hai</h2><p>Sirf failure aur appraisal ke top items. Bade bars se shuru karo.</p><div id="par"></div></div>
+<div class="chart"><h2 data-k="ph2"></h2><p data-k="php"></p><div id="par"></div></div>
 
 <div class="how">
-<h2>Kaise use karein</h2>
-<ul>
-<li><b>Internal failure:</b> customer tak jaane se pehle pakda gaya nuksaan: scrap, rework, retest, downtime.</li>
-<li><b>External failure:</b> customer ke paas jaakar mila: return, warranty, complaint handling, penalty.</li>
-<li><b>Appraisal:</b> check karne ka kharcha: inspection, testing, calibration, audit.</li>
-<li><b>Prevention:</b> problem roke rakhne ka kharcha: training, FMEA, SPC, supplier development.</li>
-<li>COPQ sirf pehle do hisse hain. Appraisal aur prevention "achhi quality ki keemat" hai.</li>
-<li>Sirf jo cost accounts se verify ho wahi bharo. Estimate ho to remark me likho.</li>
-</ul>
-<p class="note">Rule of thumb: prevention me thoda zyada kharch karne se failure cost aam taur par kam hoti hai. Apne plant ke numbers se khud check karo.</p>
+<h2 data-k="how"></h2>
+<ul><li data-k="hw1"></li><li data-k="hw2"></li><li data-k="hw3"></li><li data-k="hw4"></li><li data-k="hw5"></li><li data-k="hw6"></li></ul>
+<p class="note" data-k="hwn"></p>
 </div>
-<div class="pf">© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com · Learning format: apne company ke accounting rules ke hisaab se use karein.</div>
+<div class="pf" data-k="pf"></div>
 <div class="foot noprint">© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="../" style="color:inherit">www.padhopadaoindia.com</a></div>
 </div>
 <script>
 (function(){
-var Q=['Q1 (Apr-Jun)','Q2 (Jul-Sep)','Q3 (Oct-Dec)','Q4 (Jan-Mar)'];
+var LG=0;try{var qg=JSON.parse(localStorage.getItem('qg')||'{}');LG=qg.l===1||qg.l===2?qg.l:0}catch(e){}
+function t(a){return a[LG]}
+var K={
+sub:['Quality Gyan · Free Quality Formats','क्वालिटी ज्ञान · फ्री क्वालिटी फॉर्मेट','Quality Gyan · Free Quality Formats'],
+home:['Home →','होम →','Home →'],
+phsub:['Cost of Poor Quality worksheet','खराब क्वालिटी की लागत का वर्कशीट','Cost of Poor Quality worksheet'],
+h1:['COPQ Format: Cost of Poor Quality','COPQ फॉर्मेट: खराब क्वालिटी की लागत','COPQ Format: Cost of Poor Quality'],
+lead:['Defect, rework aur complaint ki asli keemat ek jagah. Amount bharo, totals aur % of sales apne aap nikalenge, aur Pareto batayega ki paisa kahan ja raha hai.','डिफेक्ट, रीवर्क और शिकायत की असली कीमत एक जगह। रकम भरो, टोटल और बिक्री का % अपने आप निकलेगा, और पारेटो बताएगा कि पैसा कहाँ जा रहा है।','The real cost of defects, rework and complaints in one place. Enter the amounts and the totals and % of sales calculate by themselves, and the Pareto shows where the money is going.'],
+s1t:['Details bharo','विवरण भरो','Enter details'],
+s1:['Company, saal aur annual sales (₹) upar likho.','कंपनी, साल और सालाना बिक्री (₹) ऊपर लिखो।','Write the company, year and annual sales (₹) at the top.'],
+s2t:['Amount bharo','रकम भरो','Enter amounts'],
+s2:['Har cost item ke saamne quarter-wise ₹ daalo. Samajh na aaye to item ke neeche likha hint padho.','हर कॉस्ट आइटम के सामने तिमाही के हिसाब से ₹ डालो। समझ न आए तो आइटम के नीचे लिखा हिंट पढ़ो।','Put the ₹ amount for each quarter against each cost item. If unsure, read the hint under the item.'],
+s3t:['Result dekho','नतीजा देखो','See the result'],
+s3:['COPQ %, Pareto aur "Pehle kya karein" neeche apne aap aayega.','COPQ %, पारेटो और "पहले क्या करें" नीचे अपने आप आएगा।','COPQ %, the Pareto and "What to do first" appear below automatically.'],
+formula:['COPQ = <span>Internal Failure</span> + <span>External Failure</span> &nbsp;|&nbsp; COQ = COPQ + <span>Appraisal</span> + <span>Prevention</span> &nbsp;|&nbsp; COPQ % = COPQ ÷ Sales × 100','COPQ = <span>आंतरिक विफलता</span> + <span>बाहरी विफलता</span> &nbsp;|&nbsp; COQ = COPQ + <span>मूल्यांकन</span> + <span>रोकथाम</span> &nbsp;|&nbsp; COPQ % = COPQ ÷ बिक्री × 100','COPQ = <span>Internal Failure</span> + <span>External Failure</span> &nbsp;|&nbsp; COQ = COPQ + <span>Appraisal</span> + <span>Prevention</span> &nbsp;|&nbsp; COPQ % = COPQ ÷ Sales × 100'],
+lco:['Company / Plant','कंपनी / प्लांट','Company / Plant'],
+ldp:['Department / Line','विभाग / लाइन','Department / Line'],
+lyr:['Financial year','वित्तीय वर्ष','Financial year'],
+lpb:['Prepared by','किसने बनाया','Prepared by'],
+lsales:['Annual sales / turnover (₹)','सालाना बिक्री / टर्नओवर (₹)','Annual sales / turnover (₹)'],
+bprint:['🖨️ Print / PDF','🖨️ प्रिंट / PDF','🖨️ Print / PDF'],
+bcsv:['⬇️ Excel (CSV) download','⬇️ Excel (CSV) डाउनलोड','⬇️ Excel (CSV) download'],
+bex:['📋 Example dalo','📋 उदाहरण डालो','📋 Load example'],
+bclr:['🧹 Khali karo','🧹 खाली करो','🧹 Clear all'],
+ban:['👀 Abhi jo numbers dikh rahe hain wo <b>example</b> hain (kalpanik plant). Apna data daalne ke liye:','👀 अभी जो नंबर दिख रहे हैं वो <b>उदाहरण</b> हैं (काल्पनिक प्लांट)। अपना डेटा डालने के लिए:','👀 The numbers you see now are an <b>example</b> (an imaginary plant). To enter your own data:'],
+bclr2:['Khali karo aur shuru karo','खाली करो और शुरू करो','Clear and start'],
+ph2:['Pareto: kahan sabse zyada paisa ja raha hai','पारेटो: सबसे ज़्यादा पैसा कहाँ जा रहा है','Pareto: where most of the money goes'],
+php:['Sirf failure aur appraisal ke top items. Bade bars se shuru karo.','सिर्फ़ विफलता और मूल्यांकन के टॉप आइटम। बड़ी बार से शुरू करो।','Top failure and appraisal items only. Start with the longest bars.'],
+how:['Kaise use karein','कैसे इस्तेमाल करें','How to use'],
+hw1:['<b>Internal failure:</b> customer tak jaane se pehle pakda gaya nuksaan: scrap, rework, retest, downtime.','<b>आंतरिक विफलता:</b> कस्टमर तक जाने से पहले पकड़ा गया नुकसान: स्क्रैप, रीवर्क, रीटेस्ट, डाउनटाइम।','<b>Internal failure:</b> loss caught before it reaches the customer: scrap, rework, retest, downtime.'],
+hw2:['<b>External failure:</b> customer ke paas jaakar mila: return, warranty, complaint handling, penalty.','<b>बाहरी विफलता:</b> कस्टमर के पास जाकर मिला: रिटर्न, वारंटी, शिकायत निपटान, पेनल्टी।','<b>External failure:</b> found at the customer: returns, warranty, complaint handling, penalties.'],
+hw3:['<b>Appraisal:</b> check karne ka kharcha: inspection, testing, calibration, audit.','<b>मूल्यांकन:</b> जाँच का खर्च: इंस्पेक्शन, टेस्टिंग, कैलिब्रेशन, ऑडिट।','<b>Appraisal:</b> the cost of checking: inspection, testing, calibration, audits.'],
+hw4:['<b>Prevention:</b> problem roke rakhne ka kharcha: training, FMEA, SPC, supplier development.','<b>रोकथाम:</b> समस्या रोके रखने का खर्च: ट्रेनिंग, FMEA, SPC, सप्लायर डेवलपमेंट।','<b>Prevention:</b> the cost of keeping problems away: training, FMEA, SPC, supplier development.'],
+hw5:['COPQ sirf pehle do hisse hain. Appraisal aur prevention "achhi quality ki keemat" hai.','COPQ सिर्फ़ पहले दो हिस्से हैं। मूल्यांकन और रोकथाम "अच्छी क्वालिटी की कीमत" हैं।','COPQ is only the first two parts. Appraisal and prevention are the "cost of good quality".'],
+hw6:['Sirf jo cost accounts se verify ho wahi bharo. Estimate ho to remark me likho.','सिर्फ़ वही भरो जो अकाउंट्स से वेरिफाई हो। अनुमान हो तो रिमार्क में लिखो।','Enter only costs you can verify with accounts. If it is an estimate, say so in the remark.'],
+hwn:['Rule of thumb: prevention me thoda zyada kharch karne se failure cost aam taur par kam hoti hai. Apne plant ke numbers se khud check karo.','अंदाज़ा: रोकथाम में थोड़ा ज़्यादा खर्च करने से विफलता की लागत आम तौर पर कम होती है। अपने प्लांट के नंबरों से खुद जाँचो।','Rule of thumb: spending a little more on prevention usually lowers failure cost. Check it against your own plant numbers.'],
+pf:['© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com · Learning format: apne company ke accounting rules ke hisaab se use karein.','© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com · लर्निंग फॉर्मेट: अपनी कंपनी के अकाउंटिंग नियमों के अनुसार इस्तेमाल करें।','© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com · Learning format: use as per your company accounting rules.']};
+var Q=[['Q1 (Apr-Jun)','Q2 (Jul-Sep)','Q3 (Oct-Dec)','Q4 (Jan-Mar)'],['तिमाही 1 (अप्रैल–जून)','तिमाही 2 (जुलाई–सितं)','तिमाही 3 (अक्टू–दिसं)','तिमाही 4 (जन–मार्च)'],['Q1 (Apr-Jun)','Q2 (Jul-Sep)','Q3 (Oct-Dec)','Q4 (Jan-Mar)']];
+var UI={item:['Cost item','कॉस्ट आइटम','Cost item'],tot:['Total','कुल','Total'],rem:['Remark','रिमार्क','Remark'],itph:['Cost item ka naam','कॉस्ट आइटम का नाम','Cost item name'],rmph:['Remark (optional)','रिमार्क (वैकल्पिक)','Remark (optional)'],sug:['Suggestion (dabao to row judegi):','सुझाव (दबाओ तो पंक्ति जुड़ेगी):','Suggestions (tap to add a row):'],add:['+ Apna cost item','+ अपना कॉस्ट आइटम','+ Add your own cost item'],del:['Row hatao','पंक्ति हटाओ','Remove row'],
+no:['(naam nahi)','(नाम नहीं)','(no name)'],
+copq:['COPQ (Internal + External)','COPQ (आंतरिक + बाहरी)','COPQ (Internal + External)'],iff:['Internal failure','आंतरिक विफलता','Internal failure'],eff:['External failure','बाहरी विफलता','External failure'],coq:['Total COQ','कुल COQ','Total COQ'],ap:['Appraisal + Prevention','मूल्यांकन + रोकथाम','Appraisal + Prevention'],apn:['Achhi quality ki keemat','अच्छी क्वालिटी की कीमत','The cost of good quality'],ratio:['Failure : Prevention','विफलता : रोकथाम','Failure : Prevention'],ratn:['Failure par har ₹1 prevention ke saamne','रोकथाम के हर ₹1 पर विफलता','Failure cost for every ₹1 of prevention'],pos:['of sales','बिक्री का','of sales'],empty:['Abhi koi amount nahi bhara.','अभी कोई रकम नहीं भरी।','No amount entered yet.']};
 var CATS=[
-{k:'if',t:'Internal Failure',s:'Customer tak jaane se pehle pakda gaya',c:'#cf2f35',cop:1,rows:[['Scrap (reject material)',[420000,380000,450000,360000]],['Rework / repair labour',[310000,290000,335000,270000]],['Re-inspection and retest',[90000,85000,95000,80000]],['Line stoppage / downtime',[150000,120000,180000,110000]],['Sorting and containment',[60000,45000,70000,40000]]]},
-{k:'ef',t:'External Failure',s:'Customer ke paas jaakar mila',c:'#b86a00',cop:1,rows:[['Customer returns / replacement',[240000,200000,310000,180000]],['Warranty claims',[180000,160000,220000,140000]],['Complaint handling and 8D time',[55000,50000,65000,45000]],['Penalty / debit notes',[70000,0,120000,30000]],['Freight and field service',[40000,35000,50000,30000]]]},
-{k:'ap',t:'Appraisal',s:'Check karne ka kharcha',c:'#0f1b2d',cop:0,rows:[['Incoming and final inspection',[200000,200000,210000,210000]],['Testing and lab',[90000,90000,95000,95000]],['Calibration of gauges',[35000,35000,35000,35000]],['Internal and supplier audits',[40000,40000,40000,40000]]]},
-{k:'pr',t:'Prevention',s:'Problem roke rakhne ka kharcha',c:'#2f8a1f',cop:0,rows:[['Quality training',[60000,60000,60000,60000]],['FMEA, control plan, SPC',[50000,50000,50000,50000]],['Supplier development',[45000,45000,45000,45000]],['Poka-yoke and process improvement',[80000,80000,80000,80000]]]}];
-var DEF={if:'<b>Kya hai:</b> Defect customer tak jaane se <b>pehle</b> pakda gaya, aur uski wajah se hua nuksaan.',ef:'<b>Kya hai:</b> Defect <b>customer ke paas</b> jaakar mila. Ye sabse mehnga hota hai.',ap:'<b>Kya hai:</b> Quality check karne me lagne wala kharcha, chahe defect mile ya na mile.',pr:'<b>Kya hai:</b> Defect hone se <b>pehle</b> hi rokne ka kharcha.'};
-var SUG={if:['Failure analysis','Overtime to recover lost output','Yield loss','Concession / deviation handling'],ef:['Recall / field campaign','Customer visit and travel','Replacement part logistics','Rebate for late or poor supply'],ap:['Supplier rating and visits','Product audit','First-article / PPAP approval','Gauge R&R study'],pr:['Quality planning (APQP)','Procedures and work instructions','Preventive maintenance','Process capability study']};
-var HINT=[['Reject hua material ki keemat, uspe lagi mazdoori samet','Dobara theek karne me lagi mazdoori aur machine time','Rework ke baad dobara check karne ka time','Quality problem se line ruki: ruka hua time × hourly cost','Shak wale lot ko chhantne ka kharcha'],['Wapas aaye maal ki keemat aur naya bhejne ka kharcha','Warranty me di gayi repair ya replacement ki keemat','Complaint par 8D aur investigation me lagi manpower','Customer ne kaata hua paisa ya penalty','Return freight, field visit, travel'],['Inspectors ki salary aur inspection ka time','Lab testing, test material, equipment','Gauge calibration ka kharcha','Internal aur supplier audit me lagi manpower'],['Quality training ka kharcha aur time','FMEA, control plan, SPC banane me lagi manpower','Supplier ko sikhane aur sudharne ka kharcha','Error-proofing aur improvement projects']];
-var D=null,KEY='ppiCopq2',MODE='ex';
-function clone(ex){return CATS.map(function(c){return c.rows.map(function(r){return{n:r[0],v:ex?r[1].slice():[0,0,0,0],r:'',h:HINT[CATS.indexOf(c)][c.rows.indexOf(r)]||''}})})}
+{k:'if',t:['1. Internal Failure (COPQ)','1. आंतरिक विफलता – Internal Failure (COPQ)','1. Internal Failure (COPQ)'],s:['Customer tak jaane se pehle pakda gaya','कस्टमर तक जाने से पहले पकड़ा गया','Caught before it reaches the customer'],c:'#cf2f35',
+ d:['<b>Kya hai:</b> Defect customer tak jaane se <b>pehle</b> pakda gaya, aur uski wajah se hua nuksaan.','<b>क्या है:</b> डिफेक्ट कस्टमर तक जाने से <b>पहले</b> पकड़ा गया, और उसकी वजह से हुआ नुकसान।','<b>What it is:</b> losses from defects caught <b>before</b> they reach the customer.'],
+ rows:[['Scrap (reject material)','स्क्रैप (रिजेक्ट मटेरियल)','Scrap (rejected material)',[420000,380000,450000,360000],'Reject hua material ki keemat, uspe lagi mazdoori samet','रिजेक्ट हुए मटेरियल की कीमत, उस पर लगी मज़दूरी समेत','Value of rejected material including the labour already spent on it'],
+ ['Rework / repair labour','रीवर्क / मरम्मत की मज़दूरी','Rework / repair labour',[310000,290000,335000,270000],'Dobara theek karne me lagi mazdoori aur machine time','दोबारा ठीक करने में लगी मज़दूरी और मशीन टाइम','Labour and machine time spent fixing it again'],
+ ['Re-inspection and retest','दोबारा निरीक्षण और टेस्ट','Re-inspection and retest',[90000,85000,95000,80000],'Rework ke baad dobara check karne ka time','रीवर्क के बाद दोबारा जाँच का समय','Time spent re-checking after rework'],
+ ['Line stoppage / downtime','लाइन रुकना / डाउनटाइम','Line stoppage / downtime',[150000,120000,180000,110000],'Quality problem se line ruki: ruka hua time × hourly cost','क्वालिटी समस्या से लाइन रुकी: रुका समय × प्रति घंटा लागत','Line stopped by a quality problem: stopped hours × hourly cost'],
+ ['Sorting and containment','छँटाई और कंटेनमेंट','Sorting and containment',[60000,45000,70000,40000],'Shak wale lot ko chhantne ka kharcha','शक वाले लॉट को छाँटने का खर्च','Cost of sorting a suspect lot']],
+ sg:[['Failure analysis','फेल्योर एनालिसिस','Failure analysis'],['Overtime to recover lost output','खोया उत्पादन पूरा करने का ओवरटाइम','Overtime to recover lost output'],['Yield loss','यील्ड लॉस','Yield loss'],['Concession / deviation handling','कंसेशन / डेविएशन हैंडलिंग','Concession / deviation handling']]},
+{k:'ef',t:['2. External Failure (COPQ)','2. बाहरी विफलता – External Failure (COPQ)','2. External Failure (COPQ)'],s:['Customer ke paas jaakar mila','कस्टमर के पास जाकर मिला','Found at the customer'],c:'#b86a00',
+ d:['<b>Kya hai:</b> Defect <b>customer ke paas</b> jaakar mila. Ye sabse mehnga hota hai.','<b>क्या है:</b> डिफेक्ट <b>कस्टमर के पास</b> जाकर मिला। यह सबसे महँगा होता है।','<b>What it is:</b> defects found <b>at the customer</b>. This is usually the most expensive kind.'],
+ rows:[['Customer returns / replacement','कस्टमर रिटर्न / रिप्लेसमेंट','Customer returns / replacement',[240000,200000,310000,180000],'Wapas aaye maal ki keemat aur naya bhejne ka kharcha','वापस आए माल की कीमत और नया भेजने का खर्च','Value of returned goods and the cost of sending new ones'],
+ ['Warranty claims','वारंटी क्लेम','Warranty claims',[180000,160000,220000,140000],'Warranty me di gayi repair ya replacement ki keemat','वारंटी में दी गई मरम्मत या बदलाव की कीमत','Cost of repairs or replacements given under warranty'],
+ ['Complaint handling and 8D time','शिकायत निपटान और 8D समय','Complaint handling and 8D time',[55000,50000,65000,45000],'Complaint par 8D aur investigation me lagi manpower','शिकायत पर 8D और जाँच में लगी मैनपावर','Manpower spent on 8D and investigation of the complaint'],
+ ['Penalty / debit notes','पेनल्टी / डेबिट नोट','Penalty / debit notes',[70000,0,120000,30000],'Customer ne kaata hua paisa ya penalty','कस्टमर ने काटा हुआ पैसा या पेनल्टी','Money deducted by the customer, or penalties'],
+ ['Freight and field service','फ्रेट और फील्ड सर्विस','Freight and field service',[40000,35000,50000,30000],'Return freight, field visit, travel','रिटर्न फ्रेट, फील्ड विज़िट, यात्रा','Return freight, field visits, travel']],
+ sg:[['Recall / field campaign','रिकॉल / फील्ड कैंपेन','Recall / field campaign'],['Customer visit and travel','कस्टमर विज़िट और यात्रा','Customer visit and travel'],['Replacement part logistics','रिप्लेसमेंट पार्ट लॉजिस्टिक्स','Replacement part logistics'],['Rebate for late or poor supply','देर या खराब सप्लाई पर छूट','Rebate for late or poor supply']]},
+{k:'ap',t:['3. Appraisal','3. मूल्यांकन – Appraisal','3. Appraisal'],s:['Check karne ka kharcha','जाँच करने का खर्च','The cost of checking'],c:'#0f1b2d',
+ d:['<b>Kya hai:</b> Quality check karne me lagne wala kharcha, chahe defect mile ya na mile.','<b>क्या है:</b> क्वालिटी जाँचने में लगने वाला खर्च, चाहे डिफेक्ट मिले या न मिले।','<b>What it is:</b> the cost of checking quality, whether or not a defect is found.'],
+ rows:[['Incoming and final inspection','इनकमिंग और फाइनल इंस्पेक्शन','Incoming and final inspection',[200000,200000,210000,210000],'Inspectors ki salary aur inspection ka time','इंस्पेक्टरों की सैलरी और इंस्पेक्शन का समय','Inspector salaries and inspection time'],
+ ['Testing and lab','टेस्टिंग और लैब','Testing and lab',[90000,90000,95000,95000],'Lab testing, test material, equipment','लैब टेस्टिंग, टेस्ट मटेरियल, उपकरण','Lab testing, test material, equipment'],
+ ['Calibration of gauges','गेज का कैलिब्रेशन','Calibration of gauges',[35000,35000,35000,35000],'Gauge calibration ka kharcha','गेज कैलिब्रेशन का खर्च','Cost of calibrating gauges'],
+ ['Internal and supplier audits','आंतरिक और सप्लायर ऑडिट','Internal and supplier audits',[40000,40000,40000,40000],'Internal aur supplier audit me lagi manpower','आंतरिक और सप्लायर ऑडिट में लगी मैनपावर','Manpower spent on internal and supplier audits']],
+ sg:[['Supplier rating and visits','सप्लायर रेटिंग और विज़िट','Supplier rating and visits'],['Product audit','प्रोडक्ट ऑडिट','Product audit'],['First-article / PPAP approval','फर्स्ट-आर्टिकल / PPAP अप्रूवल','First-article / PPAP approval'],['Gauge R&R study','गेज R&R स्टडी','Gauge R&R study']]},
+{k:'pr',t:['4. Prevention','4. रोकथाम – Prevention','4. Prevention'],s:['Problem roke rakhne ka kharcha','समस्या रोके रखने का खर्च','The cost of keeping problems away'],c:'#2f8a1f',
+ d:['<b>Kya hai:</b> Defect hone se <b>pehle</b> hi rokne ka kharcha.','<b>क्या है:</b> डिफेक्ट होने से <b>पहले</b> ही रोकने का खर्च।','<b>What it is:</b> the cost of stopping defects <b>before</b> they happen.'],
+ rows:[['Quality training','क्वालिटी ट्रेनिंग','Quality training',[60000,60000,60000,60000],'Quality training ka kharcha aur time','क्वालिटी ट्रेनिंग का खर्च और समय','Cost and time of quality training'],
+ ['FMEA, control plan, SPC','FMEA, कंट्रोल प्लान, SPC','FMEA, control plan, SPC',[50000,50000,50000,50000],'FMEA, control plan, SPC banane me lagi manpower','FMEA, कंट्रोल प्लान, SPC बनाने में लगी मैनपावर','Manpower spent building the FMEA, control plan and SPC'],
+ ['Supplier development','सप्लायर डेवलपमेंट','Supplier development',[45000,45000,45000,45000],'Supplier ko sikhane aur sudharne ka kharcha','सप्लायर को सिखाने और सुधारने का खर्च','Cost of training and improving suppliers'],
+ ['Poka-yoke and process improvement','पोका-योके और प्रोसेस सुधार','Poka-yoke and process improvement',[80000,80000,80000,80000],'Error-proofing aur improvement projects','एरर-प्रूफिंग और सुधार प्रोजेक्ट','Error-proofing and improvement projects']],
+ sg:[['Quality planning (APQP)','क्वालिटी प्लानिंग (APQP)','Quality planning (APQP)'],['Procedures and work instructions','प्रक्रियाएँ और वर्क इंस्ट्रक्शन','Procedures and work instructions'],['Preventive maintenance','प्रिवेंटिव मेंटेनेंस','Preventive maintenance'],['Process capability study','प्रोसेस कैपेबिलिटी स्टडी','Process capability study']]}];
+var D=null,KEY='ppiCopq3',MODE='ex';
+function clone(ex){return CATS.map(function(c,ci){return c.rows.map(function(r,ri){return{src:['d',ri],v:ex?r[3].slice():[0,0,0,0],r:''}})})}
+function nm(ci,r){if(r.n!=null)return r.n;return r.src[0]==='d'?CATS[ci].rows[r.src[1]][LG]:CATS[ci].sg[r.src[1]][LG]}
+function hn(ci,r){return r.n==null&&r.src[0]==='d'?CATS[ci].rows[r.src[1]][4+LG]:''}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s&&s.d&&s.d.length===4){MODE=s.m||'own';return s.d}}catch(e){}return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({m:MODE,d:D}))}catch(e){}}
 D=load()||clone(true);
@@ -166,51 +229,53 @@ function inr(n){n=Math.round(n||0);var neg=n<0;n=Math.abs(n)+'';var l=n.slice(-3
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function num(v){v=parseFloat(String(v).replace(/[^0-9.\-]/g,''));return isNaN(v)?0:v}
 function tot(r){return r.v.reduce(function(a,b){return a+b},0)}
+function statics(){document.documentElement.lang=['hi-Latn','hi','en'][LG];document.querySelectorAll('[data-k]').forEach(function(e){e.innerHTML=K[e.dataset.k][LG]});document.querySelectorAll('[data-lg]').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.lg===LG))})}
 function build(){
  var h='';CATS.forEach(function(c,ci){
-  h+='<section class="blk" style="--c:'+c.c+'"><div class="bh"><i></i><div><h2>'+(ci+1)+'. '+c.t+(c.cop?' (COPQ)':'')+'</h2><small>'+c.s+'</small></div><div class="sub" id="st'+ci+'"></div></div><div class="def">'+DEF[c.k]+'</div><div class="tw"><table><thead><tr><th>Cost item</th>'+Q.map(function(q){return'<th>'+q+'</th>'}).join('')+'<th>Total</th><th style="text-align:left">Remark</th><th class="noprint"></th></tr></thead><tbody>';
-  D[ci].forEach(function(r,ri){h+='<tr><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="n" aria-label="Cost item" value="'+esc(r.n)+'" placeholder="Cost item ka naam">'+(r.h?'<small class="h">'+esc(r.h)+'</small>':'')+'</td>'+r.v.map(function(v,qi){return'<td class="n" data-l="'+Q[qi]+'"><input class="num" inputmode="numeric" data-c="'+ci+'" data-r="'+ri+'" data-q="'+qi+'" aria-label="'+Q[qi]+'" value="'+(v||'')+'" placeholder="0"></td>'}).join('')+'<td class="t" id="rt'+ci+'_'+ri+'"></td><td class="r"><input placeholder="Remark (optional)" data-c="'+ci+'" data-r="'+ri+'" data-f="r" aria-label="Remark" value="'+esc(r.r)+'"></td><td class="x"><button type="button" data-del="'+ci+'_'+ri+'" aria-label="Row hatao">×</button></td></tr>'});
-  h+='</tbody></table></div><div class="sg noprint">Suggestion (dabao to row judegi):'+SUG[c.k].map(function(x,xi){return'<button type="button" data-sg="'+ci+'_'+xi+'">+ '+x+'</button>'}).join('')+'</div><button class="add noprint" type="button" data-add="'+ci+'">+ Apna cost item</button></section>'});
+  h+='<section class="blk" style="--c:'+c.c+'"><div class="bh"><i></i><div><h2>'+c.t[LG]+'</h2><small>'+c.s[LG]+'</small></div><div class="sub" id="st'+ci+'"></div></div><div class="def">'+c.d[LG]+'</div><div class="tw"><table><thead><tr><th>'+t(UI.item)+'</th>'+Q[LG].map(function(q){return'<th>'+q+'</th>'}).join('')+'<th>'+t(UI.tot)+'</th><th style="text-align:left">'+t(UI.rem)+'</th><th class="noprint"></th></tr></thead><tbody>';
+  D[ci].forEach(function(r,ri){var hint=hn(ci,r);h+='<tr><td><input data-c="'+ci+'" data-r="'+ri+'" data-f="n" aria-label="'+t(UI.item)+'" placeholder="'+t(UI.itph)+'" value="'+esc(nm(ci,r))+'">'+(hint?'<small class="h">'+esc(hint)+'</small>':'')+'</td>'+r.v.map(function(v,qi){return'<td class="n" data-l="'+Q[LG][qi]+'"><input class="num" inputmode="numeric" data-c="'+ci+'" data-r="'+ri+'" data-q="'+qi+'" aria-label="'+Q[LG][qi]+'" value="'+(v||'')+'" placeholder="0"></td>'}).join('')+'<td class="t" id="rt'+ci+'_'+ri+'"></td><td class="r"><input placeholder="'+t(UI.rmph)+'" data-c="'+ci+'" data-r="'+ri+'" data-f="r" aria-label="'+t(UI.rem)+'" value="'+esc(r.r)+'"></td><td class="x"><button type="button" data-del="'+ci+'_'+ri+'" aria-label="'+t(UI.del)+'">×</button></td></tr>'});
+  h+='</tbody></table></div><div class="sg noprint">'+t(UI.sug)+c.sg.map(function(x,xi){return'<button type="button" data-sg="'+ci+'_'+xi+'">+ '+x[LG]+'</button>'}).join('')+'</div><button class="add noprint" type="button" data-add="'+ci+'">'+t(UI.add)+'</button></section>'});
  document.getElementById('blocks').innerHTML=h;calc()}
 function calc(){
  var sales=num(document.getElementById('sales').value),T=[],items=[];
- D.forEach(function(rows,ci){var s=0;rows.forEach(function(r,ri){var t=tot(r);s+=t;var el=document.getElementById('rt'+ci+'_'+ri);if(el)el.textContent=inr(t);if(ci<3&&t>0)items.push([r.n||'(naam nahi)',t,CATS[ci].c])});T.push(s);var e=document.getElementById('st'+ci);if(e)e.textContent=inr(s)});
- var cop=T[0]+T[1],coq=cop+T[2]+T[3],pct=function(x){return sales>0?(x/sales*100).toFixed(2)+'%':'-'};
+ D.forEach(function(rows,ci){var s=0;rows.forEach(function(r,ri){var tt=tot(r);s+=tt;var el=document.getElementById('rt'+ci+'_'+ri);if(el)el.textContent=inr(tt);if(ci<3&&tt>0)items.push([nm(ci,r)||t(UI.no),tt,CATS[ci].c])});T.push(s);var e=document.getElementById('st'+ci);if(e)e.textContent=inr(s)});
+ var cop=T[0]+T[1],coq=cop+T[2]+T[3],pct=function(x){return sales>0?(x/sales*100).toFixed(2)+'%':'-'},of=function(x){return pct(x)+' '+t(UI.pos)};
  document.getElementById('sum').innerHTML=
- '<div class="tile k"><small>COPQ (Internal + External)</small><b>'+inr(cop)+'</b><em>'+pct(cop)+' of sales</em></div>'+
- '<div class="tile bad"><small>Internal failure</small><b>'+inr(T[0])+'</b><em>'+pct(T[0])+' of sales</em></div>'+
- '<div class="tile bad"><small>External failure</small><b>'+inr(T[1])+'</b><em>'+pct(T[1])+' of sales</em></div>'+
- '<div class="tile"><small>Total COQ</small><b>'+inr(coq)+'</b><em>'+pct(coq)+' of sales</em></div>'+
- '<div class="tile"><small>Appraisal + Prevention</small><b>'+inr(T[2]+T[3])+'</b><em>Achhi quality ki keemat</em></div>'+
- '<div class="tile"><small>Failure : Prevention</small><b>'+(T[3]>0?(cop/T[3]).toFixed(1)+' : 1':'-')+'</b><em>Failure par har ₹1 prevention ke saamne</em></div>';
+ '<div class="tile k"><small>'+t(UI.copq)+'</small><b>'+inr(cop)+'</b><em>'+of(cop)+'</em></div>'+
+ '<div class="tile bad"><small>'+t(UI.iff)+'</small><b>'+inr(T[0])+'</b><em>'+of(T[0])+'</em></div>'+
+ '<div class="tile bad"><small>'+t(UI.eff)+'</small><b>'+inr(T[1])+'</b><em>'+of(T[1])+'</em></div>'+
+ '<div class="tile"><small>'+t(UI.coq)+'</small><b>'+inr(coq)+'</b><em>'+of(coq)+'</em></div>'+
+ '<div class="tile"><small>'+t(UI.ap)+'</small><b>'+inr(T[2]+T[3])+'</b><em>'+t(UI.apn)+'</em></div>'+
+ '<div class="tile"><small>'+t(UI.ratio)+'</small><b>'+(T[3]>0?(cop/T[3]).toFixed(1)+' : 1':'-')+'</b><em>'+t(UI.ratn)+'</em></div>';
  items.sort(function(a,b){return b[1]-a[1]});var top=items.slice(0,8),mx=top.length?top[0][1]:1,cum=0,all=items.reduce(function(a,b){return a+b[1]},0);
- document.getElementById('par').innerHTML=top.length?top.map(function(x){cum+=x[1];return'<div class="pr" style="--c:'+x[2]+'"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="bar"><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(1)+'%"></i></span><b>'+inr(x[1])+' <small style="font-weight:400;color:var(--mute)">'+(cum/all*100).toFixed(0)+'%</small></b></div>'}).join(''):'<p class="note">Abhi koi amount nahi bhara.</p>';
-
+ document.getElementById('par').innerHTML=top.length?top.map(function(x){cum+=x[1];return'<div class="pr" style="--c:'+x[2]+'"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="bar"><i style="width:'+Math.max(2,x[1]/mx*100).toFixed(1)+'%"></i></span><b>'+inr(x[1])+' <small style="font-weight:400;color:var(--mute)">'+(cum/all*100).toFixed(0)+'%</small></b></div>'}).join(''):'<p class="note">'+t(UI.empty)+'</p>';
  document.getElementById('ban').hidden=MODE!=='ex';
- var ins=document.getElementById('ins');
- if(all<=0){ins.innerHTML='<b>Shuru kaise karein:</b> pehle ek hi cost item chuno (jaise Scrap) aur uske 4 quarter ke ₹ bharo. Baaki baad me bhar sakte ho. Result yahin dikhega.'}
- else{var names=['Internal failure','External failure','Appraisal','Prevention'],mi=T.indexOf(Math.max.apply(null,T)),t3=top.slice(0,3),t3s=t3.reduce(function(a,b){return a+b[1]},0),m='<b>Pehle kya karein:</b> ';
-  if(cop>0){m+='Aapka COPQ '+inr(cop)+(sales>0?' ('+pct(cop)+' of sales)':'')+' hai. '}
-  m+='Sabse bada hissa <b>'+names[mi]+'</b> ('+inr(T[mi])+') ka hai. Sabse bade items ('+t3.map(function(x){return esc(x[0])}).join(', ')+') milkar '+inr(t3s)+' hain, yaani failure aur appraisal ki cost ka '+(t3s/all*100).toFixed(0)+'%. Inhi par pehle 8D ya root cause analysis lagao.';
-  if(cop>0&&T[3]<cop*0.1)m+=' Prevention bahut kam hai: training, FMEA aur poka-yoke me thoda aur lagane se failure kam ho sakta hai.';
-  if(sales<=0)m+=' (% of sales dekhne ke liye upar annual sales bharo.)';
+ var ins=document.getElementById('ins'),NM=[UI.iff,UI.eff,['Appraisal','मूल्यांकन','Appraisal'],['Prevention','रोकथाम','Prevention']];
+ if(all<=0){ins.innerHTML=t(['<b>Shuru kaise karein:</b> pehle ek hi cost item chuno (jaise Scrap) aur uske 4 quarter ke ₹ bharo. Baaki baad me bhar sakte ho. Result yahin dikhega.','<b>शुरू कैसे करें:</b> पहले सिर्फ़ एक कॉस्ट आइटम चुनो (जैसे स्क्रैप) और उसकी 4 तिमाही की रकम भरो। बाकी बाद में भर सकते हो। नतीजा यहीं दिखेगा।','<b>How to start:</b> pick just one cost item (such as Scrap) and enter its 4 quarters. Fill the rest later. The result will show here.'])}
+ else{var mi=T.indexOf(Math.max.apply(null,T)),t3=top.slice(0,3),t3s=t3.reduce(function(a,b){return a+b[1]},0),nl=t3.map(function(x){return esc(x[0])}).join(', '),pp=(t3s/all*100).toFixed(0),cs=cop>0?inr(cop)+(sales>0?' ('+pct(cop)+' '+t(UI.pos)+')':''):'';
+  var m=t(['<b>Pehle kya karein:</b> ','<b>पहले क्या करें:</b> ','<b>What to do first:</b> '])+(cop>0?t(['Aapka COPQ '+cs+' hai. ','आपका COPQ '+cs+' है। ','Your COPQ is '+cs+'. ']):'')
+   +t(['Sabse bada hissa <b>'+t(NM[mi])+'</b> ('+inr(T[mi])+') ka hai. Sabse bade items ('+nl+') milkar '+inr(t3s)+' hain, yaani failure aur appraisal ki cost ka '+pp+'%. Inhi par pehle 8D ya root cause analysis lagao.','सबसे बड़ा हिस्सा <b>'+t(NM[mi])+'</b> ('+inr(T[mi])+') का है। सबसे बड़े आइटम ('+nl+') मिलकर '+inr(t3s)+' हैं, यानी विफलता और मूल्यांकन की लागत का '+pp+'%। इन्हीं पर पहले 8D या रूट कॉज़ एनालिसिस लगाओ।','The biggest share is <b>'+t(NM[mi])+'</b> ('+inr(T[mi])+'). The largest items ('+nl+') add up to '+inr(t3s)+', which is '+pp+'% of failure plus appraisal cost. Start 8D or root cause analysis on these.']);
+  if(cop>0&&T[3]<cop*0.1)m+=t([' Prevention bahut kam hai: training, FMEA aur poka-yoke me thoda aur lagane se failure kam ho sakta hai.',' रोकथाम बहुत कम है: ट्रेनिंग, FMEA और पोका-योके में थोड़ा और लगाने से विफलता कम हो सकती है।',' Prevention is very low: a little more on training, FMEA and poka-yoke may reduce failures.']);
+  if(sales<=0)m+=t([' (% of sales dekhne ke liye upar annual sales bharo.)',' (बिक्री का % देखने के लिए ऊपर सालाना बिक्री भरो।)',' (Enter annual sales above to see the % of sales.)']);
   ins.innerHTML=m}
  save()}
 var root=document.querySelector('.w');
-root.addEventListener('input',function(e){var t=e.target;if(t.id==='sales'){MODE='own';calc();return}
- MODE='own';if(t.dataset.c==null)return;var r=D[+t.dataset.c][+t.dataset.r];if(t.dataset.q!=null)r.v[+t.dataset.q]=num(t.value);else if(t.dataset.f==='n')r.n=t.value;else r.r=t.value;calc()});
+root.addEventListener('input',function(e){var x=e.target;if(x.id==='sales'){MODE='own';calc();return}
+ MODE='own';if(x.dataset.c==null)return;var r=D[+x.dataset.c][+x.dataset.r];if(x.dataset.q!=null)r.v[+x.dataset.q]=num(x.value);else if(x.dataset.f==='n')r.n=x.value;else r.r=x.value;calc()});
 root.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
- if(b.dataset.add!=null){D[+b.dataset.add].push({n:'',v:[0,0,0,0],r:''});build();return}
- if(b.dataset.sg){var q=b.dataset.sg.split('_');D[+q[0]].push({n:SUG[CATS[+q[0]].k][+q[1]],v:[0,0,0,0],r:'',h:''});MODE='own';build();return}
+ if(b.dataset.lg!=null){LG=+b.dataset.lg;try{var q=JSON.parse(localStorage.getItem('qg')||'{}');q.l=LG;localStorage.setItem('qg',JSON.stringify(q))}catch(x){}statics();build();return}
+ if(b.dataset.add!=null){D[+b.dataset.add].push({n:'',src:['n',0],v:[0,0,0,0],r:''});MODE='own';build();return}
+ if(b.dataset.sg){var q2=b.dataset.sg.split('_');D[+q2[0]].push({src:['s',+q2[1]],v:[0,0,0,0],r:''});MODE='own';build();return}
  if(b.dataset.del){var p=b.dataset.del.split('_');D[+p[0]].splice(+p[1],1);build();return}
- if(b.id==='bEx'){D=clone(true);MODE='ex';build()}
+ if(b.id==='bEx'){D=clone(true);MODE='ex';document.getElementById('sales').value='120000000';build()}
  if(b.id==='bClr'||b.id==='bClr2'){D=clone(false);MODE='own';document.getElementById('sales').value='';build();document.getElementById('co').focus()}
  if(b.id==='bPrint'){try{window.print()}catch(x){}}
- if(b.id==='bCsv'){var L=[['Company',val('co')],['Department',val('dp')],['Year',val('yr')],['Prepared by',val('pb')],['Sales (INR)',val('sales')],[],['Category','Item'].concat(Q,['Total','Remark'])];
-  D.forEach(function(rows,ci){rows.forEach(function(r){L.push([CATS[ci].t,r.n].concat(r.v,[tot(r),r.r]))})});
-  var csv='\ufeff'+L.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
+ if(b.id==='bCsv'){var L=[[t(K.lco),val('co')],[t(K.ldp),val('dp')],[t(K.lyr),val('yr')],[t(K.lpb),val('pb')],[t(K.lsales),val('sales')],[],[t(UI.item)].concat(['Category'],Q[LG],[t(UI.tot),t(UI.rem)])];
+  L[6]=['Category',t(UI.item)].concat(Q[LG],[t(UI.tot),t(UI.rem)]);
+  D.forEach(function(rows,ci){rows.forEach(function(r){L.push([CATS[ci].t[LG],nm(ci,r)].concat(r.v,[tot(r),r.r]))})});
+  var csv='\ufeff'+L.map(function(r){return r.map(function(c){c=String(c==null?'':c).replace(/<[^>]*>/g,'');return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n');
   try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='COPQ-Padhopadao-India.csv';document.body.appendChild(a);a.click();a.remove()}catch(x){}}});
 function val(id){return document.getElementById(id).value}
-build();
+statics();build();
 })();
 </script>
