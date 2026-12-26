@@ -36,6 +36,7 @@ label.f{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-t
 .auto{min-height:44px;margin-top:4px;border:1px solid var(--green);background:var(--soft);color:var(--green-d);font:700 12.5px var(--fb);border-radius:10px;padding:0 10px;cursor:pointer;white-space:nowrap}
 .auto.is{background:var(--green);color:#fff}
 .bl{display:grid;gap:8px;margin-top:10px}.bl .br{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.bl .br b{font:800 15px var(--fh);align-self:center}.rev{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.chk{font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer}.chk input{width:20px;height:20px}.f input:disabled{background:#e7f4e1;color:var(--green-d)}
+.ex{display:inline-block;background:#fff4d6;border:1px solid #efc95a;color:#7a4a00;font:700 12.5px var(--fb);border-radius:999px;padding:3px 12px;margin-bottom:8px}.st{font:800 16px var(--fh);margin:14px 0 8px;color:var(--green-d)}.adv{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}.adv summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}.pbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.pbig div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.pbig small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.pbig b{font:800 clamp(26px,7vw,38px)/1.1 var(--fh);color:var(--green-d);font-variant-numeric:tabular-nums}ol.how{padding-left:22px}ol.how li{margin:6px 0}
 .hint{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:2px}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
@@ -75,6 +76,7 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
 .foot{margin-top:20px;text-align:center;font-size:12.5px;color:var(--mute)}
 @media(max-width:520px){.top>div:nth-child(2){display:none}.top{gap:8px}.top a{font-size:13px}.lg button{padding:0 9px;font-size:12.5px}}
 @media print{
+ .adv,.ex{display:none!important}
  @page{size:A4;margin:12mm}
  body{background:#fff;color:#000;font-size:12px}.top,.acts,.noprint,.chips,.auto,.shapes button:not(.on),.lg,.foot{display:none!important}
  .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #f4b500;padding-bottom:6px;margin-bottom:8px}.ph img{width:56px;height:56px}.ph b{font:800 18px var(--fh);display:block}
@@ -95,23 +97,30 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
 <p class="lead" data-k="lead"></p>
 
 <section class="card">
+<div class="ex"><span data-k="exb"></span></div>
 <h2 data-k="h2in"></h2>
+<p class="st" data-k="st1"></p>
 <div class="g">
  <label class="f" for="mat"><span data-k="lmat"></span><select id="mat"></select></label>
- <label class="f" for="th"><span data-k="lth"></span><input id="th" type="number" inputmode="decimal" step="0.1" min="0.1"></label>
- <label class="f" for="rr"><span data-k="lrr"></span><span class="row"><input id="rr" type="number" inputmode="decimal" step="0.1" min="0"><button class="auto" id="aR" type="button">Auto</button></span><span class="hint" id="hR"></span></label>
- <label class="f" for="kk"><span data-k="lkk"></span><span class="row"><input id="kk" type="number" inputmode="decimal" step="0.01" min="0.1" max="0.6"><button class="auto" id="aK" type="button">Auto</button></span><span class="hint" data-k="hk"></span></label>
+ <label class="f" for="th"><span data-k="lth"></span><input id="th" type="number" inputmode="decimal" step="0.1" min="0.1"><span class="hint" data-k="hth"></span></label>
 </div>
 <div class="chips noprint" id="tchips" aria-label="Thickness"></div>
-<h2 style="margin-top:16px" data-k="hshape"></h2>
+<p class="st" data-k="st2"></p>
 <div class="shapes noprint" id="shapes" role="group"></div>
+<p class="st" data-k="st3"></p>
+<div id="segs" class="g"></div>
+<p class="note" data-k="hseg"></p>
+<div class="g" style="margin-top:8px"><label class="f" for="len"><span data-k="llen"></span><input id="len" type="number" inputmode="decimal" step="1" min="1"><span class="hint" data-k="hlen"></span></label></div>
+<details class="adv noprint">
+<summary data-k="adv"></summary>
+<p class="note" data-k="advn"></p>
 <div class="g">
+ <label class="f" for="rr"><span data-k="lrr"></span><span class="row"><input id="rr" type="number" inputmode="decimal" step="0.1" min="0"><button class="auto" id="aR" type="button">Auto</button></span><span class="hint" id="hR"></span></label>
+ <label class="f" for="kk"><span data-k="lkk"></span><span class="row"><input id="kk" type="number" inputmode="decimal" step="0.01" min="0.1" max="0.6"><button class="auto" id="aK" type="button">Auto</button></span><span class="hint" data-k="hk"></span></label>
  <label class="f" for="nb"><span data-k="lnb"></span><span class="row"><button class="auto" id="nbm" type="button" aria-label="-">−</button><input id="nb" type="number" inputmode="numeric" step="1" min="1" max="10"><button class="auto" id="nbp" type="button" aria-label="+">+</button></span><span class="hint" data-k="hnb"></span></label>
- <label class="f" for="len"><span data-k="llen"></span><input id="len" type="number" inputmode="decimal" step="1" min="1"><span class="hint" data-k="hlen"></span></label>
 </div>
 <div id="bends" class="bl"></div>
-<div id="segs" class="g" style="margin-top:10px"></div>
-<div class="rev noprint">
+<div class="rev">
  <label class="chk"><input type="checkbox" id="rev"> <span data-k="lrev"></span></label>
  <div id="revbox" hidden>
   <div class="g">
@@ -121,6 +130,7 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
   <p class="note" data-k="hrev"></p>
  </div>
 </div>
+</details>
 </section>
 
 <section class="res" aria-live="polite">
@@ -129,6 +139,18 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
  <div class="fm" id="fm"></div>
 </section>
 <div id="warns"></div>
+
+<section class="card press">
+ <h2 data-k="hpress"></h2>
+ <div class="pbig"><div><small data-k="pneed"></small><b id="pNeed">0</b></div><div><small data-k="prec"></small><b id="pRec">0</b></div></div>
+ <ul class="how" id="pList"></ul>
+ <p class="note" data-k="pnote"></p>
+</section>
+
+<section class="card">
+ <h2 data-k="hsteps"></h2>
+ <ol class="how" id="steps"></ol>
+</section>
 
 <section class="card">
  <h2 data-k="hdraw"></h2>
@@ -163,6 +185,30 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
 var LG=0;try{var qg=JSON.parse(localStorage.getItem('qg')||'{}');LG=qg.l===1||qg.l===2?qg.l:0}catch(e){}
 function $(i){return document.getElementById(i)}
 var K={
+exb:['Ye example hai. Apna material, thickness aur size daalo, result badal jayega.','यह उदाहरण है। अपना मटेरियल, थिकनेस और साइज़ डालें, रिज़ल्ट बदल जाएगा।','This is an example. Enter your material, thickness and sizes and the result changes.'],
+st1:['Step 1 · Material aur thickness','स्टेप 1 · मटेरियल और थिकनेस','Step 1 · Material and thickness'],
+st2:['Step 2 · Part ka shape chuno','स्टेप 2 · पार्ट का शेप चुनें','Step 2 · Pick the shape of the part'],
+st3:['Step 3 · Size daalo (drawing se)','स्टेप 3 · साइज़ डालें (ड्रॉइंग से)','Step 3 · Enter the sizes (from the drawing)'],
+hth:['Sheet ki motai. Neeche ke number dabake bhi chun sakte ho.','शीट की मोटाई। नीचे के नंबर दबाकर भी चुन सकते हैं।','Thickness of the sheet. You can also tap a number below.'],
+hseg:['Drawing me jo size likhi ho wahi daalo. Hamesha BAHAR ki taraf se naapi hui size. Radius, K-factor aur baaki sab apne aap lag jata hai.','ड्रॉइंग में जो साइज़ लिखी हो वही डालें। हमेशा बाहर की तरफ़ से नापी हुई साइज़। रेडियस, K-फैक्टर और बाकी सब अपने आप लग जाता है।','Enter the sizes as written on the drawing, always measured on the OUTSIDE. Radius, K-factor and everything else is set automatically.'],
+adv:['⚙️ Advanced (zarurat ho tabhi)','⚙️ एडवांस्ड (ज़रूरत हो तभी)','⚙️ Advanced (only if you need it)'],
+advn:['Shuru karne waale ko yahan kuch nahi badalna. Bend ka radius, K-factor, bend ki ginti, alag angle ya cut length se dimension nikalna yahan hai.','शुरू करने वाले को यहाँ कुछ नहीं बदलना। बेंड का रेडियस, K-फैक्टर, बेंड की गिनती, अलग एंगल या कट लेंथ से डाइमेंशन निकालना यहाँ है।','Beginners do not need to change anything here. Bend radius, K-factor, number of bends, different angles and finding a dimension from the cut length are here.'],
+hpress:['Kitne ton ki press chahiye?','कितने टन की प्रेस चाहिए?','How many tons of press do you need?'],
+pneed:['Bend ke liye force','बेंड के लिए फोर्स','Force for the bend'],
+prec:['Press chuno (kam se kam)','प्रेस चुनें (कम से कम)','Pick a press (at least)'],
+pl1:['Ek baar me ek hi bend banta hai, isliye sab bend ka force jodna nahi padta. Sabse zyada force wala bend gina hai.','एक बार में एक ही बेंड बनता है, इसलिए सब बेंड का फोर्स जोड़ना नहीं पड़ता। सबसे ज़्यादा फोर्स वाला बेंड गिना है।','Only one bend is made at a time, so the forces are not added. The largest bend is counted.'],
+pl2:['Press ka bed (lambai) kam se kam ','प्रेस का बेड (लंबाई) कम से कम ','Press bed length of at least '],
+pl3:['V-die: ','V-डाई: ','V-die: '],
+pl4:['Punch ka tip radius lagbhag: ','पंच का टिप रेडियस लगभग: ','Punch tip radius about: '],
+pl5:['Maine 20% safety jodi hai aur agli standard press size li hai.','मैंने 20% सेफ्टी जोड़ी है और अगली स्टैंडर्ड प्रेस साइज़ ली है।','I added a 20% safety margin and picked the next standard press size.'],
+pnote:['Ye air bending ke liye andaaza hai. Bottoming ya coining me force 3 se 5 guna lagta hai. Machine ki capacity chart se bhi milao.','यह एयर बेंडिंग के लिए अंदाज़ा है। बॉटमिंग या कॉइनिंग में फोर्स 3 से 5 गुना लगता है। मशीन के कैपेसिटी चार्ट से भी मिलाएँ।','This is an estimate for air bending. Bottoming or coining needs 3 to 5 times more force. Also check the machine capacity chart.'],
+hsteps:['Aapko kya karna hai (step by step)','आपको क्या करना है (स्टेप बाय स्टेप)','What to do (step by step)'],
+sp1:['Sheet kaato: lambai {flat} mm, chaudai {len} mm, motai {T} mm ({mat}).','शीट काटें: लंबाई {flat} mm, चौड़ाई {len} mm, मोटाई {T} mm ({mat})।','Cut the sheet: length {flat} mm, width {len} mm, thickness {T} mm ({mat}).'],
+sp2:['Ek kinare (edge 1) se naapke bend line mark karo: {pos} mm.','एक किनारे (edge 1) से नापकर बेंड लाइन मार्क करें: {pos} mm।','Measure from one edge (edge 1) and mark the bend lines at: {pos} mm.'],
+sp3:['Press brake me {V} mm ki V-die lagao. Har line ko punch ke neeche rakho aur {ang} bend karo ({n} bend).','प्रेस ब्रेक में {V} mm की V-डाई लगाएँ। हर लाइन को पंच के नीचे रखें और {ang} बेंड करें ({n} बेंड)।','Fit a {V} mm V-die on the press brake. Put each line under the punch and bend {ang} ({n} bends).'],
+sp4:['Press kam se kam {rec} ton ki lo (zarurat lagbhag {need} ton).','प्रेस कम से कम {rec} टन की लें (ज़रूरत लगभग {need} टन)।','Use a press of at least {rec} ton (the need is about {need} ton).'],
+sp5:['Pehle ek trial piece mod ke naap lo. Size thodi alag aaye to Advanced me K-factor badal do.','पहले एक ट्रायल पीस मोड़कर नाप लें। साइज़ थोड़ी अलग आए तो एडवांस्ड में K-फैक्टर बदल दें।','Bend one trial piece first and measure it. If the size is a little off, change the K-factor in Advanced.'],
+
 hshape:['2. Shape chuno, bend ginti aur angle','2. शेप चुनें, बेंड की गिनती और एंगल','2. Choose shape, number of bends and angles'],
 lnb:['Kitne bend hain?','कितने बेंड हैं?','How many bends?'],
 hnb:['1 se 10 tak. Shape button se bhi set hota hai.','1 से 10 तक। शेप बटन से भी सेट होता है।','1 to 10. A shape button also sets it.'],
@@ -183,8 +229,8 @@ sub:['Free Quality Tool','मुफ़्त क्वालिटी टूल'
 home:['← Home','← होम','← Home'],
 phsub:['Sheet metal bend allowance and cut length','शीट मेटल बेंड अलाउंस और कट लेंथ','Sheet metal bend allowance and cut length'],
 h1:['Sheet Metal Bending Calculator','शीट मेटल बेंडिंग कैलकुलेटर','Sheet Metal Bending Calculator'],
-lead:['Flat cut piece ko L, Z ya U shape me bend karna hai? Thickness aur bahar ki dimension daalo. Cut length, bend allowance, bend deduction, marking aur press brake ki jaankari turant milegi. Har thickness ke liye neeche table bhi hai.','फ्लैट कट पीस को L, Z या U शेप में मोड़ना है? थिकनेस और बाहर की डाइमेंशन डालें। कट लेंथ, बेंड अलाउंस, बेंड डिडक्शन, मार्किंग और प्रेस ब्रेक की जानकारी तुरंत मिलेगी। हर थिकनेस की टेबल नीचे है।','Need to bend a flat cut piece into an L, Z or U shape? Enter thickness and outside dimensions to get the cut length, bend allowance, bend deduction, marking and press brake data. A table for every thickness is below.'],
-h2in:['1. Apna data daalo','1. अपना डेटा डालें','1. Enter your data'],
+lead:['Pehli baar use kar rahe ho? Koi baat nahi. 3 step me material, thickness aur size daalo. Cut length, marking, V-die aur kitne ton ki press chahiye, sab apne aap milega.','पहली बार इस्तेमाल कर रहे हैं? कोई बात नहीं। 3 स्टेप में मटेरियल, थिकनेस और साइज़ डालें। कट लेंथ, मार्किंग, V-डाई और कितने टन की प्रेस चाहिए, सब अपने आप मिलेगा।','First time using this? No problem. Enter material, thickness and sizes in 3 steps. You get the cut length, marking, V-die and the press tonnage automatically.'],
+h2in:['Apna part batao','अपना पार्ट बताएँ','Describe your part'],
 lmat:['Material','मटेरियल','Material'],
 lth:['Thickness T (mm)','थिकनेस T (mm)','Thickness T (mm)'],
 lrr:['Inside radius R (mm)','इनसाइड रेडियस R (mm)','Inside radius R (mm)'],
@@ -195,9 +241,9 @@ hang:['Kitna mudna hai. Seedha L = 90.','कितना मोड़ना ह�
 llen:['Bend ki lambai / width (mm)','बेंड की लंबाई / चौड़ाई (mm)','Bend length / width (mm)'],
 hlen:['Press force nikalne ke liye','प्रेस फोर्स निकालने के लिए','Used for the press force'],
 rflat:['Cut length (flat piece)','कट लेंथ (फ्लैट पीस)','Cut length (flat piece)'],
-hdraw:['2. Shape aur flat piece','2. शेप और फ्लैट पीस','2. Shape and flat piece'],
+hdraw:['Shape aur flat piece','शेप और फ्लैट पीस','Shape and flat piece'],
 edge1:['Edge 1','किनारा 1','Edge 1'],edge2:['Edge 2','किनारा 2','Edge 2'],
-hmark:['3. Marking (edge 1 se)','3. मार्किंग (किनारा 1 से)','3. Marking (from edge 1)'],
+hmark:['Marking (edge 1 se)','मार्किंग (किनारा 1 से)','Marking (from edge 1)'],
 nmark:['Bend line = bend ka beech ka hissa. Press brake me isi line ko punch ke neeche rakho.','बेंड लाइन = बेंड का बीच का हिस्सा। प्रेस ब्रेक में इसी लाइन को पंच के नीचे रखें।','Bend line = the middle of the bend. Place this line under the punch on the press brake.'],
 bprint:['🖨️ Print / PDF','🖨️ प्रिंट / PDF','🖨️ Print / PDF'],
 bcopy:['📋 Result copy karo','📋 रिज़ल्ट कॉपी करें','📋 Copy result'],
@@ -317,6 +363,14 @@ function render(){
  $('hR').textContent='R/T = '+f2(ST.R/ST.T)+' · min ≈ '+f1(mt.mr*ST.T)+' mm';
  $('aR').classList.toggle('is',ST.rAuto);$('aK').classList.toggle('is',ST.kAuto);
  if(ST.rev)$('s'+o.unk).value=f2(o.found);
+ var STD=[20,30,40,50,63,80,100,125,160,200,250,320,400],BED=[1250,2000,2500,3200,4000,6000],need=o.F*ST.len/1000/9.81,rec=STD[STD.length-1];
+ for(var q=0;q<STD.length;q++)if(STD[q]>=need*1.2){rec=STD[q];break}
+ var bed=BED[BED.length-1];for(q=0;q<BED.length;q++)if(BED[q]>=ST.len){bed=BED[q];break}
+ $('pNeed').textContent=f1(need)+' '+t('ton');$('pRec').textContent=rec+' '+t('ton');
+ $('pList').innerHTML='<li>'+t('pl1')+'</li><li>'+t('pl2')+bed+' mm</li><li>'+t('pl3')+o.V+' mm · '+t('pl4')+f1(ST.R)+' mm</li><li>'+t('pl5')+'</li>';
+ var angs=o.b.map(function(x){return x.ang+'°'}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' / ');
+ function fillS(s){return s.replace('{flat}',f2(o.flat)).replace('{len}',ST.len).replace('{T}',ST.T).replace('{mat}',MATS[ST.mat].n[LG]).replace('{pos}',o.pos.map(f2).join(', ')).replace('{V}',o.V).replace('{ang}',angs).replace('{n}',o.n).replace('{rec}',rec).replace('{need}',f1(need))}
+ $('steps').innerHTML=['sp1','sp2','sp3','sp4','sp5'].map(function(k){return '<li>'+fillS(t(k))+'</li>'}).join('');
  table();try{localStorage.setItem('ppiBend2',JSON.stringify(ST))}catch(e){}}
 function table(){
  var m=ST.mat,h='<tr><th>'+t('c')+' mm</th><th>V-die</th><th>Min flange</th><th>R</th><th>K</th><th>BA 90°</th><th>BD 90°</th><th>'+t('ton')+'/m</th></tr>';
