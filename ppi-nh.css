@@ -103,3 +103,13 @@ html.nh #p10>.c2.nla-today h2,html.nh #p10>.c2.nla-today h3,html.nh #p10>.c2.nla
 html.nh #p10>.c2.nla-today p{font-size:14px;line-height:1.5;margin:4px 0}
 html.nh #p10>.c2.nla-today>*:first-child{border:0;background:none;padding:0;font:700 12px Inter,sans-serif;color:#b86a00;text-transform:uppercase;letter-spacing:.06em}
 html.nh #p10>.c2:not(.nla-today) p{font-size:14px;color:var(--mut);margin:0}
+/* ---- All other tabs: unified nh polish ---- */
+html.nh .pnl,html.nh [id^=p]{--nhr:14px}
+html.nh #p2,html.nh #p16,html.nh #p1,html.nh #p7,html.nh #p12,html.nh #p4,html.nh #p9,html.nh #p6,html.nh #p8,html.nh #p18,html.nh #p19{max-width:1160px;margin-left:auto;margin-right:auto}
+html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) :is(.c2,.tc,.qtl-card,.ptc){border:1px solid var(--ln);border-radius:14px;box-shadow:none}
+html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) :is(h2,h3,.sec){font-family:Inter,'Noto Sans Devanagari',sans-serif;letter-spacing:-.01em;color:var(--ink)}
+html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) :is(input,select,textarea){border:1px solid var(--ln);border-radius:12px;font-family:Inter,'Noto Sans Devanagari',sans-serif;box-shadow:none}
+html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) :is(input,select,textarea):focus{outline:2px solid #2f8a1f;outline-offset:1px}
+html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) :is(button,.btn,.b){font-family:Inter,'Noto Sans Devanagari',sans-serif;border-radius:12px}
+html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) .sec{font-size:20px;margin:22px 0 10px}
+@media(max-width:480px){html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) .sec{font-size:18px}}
