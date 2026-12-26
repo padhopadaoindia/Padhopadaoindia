@@ -21,7 +21,7 @@
 <meta property="og:url" content="https://www.padhopadaoindia.com/">
 <meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.padhopadaoindia.com/#org","name":"Padhopadao India","alternateName":["PadhoPadao India","Padho Padao India","PadhopadaoIndia","Quality Gyan"],"url":"https://www.padhopadaoindia.com/","logo":{"@type":"ImageObject","url":"https://www.padhopadaoindia.com/logo.png","width":360,"height":360},"email":"Padhopadaoindia@gmail.com","founder":{"@type":"Person","name":"Ajay Yadav","jobTitle":"Founder, Padhopadao India","url":"https://www.padhopadaoindia.com/"},"sameAs":["https://www.youtube.com/@padhopadaoindia","https://www.instagram.com/padhopadaoindia/"]},{"@type":"WebSite","@id":"https://www.padhopadaoindia.com/#website","name":"Padhopadao India","alternateName":["PadhoPadao India","Padho Padao India","PadhopadaoIndia","Quality Gyan"],"url":"https://www.padhopadaoindia.com/","publisher":{"@id":"https://www.padhopadaoindia.com/#org"}}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Sora:wght@600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Sora:wght@600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Sora:wght@600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Sora:wght@600;700;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"></noscript>
 <style>
 :root{--bg:#edf2f7;--panel:#ffffff;--line:#d3deea;--ink:#0f1b2d;--mute:#54677d;--green:#2f8a1f;--amber:#b86a00;--blue:#0b78b0;--red:#cf2f35;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -645,8 +645,8 @@ var TLK=['','','','definition','uses','steps','advantages','limitations','interv
 function TLX(t,k){if(S.l===2)return t[k];var i=TL.indexOf(t),x=TRX.tl&&TRX.tl[i];var y=x&&x[S.l===0?'hg':'hi'];return y&&y[TLK[k]]?y[TLK[k]]:t[k]}
 
 </script>
-<script src="ppi-nldb.js?v=1"></script><script src="ppi-pv.js?v=1"></script>
-<script src="ppi-sig.js?v=1"></script><script>
+<script src="ppi-nldb.js?v=1"></script>
+<script>
 var FREE=6,LC=['hi-Latn','hi','en'];
 var U={
 today:['Aaj ka term','आज का टर्म','Term of the day'],
@@ -900,7 +900,7 @@ var LZQ=[];function lzSrc(fn){var i=LZQ.push(fn)-1;return 'data:image/gif;base64
 function scan(r){if(!r.querySelectorAll)return;r.querySelectorAll('img[data-lz]').forEach(function(im){if(im.dataset.lzo)return;im.dataset.lzo=1;if(io)io.observe(im);else{var f=LZQ[im.getAttribute('data-lz')];if(f)im.src=f().url}})}
 function go(){scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
-var SIGI=new Image();try{SIGI.src=PPI_SIG}catch(e){}
+var SIGI=new Image();window.addEventListener('load',function(){setTimeout(function(){ppiLoad('ppi-sig.js?v=1',function(){try{SIGI.src=PPI_SIG}catch(e){}})},1200)});
 function certGrade(p){return p>=90?'Distinction':p>=75?'Merit':'Pass'}
 var CU={};
 function dlHref(href,name){var a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}
@@ -1170,7 +1170,8 @@ try{var r=await fetch(COURSE_FILE);if(!r.ok)throw 0;G.buf=await r.arrayBuffer();
 G.busy=false;rCourse()}
 async function gDec(p){var i=p-G.fr-1,c=new Uint8Array(G.buf,GO[i],GL[i]),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:c.slice(0,12)},G.key,c.slice(12));G.u[p]=URL.createObjectURL(new Blob([pt],{type:'image/webp'}))}
 function gv(){var el=document.getElementById('gv');if(!el)return;var p=G.p,h='';
-if(p<=G.fr)h='<img alt="GD&T '+u('pg')+' '+p+'" src="'+PV[p-1]+'">';
+if(p<=G.fr&&typeof PV==='undefined'){h='<div class="lk"><p>⏳ Loading…</p></div>';if(!window.__pvl){window.__pvl=1;ppiLoad('ppi-pv.js?v=1',function(){gv()})}}
+else if(p<=G.fr)h='<img alt="GD&T '+u('pg')+' '+p+'" src="'+PV[p-1]+'">';
 else if(G.key&&G.buf){if(G.u[p])h='<img alt="GD&T '+u('pg')+' '+p+'" src="'+G.u[p]+'">';else{h='<div class="lk"><p>'+u('gl')+'</p></div>';gDec(p).then(function(){if(G.p===p)gv()})}}
 else h='<div class="lk"><h3>🔒 '+u('pg')+' '+p+'</h3><p style="margin:0">'+u('glk')+'</p><button class="btn" type="button" data-g="buy">'+u('gb')+'</button></div>';
 el.innerHTML=h;var pn=document.getElementById('gpn');if(pn){pn.textContent=p+' / '+G.tot;document.getElementById('gpi').value=p;pn.className='gpl '+(p<=G.fr?'f':'p')}
