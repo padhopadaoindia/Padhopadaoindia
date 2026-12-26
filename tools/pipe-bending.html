@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipe Bending Calculator</title>
+<meta name="description" content="Free pipe and tube bending calculator: cut length, centreline radius, tangent length, springback angle, mandrel need, wall thinning, bending torque, weight and CNC bender data for any pipe size. Hinglish, Hindi, English. Padhopadao India.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/tools/pipe-bending.html">
+<link rel="icon" href="../favicon-48x48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<!-- © 2026 Padhopadao India (Quality Gyan). Founder: Ajay Yadav. All rights reserved. -->
+<style>
+:root{--bg:#f5f8f2;--card:#fff;--ink:#0c1829;--mute:#5b6779;--line:#dfe5da;--green:#2f8a1f;--green-d:#1d6b12;--gold:#f4b500;--gold-d:#b86a00;--red:#cf2f35;--navy:#0f1b2d;--soft:#eef5ea;--in:#fffdf3;--fh:"Baloo 2","Mukta",system-ui,sans-serif;--fb:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb)}
+.w{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.top{background:var(--navy);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+.top img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.top b{font:800 18px var(--fh);display:block;line-height:1.1}.top small{color:#c9d3e0;font-size:12.5px}
+.top a{margin-left:10px;color:var(--gold);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.lg{margin-left:auto;display:flex;gap:4px}.lg button{border:1px solid #3a4a62;background:none;color:#dfe7f2;font:700 13px var(--fb);padding:0 11px;min-height:34px;border-radius:999px;cursor:pointer}
+.lg button.on{background:var(--gold);color:#0c1829;border-color:var(--gold)}
+.ph{display:none}.pf{display:none}
+h1{font:800 clamp(24px,5vw,34px)/1.1 var(--fh);margin:22px 0 6px;text-wrap:balance}
+h1:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--green))}
+h2{font:800 19px var(--fh);margin:0 0 8px}
+.lead{margin:8px 0 14px;color:var(--mute);max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.shapes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.shapes button{flex:1 1 90px;min-height:46px;border:2px solid var(--line);background:#fff;border-radius:12px;font:800 16px var(--fh);color:var(--ink);cursor:pointer}
+.shapes button.on{border-color:var(--green);background:var(--soft);color:var(--green-d)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label.f{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);min-width:0}
+.f input,.f select{width:100%;min-width:0;font:600 16px var(--fb);color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;margin-top:4px}
+.f .row{display:flex;gap:6px;align-items:flex-end}.f .row input{margin-top:4px}
+.auto{min-height:44px;margin-top:4px;border:1px solid var(--green);background:var(--soft);color:var(--green-d);font:700 12.5px var(--fb);border-radius:10px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.auto.is{background:var(--green);color:#fff}
+.bl{display:grid;gap:8px;margin-top:10px}.bl .br{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.bl .br b{font:800 15px var(--fh);align-self:center}.rev{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.chk{font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer}.chk input{width:20px;height:20px}.f input:disabled{background:#e7f4e1;color:var(--green-d)}
+.ex{display:inline-block;background:#fff4d6;border:1px solid #efc95a;color:#7a4a00;font:700 12.5px var(--fb);border-radius:999px;padding:3px 12px;margin-bottom:8px}.st{font:800 16px var(--fh);margin:14px 0 8px;color:var(--green-d)}.adv{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}.adv summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}.pbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.pbig div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.pbig small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.pbig b{font:800 clamp(26px,7vw,38px)/1.1 var(--fh);color:var(--green-d);font-variant-numeric:tabular-nums}ol.how{padding-left:22px}ol.how li{margin:6px 0}
+.hint{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.chips button{min-height:36px;min-width:46px;border:1px solid var(--line);background:#fff;border-radius:999px;font:700 13.5px var(--fb);cursor:pointer;padding:0 12px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:0 0 16px}
+.res .big small{display:block;color:#c9d3e0;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.res .big b{font:800 clamp(34px,9vw,52px)/1.05 var(--fh);color:var(--gold);font-variant-numeric:tabular-nums}
+.res .big b i{font:600 18px var(--fb);font-style:normal;color:#fff;margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.tiles div{background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px}
+.tiles small{display:block;font-size:11.5px;color:#c9d3e0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tiles b{font:800 20px var(--fh);font-variant-numeric:tabular-nums}
+.fm{margin:12px 0 0;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px;font-weight:600;overflow-x:auto;white-space:nowrap}
+.strip{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.strip div{display:flex;align-items:center;justify-content:center;font:700 12px var(--fb);overflow:hidden;white-space:nowrap;min-width:0}
+.strip .fl{background:var(--soft);color:var(--green-d)}.strip .bd{background:var(--gold);color:#0c1829}
+.strip+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.mk{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mk td,.mk th{padding:7px 8px;border-top:1px solid var(--line);text-align:left}
+.mk td:last-child,.mk th:last-child{text-align:right;font-weight:800}
+.warn{background:#fff4d6;border:1px solid #efc95a;border-left:5px solid var(--gold-d);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.warn.bad{background:#fde8e9;border-color:#e9a1a4;border-left-color:var(--red)}
+.ok{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tb{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+.tb th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:right;padding:8px;background:var(--soft)}
+.tb td{padding:7px 8px;border-top:1px solid var(--line);text-align:right}
+.tb th:first-child,.tb td:first-child{text-align:left;font-weight:800}
+.tb tr{cursor:pointer}.tb tr:hover td{background:#fffbea}.tb tr.on td{background:#e7f4e1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.acts button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 16px;font:700 14.5px var(--fb);cursor:pointer}
+.acts button.p{background:var(--green);color:#fff;border-color:var(--green)}
+ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
+.note{color:var(--mute);font-size:13.5px}
+.foot{margin-top:20px;text-align:center;font-size:12.5px;color:var(--mute)}
+@media(max-width:520px){.top>div:nth-child(2){display:none}.top{gap:8px}.top a{font-size:13px}.lg button{padding:0 9px;font-size:12.5px}}
+@media print{
+ .adv,.ex{display:none!important}
+ @page{size:A4;margin:12mm}
+ body{background:#fff;color:#000;font-size:12px}.top,.acts,.noprint,.chips,.auto,.shapes button:not(.on),.lg,.foot{display:none!important}
+ .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #f4b500;padding-bottom:6px;margin-bottom:8px}.ph img{width:56px;height:56px}.ph b{font:800 18px var(--fh);display:block}
+ .pf{display:block;margin-top:12px;border-top:2px solid #f4b500;padding-top:5px;font-size:10.5px;text-align:center}
+ .w{max-width:none;padding:0}.card,.res{break-inside:avoid;border-color:#bbb}
+ .res{background:#fff;color:#000;border:1px solid #999}.res .big b{color:#b86a00}.res .big small,.tiles small{color:#444}.tiles div,.fm{background:#f3f3f3}
+ .strip .bd,.strip .fl,.tb th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .f input,.f select{border:0;background:none;padding:0;min-height:0;-webkit-appearance:none;appearance:none}
+}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India</b><small data-k="sub"></small></div><div class="lg" role="group" aria-label="Language"><button type="button" data-lg="0">Hinglish</button><button type="button" data-lg="1">हिन्दी</button><button type="button" data-lg="2">English</button></div><a href="../" data-k="home"></a></div>
+<div class="ph"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India · Pipe Bending Calculator</b><span data-k="phsub"></span></div></div>
+
+<h1 data-k="h1"></h1>
+<p class="lead" data-k="lead"></p>
+
+<section class="card">
+<div class="ex"><span data-k="exb"></span></div>
+<h2 data-k="h2in"></h2>
+<p class="st" data-k="st1"></p>
+<div class="g">
+ <label class="f" for="mat"><span data-k="lmat"></span><select id="mat"></select></label>
+ <label class="f" for="od"><span data-k="lod"></span><input id="od" type="number" inputmode="decimal" step="0.1" min="3"><span class="hint" data-k="hod"></span></label>
+ <label class="f" for="wt"><span data-k="lwt"></span><input id="wt" type="number" inputmode="decimal" step="0.05" min="0.3"><span class="hint" data-k="hwt"></span></label>
+</div>
+<p class="note" style="margin:10px 0 2px" data-k="csz"></p>
+<div class="chips noprint" id="sizes" aria-label="Pipe size"></div>
+<p class="st" data-k="st2"></p>
+<div class="shapes noprint" id="shapes" role="group"></div>
+<p class="st" data-k="st3"></p>
+<div id="segs" class="g"></div>
+<p class="note" data-k="hseg"></p>
+<details class="adv noprint">
+<summary data-k="adv"></summary>
+<p class="note" data-k="advn"></p>
+<div class="g">
+ <label class="f" for="rr"><span data-k="lrr"></span><span class="row"><input id="rr" type="number" inputmode="decimal" step="1" min="1"><button class="auto" id="aR" type="button">Auto</button></span><span class="hint" id="hR"></span></label>
+ <label class="f" for="mode"><span data-k="lmode"></span><select id="mode"></select></label>
+ <label class="f" for="nb"><span data-k="lnb"></span><span class="row"><button class="auto" id="nbm" type="button" aria-label="-">−</button><input id="nb" type="number" inputmode="numeric" step="1" min="1" max="10"><button class="auto" id="nbp" type="button" aria-label="+">+</button></span><span class="hint" data-k="hnb"></span></label>
+</div>
+<div class="chips" id="rchips" aria-label="Radius"></div>
+<div id="bends" class="bl"></div>
+<div class="rev">
+ <label class="chk"><input type="checkbox" id="rev"> <span data-k="lrev"></span></label>
+ <div id="revbox" hidden>
+  <div class="g">
+   <label class="f" for="flatIn"><span data-k="lflat"></span><input id="flatIn" type="number" inputmode="decimal" step="0.1" min="0"></label>
+   <label class="f" for="unk"><span data-k="lunk"></span><select id="unk"></select></label>
+  </div>
+  <p class="note" data-k="hrev"></p>
+ </div>
+</div>
+</details>
+</section>
+
+<section class="res" aria-live="polite">
+ <div class="big"><small data-k="rflat"></small><b><span id="oFlat">0</span><i>mm</i></b></div>
+ <div class="tiles" id="tiles"></div>
+ <div class="fm" id="fm"></div>
+</section>
+<div id="warns"></div>
+
+<section class="card">
+ <h2 data-k="hmand"></h2>
+ <div id="mand"></div>
+</section>
+
+<section class="card">
+ <h2 data-k="hsteps"></h2>
+ <ol class="how" id="steps"></ol>
+</section>
+
+<section class="card">
+ <h2 data-k="hdraw"></h2>
+ <div id="svg"></div>
+ <div class="strip" id="strip"></div><div class="sl"><span data-k="edge1"></span><span data-k="edge2"></span></div>
+ <h2 style="margin-top:16px" data-k="hmark"></h2>
+ <div class="tw"><table class="tb" id="mk" style="min-width:420px"></table></div>
+ <p class="note" data-k="nmark"></p>
+ <h2 style="margin-top:16px" data-k="hcnc"></h2>
+ <div class="tw"><table class="tb" id="cnc" style="min-width:420px"></table></div>
+ <p class="note" id="ncnc" data-k="ncnc"></p>
+</section>
+
+<div class="acts noprint">
+ <button class="p" id="bPrint" type="button" data-k="bprint"></button>
+ <button id="bCopy" type="button" data-k="bcopy"></button>
+</div>
+
+<section class="card">
+ <h2 data-k="htab"></h2>
+ <p class="note" id="tabnote"></p>
+ <div class="tw"><table class="tb" id="tbl" style="min-width:720px"></table></div>
+</section>
+
+<section class="card">
+ <h2 data-k="hhow"></h2>
+ <ul class="how" id="how"></ul>
+ <p class="note" data-k="disc"></p>
+</section>
+<div class="pf" data-k="pf"></div>
+<div class="foot">© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="../" style="color:inherit">www.padhopadaoindia.com</a></div>
+</div>
+<script>
+(function(){
+var LG=0;try{var qg=JSON.parse(localStorage.getItem('qg')||'{}');LG=qg.l===1||qg.l===2?qg.l:0}catch(e){}
+function $(i){return document.getElementById(i)}
+var K={
+sub:['Free Quality Tool','मुफ़्त क्वालिटी टूल','Free Quality Tool'],
+home:['← Home','← होम','← Home'],
+phsub:['Pipe and tube bending: cut length and machine data','पाइप और ट्यूब बेंडिंग: कट लेंथ और मशीन डेटा','Pipe and tube bending: cut length and machine data'],
+h1:['Pipe Bending Calculator','पाइप बेंडिंग कैलकुलेटर','Pipe Bending Calculator'],
+lead:['Pipe ya tube ko mod ke shape banana hai? Pehli baar bhi chalega. Material, pipe ka size aur drawing ki length daalo. Cut length, marking, springback, mandrel chahiye ya nahi, kitna torque lagega, sab apne aap milega.','पाइप या ट्यूब को मोड़कर शेप बनाना है? पहली बार भी चलेगा। मटेरियल, पाइप का साइज़ और ड्रॉइंग की लेंथ डालें। कट लेंथ, मार्किंग, स्प्रिंगबैक, मैंड्रल चाहिए या नहीं, कितना टॉर्क लगेगा, सब अपने आप मिलेगा।','Need to bend a pipe or tube into a shape? Works for first-time users too. Enter the material, pipe size and the drawing lengths. You get the cut length, marking, springback, whether a mandrel is needed, the torque and more, all automatically.'],
+exb:['Ye example hai. Apna material, pipe size aur length daalo, result badal jayega.','यह उदाहरण है। अपना मटेरियल, पाइप साइज़ और लेंथ डालें, रिज़ल्ट बदल जाएगा।','This is an example. Enter your material, pipe size and lengths and the result changes.'],
+h2in:['Apna pipe batao','अपना पाइप बताएँ','Describe your pipe'],
+st1:['Step 1 · Material aur pipe size','स्टेप 1 · मटेरियल और पाइप साइज़','Step 1 · Material and pipe size'],
+st2:['Step 2 · Shape chuno','स्टेप 2 · शेप चुनें','Step 2 · Pick the shape'],
+st3:['Step 3 · Length daalo (drawing se)','स्टेप 3 · लेंथ डालें (ड्रॉइंग से)','Step 3 · Enter the lengths (from the drawing)'],
+lmat:['Material','मटेरियल','Material'],
+lod:['Bahar ka diameter OD (mm)','बाहर का डायमीटर OD (mm)','Outside diameter OD (mm)'],
+lwt:['Deewar ki motai t (mm)','दीवार की मोटाई t (mm)','Wall thickness t (mm)'],
+hod:['Pipe ke bahar ka naap.','पाइप के बाहर का नाप।','The outer size of the pipe.'],
+hwt:['Pipe ki deewar kitni mooti hai.','पाइप की दीवार कितनी मोटी है।','How thick the pipe wall is.'],
+csz:['Seedha size chuno (NB = pipe ka naam, OD bahar ka naap):','सीधा साइज़ चुनें (NB = पाइप का नाम, OD बाहर का नाप):','Tap a size (NB = pipe name, OD = outside size):'],
+hseg:['Drawing me jo length likhi ho wahi daalo. Jaise pipe ke beech ke center-line ke kone (do seedhi lines jahan milti hain) tak naapi hui. Radius apne aap lag jata hai.','ड्रॉइंग में जो लेंथ लिखी हो वही डालें। जैसे पाइप की सेंटर-लाइन के कोने (दो सीधी लाइनें जहाँ मिलती हैं) तक नापी हुई। रेडियस अपने आप लग जाता है।','Enter the lengths as written on the drawing, measured to the corner where the two centre-lines meet. The radius is set automatically.'],
+adv:['⚙️ Advanced (zarurat ho tabhi)','⚙️ एडवांस्ड (ज़रूरत हो तभी)','⚙️ Advanced (only if you need it)'],
+advn:['Shuru karne waale ko yahan kuch nahi badalna. Bend radius, bend ki ginti, alag angle, length kaise naapi hai, ya cut length se length nikalna yahan hai.','शुरू करने वाले को यहाँ कुछ नहीं बदलना। बेंड रेडियस, बेंड की गिनती, अलग एंगल, लेंथ कैसे नापी है, या कट लेंथ से लेंथ निकालना यहाँ है।','Beginners do not need to change anything here. Bend radius, number of bends, different angles, how lengths are measured and finding a length from the cut length are here.'],
+lrr:['Bend radius CLR (mm)','बेंड रेडियस CLR (mm)','Bend radius CLR (mm)'],
+lmode:['Length kaise naapi hai','लेंथ कैसे नापी है','How lengths are measured'],
+mI:['Kone tak (center-line ke kone se)','कोने तक (सेंटर-लाइन के कोने से)','To the corner (centre-line intersection)'],
+mT:['Seedhi length (bend shuru hone tak)','सीधी लेंथ (बेंड शुरू होने तक)','Straight length (up to where the bend starts)'],
+lnb:['Kitne bend hain?','कितने बेंड हैं?','How many bends?'],
+hnb:['1 se 10 tak. Shape button se bhi set hota hai.','1 से 10 तक। शेप बटन से भी सेट होता है।','1 to 10. A shape button also sets it.'],
+pL:['L 90°','L 90°','L 90°'],pU:['U (2 bend)','U (2 बेंड)','U (2 bends)'],pZ:['Z (2 bend)','Z (2 बेंड)','Z (2 bends)'],pO:['Offset 45°','ऑफसेट 45°','Offset 45°'],pX:['Custom','कस्टम','Custom'],
+bnd:['Bend','बेंड','Bend'],angl:['Angle (°)','एंगल (°)','Angle (°)'],dirl:['Kis taraf','किस तरफ़','Direction'],up:['Upar ↰','ऊपर ↰','Up ↰'],dn:['Neeche ↱','नीचे ↱','Down ↱'],
+sgE:['Siri (bahar se kone tak)','सिरा (बाहर से कोने तक)','End (to the corner)'],sgM:['Beech ki length (kone se kone)','बीच की लेंथ (कोने से कोने)','Middle length (corner to corner)'],
+sgET:['Seedha hissa (siri)','सीधा हिस्सा (सिरा)','Straight part (end)'],sgMT:['Seedha hissa (beech ka)','सीधा हिस्सा (बीच का)','Straight part (middle)'],
+lrev:['Mujhe cut length pata hai, ek length nikalni hai','मुझे कट लेंथ पता है, एक लेंथ निकालनी है','I know the cut length and need one length'],
+lflat:['Cut length (mm)','कट लेंथ (mm)','Cut length (mm)'],
+lunk:['Kaunsi length nikalni hai','कौन सी लेंथ निकालनी है','Which length to find'],
+hrev:['Baaki lengths bharo. Jo length chuni hai wo apne aap nikal jayegi.','बाकी लेंथ भरें। जो लेंथ चुनी है वह अपने आप निकल जाएगी।','Fill in the other lengths. The one you picked is calculated for you.'],
+rflat:['Cut length (pipe ki lambai)','कट लेंथ (पाइप की लंबाई)','Cut length (pipe to cut)'],
+rfound:['Nikli hui length','निकली हुई लेंथ','Length found'],
+tarc:['Bend ka arc (1 bend)','बेंड का आर्क (1 बेंड)','Bend arc (1 bend)'],
+ttan:['Tangent length','टैंजेंट लेंथ','Tangent length'],
+tsb:['Machine pe angle (springback ke saath)','मशीन पर एंगल (स्प्रिंगबैक के साथ)','Machine angle (with springback)'],
+tthin:['Bahar ki deewar patli','बाहर की दीवार पतली','Outer wall thinning'],
+ttor:['Bending torque (andaaza)','बेंडिंग टॉर्क (अंदाज़ा)','Bending torque (estimate)'],
+twt:['Pipe ka wazan','पाइप का वज़न','Pipe weight'],
+hmand:['Mandrel chahiye ya nahi?','मैंड्रल चाहिए या नहीं?','Do you need a mandrel?'],
+mv0:['Mandrel ki zarurat nahi','मैंड्रल की ज़रूरत नहीं','No mandrel needed'],
+mv1:['Mandrel chahiye','मैंड्रल चाहिए','A mandrel is needed'],
+mv2:['Mandrel aur wiper die dono chahiye','मैंड्रल और वाइपर डाई दोनों चाहिए','Mandrel and wiper die are both needed'],
+mv3:['Itna tight bend nahi ho sakta','इतना टाइट बेंड नहीं हो सकता','This bend is too tight to make'],
+mr0:['Radius bada hai aur deewar mooti hai, pipe andar se nahi dhasegi.','रेडियस बड़ा है और दीवार मोटी है, पाइप अंदर से नहीं धँसेगी।','The radius is large and the wall is thick, so the pipe will not collapse inside.'],
+mr1:['Radius chhota hai ya deewar patli hai. Andar ek mandrel na ho to pipe ki deewar pichak jayegi ya silvat (wrinkle) aayegi.','रेडियस छोटा है या दीवार पतली है। अंदर मैंड्रल न हो तो पाइप की दीवार पिचक जाएगी या सिलवट (रिंकल) आएगी।','The radius is small or the wall is thin. Without a mandrel inside, the wall will flatten or wrinkle.'],
+mr2:['Bahut chhota radius ya bahut patli deewar. Mandrel ke saath wiper die lagao, warna andar ke taraf silvat aayegi.','बहुत छोटा रेडियस या बहुत पतली दीवार। मैंड्रल के साथ वाइपर डाई लगाएँ, वरना अंदर की तरफ़ सिलवट आएगी।','A very small radius or a very thin wall. Fit a wiper die along with the mandrel, or the inside will wrinkle.'],
+mr3:['Radius pipe ke diameter ke 1.5 guna se chhota hai. Bada radius lo (kam se kam ','रेडियस पाइप के डायमीटर के 1.5 गुना से छोटा है। बड़ा रेडियस लें (कम से कम ','The radius is less than 1.5 times the pipe diameter. Use a bigger radius (at least '],
+rtip:['R/OD = ','R/OD = ','R/OD = '],dtip:[' · OD/t = ',' · OD/t = ',' · OD/t = '],
+hsteps:['Aapko kya karna hai (step by step)','आपको क्या करना है (स्टेप बाय स्टेप)','What to do (step by step)'],
+sp1:['Pipe kaato: lambai {cut} mm ({od} × {t} mm, {mat}). Wazan lagbhag {w} kg.','पाइप काटें: लंबाई {cut} mm ({od} × {t} mm, {mat})। वज़न लगभग {w} kg।','Cut the pipe: length {cut} mm ({od} × {t} mm, {mat}). Weight about {w} kg.'],
+sp2:['Ek siri (end 1) se naapke mark karo. Har bend ka shuru aur ant: {marks} mm.','एक सिरे (end 1) से नापकर मार्क करें। हर बेंड का शुरू और अंत: {marks} mm।','Measure from one end (end 1) and mark the start and end of each bend: {marks} mm.'],
+sp3:['Bender me {r} mm radius ki die lagao. {mand}','बेंडर में {r} mm रेडियस की डाई लगाएँ। {mand}','Fit a die of {r} mm radius on the bender. {mand}'],
+sp4:['Machine pe angle {ang} set karo (springback jodke). Bend ke baad pipe thoda wapas khulta hai.','मशीन पर एंगल {ang} सेट करें (स्प्रिंगबैक जोड़कर)। बेंड के बाद पाइप थोड़ा वापस खुलता है।','Set the machine angle to {ang} (springback included). The pipe opens up a little after bending.'],
+sp5:['Machine ka torque kam se kam {tor} N·m (lagbhag {kg} kgf·m) ho, zyada ho to behtar.','मशीन का टॉर्क कम से कम {tor} N·m (लगभग {kg} kgf·m) हो, ज़्यादा हो तो बेहतर।','The machine torque should be at least {tor} N·m (about {kg} kgf·m), more is better.'],
+sp6:['Pehle ek trial piece mod ke angle aur length naap lo. Phir production karo.','पहले एक ट्रायल पीस मोड़कर एंगल और लेंथ नाप लें। फिर प्रोडक्शन करें।','Bend one trial piece first and check the angle and length. Then start production.'],
+hdraw:['Shape aur seedhe/bend hisse','शेप और सीधे/बेंड हिस्से','Shape and straight/bend parts'],
+edge1:['End 1','सिरा 1','End 1'],edge2:['End 2','सिरा 2','End 2'],
+hmark:['Marking (end 1 se)','मार्किंग (सिरा 1 से)','Marking (from end 1)'],
+mkb:['Bend','बेंड','Bend'],mks:['Shuru (mm)','शुरू (mm)','Start (mm)'],mke:['Ant (mm)','अंत (mm)','End (mm)'],mkm:['Beech (mm)','बीच (mm)','Middle (mm)'],
+nmark:['Beech wali line bend ka center hai. Machine ke zero mark ke saath milao.','बीच वाली लाइन बेंड का सेंटर है। मशीन के ज़ीरो मार्क से मिलाएँ।','The middle line is the centre of the bend. Line it up with the zero mark of the machine.'],
+hcnc:['CNC / bender ke liye data (L-R-A)','CNC / बेंडर के लिए डेटा (L-R-A)','Data for a CNC bender (L-R-A)'],
+cL:['L feed (mm)','L फीड (mm)','L feed (mm)'],cR:['R rotation (°)','R रोटेशन (°)','R rotation (°)'],cA:['A angle (°)','A एंगल (°)','A angle (°)'],
+ncnc:['L = bend se pehle ka seedha hissa, R = pichle bend se pipe ko kitna ghumana hai, A = machine ka angle. Aakhri seedha hissa: ','L = बेंड से पहले का सीधा हिस्सा, R = पिछले बेंड से पाइप को कितना घुमाना है, A = मशीन का एंगल। आखिरी सीधा हिस्सा: ','L = straight part before the bend, R = how much to rotate the pipe after the previous bend, A = machine angle. Last straight part: '],
+bprint:['🖨️ Print / PDF','🖨️ प्रिंट / PDF','🖨️ Print / PDF'],
+bcopy:['📋 Result copy karo','📋 रिज़ल्ट कॉपी करें','📋 Copy result'],
+copied:['Copy ho gaya','कॉपी हो गया','Copied'],
+htab:['Har pipe size ka data (radius 3 × OD)','हर पाइप साइज़ का डेटा (रेडियस 3 × OD)','Data for every pipe size (radius 3 × OD)'],
+tabn:['Material: ','मटेरियल: ','Material: '],
+tabn2:[' · Row dabao to wo size calculator me aa jayega.',' · किसी रो पर दबाएँ, वह साइज़ कैलकुलेटर में आ जाएगा।',' · Tap a row to load that size.'],
+hhow:['Kaise nikalta hai','कैसे निकलता है','How it is calculated'],
+disc:['Ye guide-value hai. Springback, torque aur mandrel ki salah material, pipe ke batch aur machine ke hisaab se badalti hai. Production se pehle ek trial piece zaroor bend karke dekho.','यह गाइड-वैल्यू है। स्प्रिंगबैक, टॉर्क और मैंड्रल की सलाह मटेरियल, पाइप के बैच और मशीन के हिसाब से बदलती है। प्रोडक्शन से पहले एक ट्रायल पीस ज़रूर मोड़कर देखें।','These are guide values. Springback, torque and the mandrel advice change with the material, pipe batch and machine. Always bend a trial piece before production.'],
+pf:['© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com','© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com','© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com'],
+w1:['Length bahut chhoti hai, seedha hissa negative aa raha hai. Bend ke tangent length se badi length rakho.','लेंथ बहुत छोटी है, सीधा हिस्सा नेगेटिव आ रहा है। बेंड की टैंजेंट लेंथ से बड़ी लेंथ रखें।','The length is too small and the straight part is negative. Use a length larger than the bend tangent length.'],
+w2:['Seedha hissa chhota hai. Machine ka clamp ise pakad nahi payega. Kam se kam lagbhag ','सीधा हिस्सा छोटा है। मशीन का क्लैंप इसे पकड़ नहीं पाएगा। कम से कम लगभग ','The straight part is short. The machine clamp cannot hold it. At least about '],
+w3:['Bahar ki deewar 20% se zyada patli hogi. Radius bada lo.','बाहर की दीवार 20% से ज़्यादा पतली होगी। रेडियस बड़ा लें।','The outer wall will thin by more than 20%. Use a bigger radius.'],
+w4:['Bend angle 1 se 180 ke beech rakho.','बेंड एंगल 1 से 180 के बीच रखें।','Keep each bend angle between 1 and 180.'],
+w5:['Nikli hui length negative hai. Cut length bahut chhoti hai ya baaki lengths badi hain.','निकली हुई लेंथ नेगेटिव है। कट लेंथ बहुत छोटी है या बाकी लेंथ बड़ी हैं।','The length found is negative. The cut length is too small or the other lengths are too large.'],
+w6:['Deewar pipe ke radius se zyada mooti nahi ho sakti. Thickness theek karo.','दीवार पाइप के रेडियस से ज़्यादा मोटी नहीं हो सकती। थिकनेस ठीक करें।','The wall cannot be thicker than the pipe radius. Correct the thickness.'],
+ok:['Sab theek hai. Ek trial piece bend karke check kar lo.','सब ठीक है। एक ट्रायल पीस मोड़कर चेक कर लें।','All good. Bend one trial piece and check it.'],
+hows:[
+['Sabse pehle pipe ki center-line socho. Do seedhi lines jahan milti hain wo kona hai. Drawing ki length aksar isi kone tak hoti hai.','सबसे पहले पाइप की सेंटर-लाइन सोचें। दो सीधी लाइनें जहाँ मिलती हैं वह कोना है। ड्रॉइंग की लेंथ अक्सर इसी कोने तक होती है।','First picture the centre-line of the pipe. The corner is where two straight lines meet. Drawing lengths are usually given to this corner.'],
+['Tangent length T = CLR × tan(angle / 2). Ye kone se bend shuru hone tak ki doori hai.','टैंजेंट लेंथ T = CLR × tan(एंगल / 2)। यह कोने से बेंड शुरू होने तक की दूरी है।','Tangent length T = CLR × tan(angle / 2). It is the distance from the corner to where the bend starts.'],
+['Arc length = CLR × angle (radian). Ye bend ke andar pipe ki center-line ki asli lambai hai.','आर्क लेंथ = CLR × एंगल (रेडियन)। यह बेंड के अंदर पाइप की सेंटर-लाइन की असली लंबाई है।','Arc length = CLR × angle (radians). It is the real length of the pipe centre-line inside the bend.'],
+['Cut length = seedhe hisson ka jod + sab arc. Seedha hissa = kone tak ki length − dono taraf ki tangent length.','कट लेंथ = सीधे हिस्सों का जोड़ + सब आर्क। सीधा हिस्सा = कोने तक की लेंथ − दोनों तरफ़ की टैंजेंट लेंथ।','Cut length = sum of the straight parts + all arcs. Straight part = length to the corner − the tangent length on each side.'],
+['Bahar ki deewar patli hoti hai: thinning ≈ OD / (2 × CLR + OD). Andar ki deewar mooti hoti hai aur silvat ka khatra rehta hai.','बाहर की दीवार पतली होती है: थिनिंग ≈ OD / (2 × CLR + OD)। अंदर की दीवार मोटी होती है और सिलवट का ख़तरा रहता है।','The outer wall gets thinner: thinning ≈ OD / (2 × CLR + OD). The inner wall gets thicker and may wrinkle.'],
+['Torque ≈ 1.5 × yield strength × plastic section modulus, jahan Zp = (OD³ − ID³) / 6. 1.5 guna friction aur strain-hardening ke liye hai.','टॉर्क ≈ 1.5 × यील्ड स्ट्रेंथ × प्लास्टिक सेक्शन मॉड्यूलस, जहाँ Zp = (OD³ − ID³) / 6। 1.5 गुना घर्षण और स्ट्रेन-हार्डनिंग के लिए है।','Torque ≈ 1.5 × yield strength × plastic section modulus, where Zp = (OD³ − ID³) / 6. The 1.5 factor covers friction and strain hardening.'],
+['Springback: bend ke baad pipe thoda khulta hai. Isliye machine pe angle thoda zyada set karte ho (overbend).','स्प्रिंगबैक: बेंड के बाद पाइप थोड़ा खुलता है। इसलिए मशीन पर एंगल थोड़ा ज़्यादा सेट करते हैं (ओवरबेंड)।','Springback: after bending the pipe opens up a little, so the machine is set to a slightly larger angle (overbend).']
+]
+};
+var MATS=[
+{n:['Mild steel (MS) pipe','माइल्ड स्टील (MS) पाइप','Mild steel (MS) pipe'],ys:250,rho:7.85,sb:2,nm:3},
+{n:['Stainless steel 304','स्टेनलेस स्टील 304','Stainless steel 304'],ys:250,rho:8.0,sb:4,nm:3.5},
+{n:['Aluminium','एल्युमिनियम','Aluminium'],ys:110,rho:2.70,sb:3,nm:3},
+{n:['GI pipe','GI पाइप','GI pipe'],ys:235,rho:7.85,sb:2,nm:3},
+{n:['Copper','कॉपर','Copper'],ys:70,rho:8.96,sb:1.5,nm:2.5},
+{n:['Brass','ब्रास','Brass'],ys:120,rho:8.5,sb:2,nm:3}
+];
+var SZ=[['NB 15 (½")',21.3,2.6],['NB 20 (¾")',26.9,2.6],['NB 25 (1")',33.7,3.2],['NB 32 (1¼")',42.4,3.2],['NB 40 (1½")',48.3,3.2],['NB 50 (2")',60.3,3.6],['NB 65 (2½")',76.1,3.6],['NB 80 (3")',88.9,4.0],['NB 100 (4")',114.3,4.5],['Tube 12',12,1],['Tube 16',16,1.2],['Tube 19',19,1.2],['Tube 25',25,1.5],['Tube 32',32,1.6],['Tube 38',38,1.6],['Tube 50',50,2]];
+var PRE={L:[[90,1]],U:[[90,1],[90,1]],Z:[[90,1],[90,-1]],O:[[45,1],[45,-1]]};
+var PSEG={L:[300,400],U:[300,400,300],Z:[300,400,300],O:[300,250,300]};
+var ST={pre:'U',mat:0,OD:48.3,t:3.2,R:null,rAuto:true,mode:'I',bends:[[90,1],[90,1]],segs:[300,400,300],rev:false,flatIn:900,unk:2};
+try{var sv=JSON.parse(localStorage.getItem('ppiPipe1')||'null');if(sv&&sv.OD&&sv.bends&&sv.segs&&sv.segs.length===sv.bends.length+1)for(var q in sv)if(q in ST)ST[q]=sv[q]}catch(e){}
+function t(k){var v=K[k];return v?v[LG]:''}
+function f2(x){return (Math.round(x*100)/100).toFixed(2)}
+function f1(x){return (Math.round(x*10)/10).toString()}
+function f0(x){return Math.round(x).toString()}
+function num(v){v=parseFloat(v);return isFinite(v)?v:0}
+function letter(i){return String.fromCharCode(65+i)}
+function autoR(OD){return Math.round(3*OD)}
+function zp(OD,tt){var d=OD-2*tt;return (OD*OD*OD-d*d*d)/6}
+function torque(OD,tt,m){return 1.5*MATS[m].ys*zp(OD,tt)/1000}
+function wpm(OD,tt,m){var d=OD-2*tt;return Math.PI/4*(OD*OD-d*d)*MATS[m].rho/1000}
+function thin(OD,R){return OD/(2*R+OD)*100}
+function mandrel(OD,tt,R,m){var r=R/OD,dt=OD/tt,nm=MATS[m].nm;if(r<1.5)return 3;if(r>=nm&&dt<=30)return 0;if(r<2.5||dt>40)return 2;return 1}
+function calc(){
+ var OD=ST.OD,tt=ST.t,R=ST.R,n=ST.bends.length,o={n:n,OD:OD,t:tt,R:R};
+ o.b=ST.bends.map(function(b){var th=b[0]*Math.PI/180;return{ang:b[0],d:b[1],T:R*Math.tan(th/2),arc:R*th,sb:MATS[ST.mat].sb*Math.max(0.7,Math.min(1.6,R/OD/3))*b[0]/90}});
+ var I=ST.mode==='I',L=ST.segs.slice(),off=function(i){return I?((i>0?o.b[i-1].T:0)+(i<n?o.b[i].T:0)):0};
+ var arcs=o.b.reduce(function(a,x){return a+x.arc},0);o.arcs=arcs;
+ o.rev=ST.rev;o.unk=Math.min(ST.unk,n);
+ if(ST.rev){var oth=0;L.forEach(function(v,i){if(i!==o.unk)oth+=v-off(i)});L[o.unk]=ST.flatIn-arcs-oth+off(o.unk);o.found=L[o.unk];o.cut=ST.flatIn}
+ else{o.cut=L.reduce(function(a,v,i){return a+v-off(i)},0)+arcs}
+ o.L=L;o.s=L.map(function(v,i){return v-off(i)});
+ var cur=0;o.mk=[];o.segsv=[];
+ for(var i=0;i<=n;i++){o.segsv.push(['f',o.s[i]]);cur+=o.s[i];if(i<n){o.mk.push([cur,cur+o.b[i].arc]);o.segsv.push(['b',o.b[i].arc]);cur+=o.b[i].arc}}
+ o.thin=thin(OD,R);o.tor=torque(OD,tt,ST.mat);o.wpm=wpm(OD,tt,ST.mat);o.w=o.wpm*o.cut/1000;o.mv=mandrel(OD,tt,R,ST.mat);
+ return o}
+function svgProfile(o){
+ var pts=[[0,0]],ph=0,i;
+ for(i=0;i<=o.n;i++){var q=pts[pts.length-1],l=Math.max(o.L[i],1);pts.push([q[0]+l*Math.cos(ph),q[1]+l*Math.sin(ph)]);if(i<o.n)ph+=o.b[i].d*o.b[i].ang*Math.PI/180}
+ var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});
+ var W=300,H=170,pad=26,s=Math.min((W-2*pad)/Math.max(x1-x0,1),(H-2*pad)/Math.max(y1-y0,1),3),ox=(W-(x1-x0)*s)/2,oy=(H-(y1-y0)*s)/2;
+ function X(p){return ox+(p[0]-x0)*s}function Y(p){return H-oy-(p[1]-y0)*s}
+ var d='M'+X(pts[0]).toFixed(1)+' '+Y(pts[0]).toFixed(1);
+ for(i=1;i<pts.length-1;i++){var a=pts[i-1],c=pts[i],b=pts[i+1],l1=Math.hypot(c[0]-a[0],c[1]-a[1])||1,l2=Math.hypot(b[0]-c[0],b[1]-c[1])||1,T=Math.min(o.b[i-1].T,l1*0.45,l2*0.45);
+  var p1=[c[0]-(c[0]-a[0])/l1*T,c[1]-(c[1]-a[1])/l1*T],p2=[c[0]+(b[0]-c[0])/l2*T,c[1]+(b[1]-c[1])/l2*T];
+  d+=' L'+X(p1).toFixed(1)+' '+Y(p1).toFixed(1)+' Q'+X(c).toFixed(1)+' '+Y(c).toFixed(1)+' '+X(p2).toFixed(1)+' '+Y(p2).toFixed(1)}
+ var e=pts[pts.length-1];d+=' L'+X(e).toFixed(1)+' '+Y(e).toFixed(1);
+ var lab='';for(i=0;i<=o.n;i++){var a2=pts[i],b2=pts[i+1],mx=(X(a2)+X(b2))/2,my=(Y(a2)+Y(b2))/2,dx=X(b2)-X(a2),dy=Y(b2)-Y(a2),ln=Math.hypot(dx,dy)||1;lab+='<text x="'+(mx+(-dy/ln)*14).toFixed(1)+'" y="'+(my+(dx/ln)*14+4).toFixed(1)+'" text-anchor="middle" style="font:800 13px sans-serif;fill:#b86a00">'+letter(i)+'</text>'}
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="320" role="img" aria-label="pipe"><path d="'+d+'" stroke="#2f8a1f" stroke-width="'+Math.max(4,Math.min(12,ST.OD*s*0.6)).toFixed(1)+'" fill="none" stroke-linecap="butt"/>'+lab+'</svg>'}
+function render(){
+ var o=calc(),mt=MATS[ST.mat],n=o.n;
+ $('oFlat').textContent=f2(o.cut);
+ var b0=o.b[0],sbs=o.b.map(function(x){return f1(x.ang+x.sb)+'°'}).filter(function(v,i,a){return a.indexOf(v)===i}).join(' / ');
+ $('tiles').innerHTML=(o.rev?'<div><small>'+t('rfound')+'</small><b>'+f2(o.found)+' mm</b></div>':'')
+  +'<div><small>'+t('tarc')+'</small><b>'+f2(b0.arc)+' mm</b></div><div><small>'+t('ttan')+'</small><b>'+f2(b0.T)+' mm</b></div><div><small>'+t('tsb')+'</small><b>'+sbs+'</b></div><div><small>'+t('tthin')+'</small><b>'+f1(o.thin)+' %</b></div><div><small>'+t('ttor')+'</small><b>'+f0(o.tor)+' N·m</b></div><div><small>'+t('twt')+'</small><b>'+f2(o.w)+' kg</b></div>';
+ var I=ST.mode==='I';
+ o.fm=I?'= '+o.L.map(f2).join(' + ')+' − '+f2(o.L.reduce(function(a,v,i){return a+v-o.s[i]},0))+' + '+f2(o.arcs)+' = '+f2(o.cut):'= '+o.s.map(f2).join(' + ')+' + '+f2(o.arcs)+' = '+f2(o.cut);
+ $('fm').textContent=o.fm+' mm';
+ var w='';
+ if(ST.t*2>=ST.OD)w+='<div class="warn bad">'+t('w6')+'</div>';
+ if(ST.bends.some(function(b){return !(b[0]>=1&&b[0]<=180)}))w+='<div class="warn bad">'+t('w4')+'</div>';
+ if(o.rev&&o.found<=0)w+='<div class="warn bad">'+t('w5')+'</div>';
+ var mn=2*ST.OD;
+ o.s.forEach(function(sv,i){var end=i===0||i===n;
+  if(sv<0)w+='<div class="warn bad">'+letter(i)+' · '+t('w1')+'</div>';
+  else if(sv<mn)w+='<div class="warn">'+letter(i)+' · '+t('w2')+f0(mn)+' mm</div>'});
+ if(o.thin>20)w+='<div class="warn">'+t('w3')+'</div>';
+ if(!w)w='<div class="ok">'+t('ok')+'</div>';
+ $('warns').innerHTML=w;
+ var rr=f2(ST.R/ST.OD),dt=f1(ST.OD/ST.t);
+ $('mand').innerHTML='<div class="'+(o.mv===0?'ok':o.mv===3?'warn bad':'warn')+'"><b>'+t('mv'+o.mv)+'</b><br>'+(o.mv===3?t('mr3')+f0(1.5*ST.OD)+' mm)':t('mr'+o.mv))+'</div><p class="note">'+t('rtip')+rr+t('dtip')+dt+'</p>';
+ $('svg').innerHTML=svgProfile(o);
+ var tot=o.segsv.reduce(function(a,s){return a+Math.max(s[1],0)},0)||1;
+ $('strip').innerHTML=o.segsv.map(function(s){var v=Math.max(s[1],0);return '<div class="'+(s[0]==='b'?'bd':'fl')+'" style="flex:'+Math.max(v/tot,0.06)+' 1 0" title="'+f2(v)+' mm">'+f1(v)+'</div>'}).join('');
+ var mk='<tr><th>'+t('mkb')+'</th><th>'+t('mks')+'</th><th>'+t('mkm')+'</th><th>'+t('mke')+'</th></tr>';
+ o.mk.forEach(function(p,i){mk+='<tr><td>'+t('bnd')+' '+(i+1)+' ('+o.b[i].ang+'°)</td><td>'+f2(p[0])+'</td><td>'+f2((p[0]+p[1])/2)+'</td><td>'+f2(p[1])+'</td></tr>'});
+ $('mk').innerHTML=mk;
+ var cn='<tr><th>'+t('mkb')+'</th><th>'+t('cL')+'</th><th>'+t('cR')+'</th><th>'+t('cA')+'</th></tr>';
+ o.b.forEach(function(x,i){cn+='<tr><td>'+(i+1)+'</td><td>'+f2(o.s[i])+'</td><td>'+(i===0?0:(x.d===o.b[i-1].d?0:180))+'</td><td>'+f1(x.ang+x.sb)+'</td></tr>'});
+ $('cnc').innerHTML=cn;$('ncnc').textContent=t('ncnc')+f2(o.s[n])+' mm';
+ $('hR').textContent='R/OD = '+f2(ST.R/ST.OD)+' · ≥ 1.5 × OD = '+f0(1.5*ST.OD)+' mm';
+ $('aR').classList.toggle('is',ST.rAuto);
+ if(ST.rev)$('s'+o.unk).value=f2(o.found);
+ var mandTxt=o.mv===0?t('mv0'):t('mv'+o.mv);
+ function fillS(s){return s.replace('{cut}',f2(o.cut)).replace('{od}',ST.OD).replace('{t}',ST.t).replace('{mat}',mt.n[LG]).replace('{w}',f2(o.w)).replace('{marks}',o.mk.map(function(p){return f1(p[0])+'–'+f1(p[1])}).join(', ')).replace('{r}',f0(ST.R)).replace('{mand}',mandTxt+'.').replace('{ang}',sbs).replace('{tor}',f0(o.tor)).replace('{kg}',f0(o.tor/9.81))}
+ $('steps').innerHTML=['sp1','sp2','sp3','sp4','sp5','sp6'].map(function(k){return '<li>'+fillS(t(k))+'</li>'}).join('');
+ table();try{localStorage.setItem('ppiPipe1',JSON.stringify(ST))}catch(e){}}
+function table(){
+ var m=ST.mat,h='<tr><th>'+t('lod').split(' (')[0]+'</th><th>OD × t</th><th>CLR</th><th>T 90°</th><th>Arc 90°</th><th>kg/m</th><th>N·m</th><th>%</th></tr>';
+ SZ.forEach(function(z,i){var R=autoR(z[1]);h+='<tr data-z="'+i+'"'+(z[1]===ST.OD&&z[2]===ST.t?' class="on"':'')+'><td>'+z[0]+'</td><td>'+z[1]+' × '+z[2]+'</td><td>'+R+'</td><td>'+f1(R)+'</td><td>'+f1(R*Math.PI/2)+'</td><td>'+f2(wpm(z[1],z[2],m))+'</td><td>'+f0(torque(z[1],z[2],m))+'</td><td>'+f1(thin(z[1],R))+'</td></tr>'});
+ $('tbl').innerHTML=h;$('tabnote').textContent=t('tabn')+MATS[m].n[LG]+t('tabn2')}
+function buildSegs(){
+ var n=ST.bends.length,h='',i,I=ST.mode==='I';
+ $('bends').innerHTML=ST.bends.map(function(b,i){return '<div class="br"><b>'+t('bnd')+' '+(i+1)+'</b><label class="f" for="ba'+i+'"><span>'+t('angl')+'</span><input id="ba'+i+'" data-ba="'+i+'" type="number" inputmode="decimal" min="1" max="180" value="'+b[0]+'"></label><label class="f" for="bd'+i+'"><span>'+t('dirl')+'</span><select id="bd'+i+'" data-bd="'+i+'"><option value="1"'+(b[1]===1?' selected':'')+'>'+t('up')+'</option><option value="-1"'+(b[1]===-1?' selected':'')+'>'+t('dn')+'</option></select></label></div>'}).join('');
+ for(i=0;i<=n;i++){var end=i===0||i===n;h+='<label class="f" for="s'+i+'"><span>'+letter(i)+' · '+t((end?'sgE':'sgM')+(I?'':'T'))+'</span><input id="s'+i+'" data-sg="'+i+'" type="number" inputmode="decimal" step="0.1" min="0" value="'+ST.segs[i]+'"></label>'}
+ $('segs').innerHTML=h;
+ var u='';for(i=0;i<=n;i++)u+='<option value="'+i+'"'+(i===ST.unk?' selected':'')+'>'+letter(i)+'</option>';$('unk').innerHTML=u;
+ $('nb').value=n;$('rev').checked=ST.rev;$('revbox').hidden=!ST.rev;$('flatIn').value=ST.flatIn;
+ for(i=0;i<=n;i++)$('s'+i).disabled=ST.rev&&i===ST.unk}
+function labels(){
+ document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t(e.dataset.k)});
+ document.querySelectorAll('[data-lg]').forEach(function(b){b.classList.toggle('on',+b.dataset.lg===LG)});
+ $('shapes').innerHTML=['L','U','Z','O','X'].map(function(s){return '<button type="button" data-s="'+s+'" class="'+(ST.pre===s?'on':'')+'" aria-pressed="'+(ST.pre===s)+'">'+t('p'+s)+'</button>'}).join('');
+ $('mat').innerHTML=MATS.map(function(m,i){return '<option value="'+i+'"'+(i===ST.mat?' selected':'')+'>'+m.n[LG]+'</option>'}).join('');
+ $('mode').innerHTML='<option value="I"'+(ST.mode==='I'?' selected':'')+'>'+t('mI')+'</option><option value="T"'+(ST.mode==='T'?' selected':'')+'>'+t('mT')+'</option>';
+ $('sizes').innerHTML=SZ.map(function(z,i){return '<button type="button" data-z="'+i+'" class="'+(z[1]===ST.OD&&z[2]===ST.t?'on':'')+'">'+z[0]+'</button>'}).join('');
+ $('rchips').innerHTML=[1.5,2,3,4,5].map(function(x){return '<button type="button" data-rx="'+x+'" class="'+(Math.abs(ST.R/ST.OD-x)<0.02?'on':'')+'">'+x+' × OD</button>'}).join('');
+ var how='';K.hows.forEach(function(x){how+='<li>'+x[LG]+'</li>'});$('how').innerHTML=how;buildSegs()}
+function fill(){$('od').value=ST.OD;$('wt').value=ST.t;$('rr').value=ST.R}
+function autos(){if(ST.rAuto)ST.R=autoR(ST.OD)}
+function setSize(OD,tt){ST.OD=OD;ST.t=tt;autos();fill();labels();render()}
+function setN(n){n=Math.max(1,Math.min(10,Math.round(n)||1));var cur=ST.bends.length;
+ while(ST.bends.length<n){ST.bends.push([90,ST.bends[ST.bends.length-1][1]]);ST.segs.splice(ST.segs.length-1,0,300)}
+ while(ST.bends.length>n){ST.bends.pop();ST.segs.splice(ST.segs.length-2,1)}
+ if(n!==cur)ST.pre='X';if(ST.unk>n)ST.unk=n;labels();render()}
+function setPre(s){if(s==='X'){ST.pre='X';labels();return}ST.pre=s;ST.bends=PRE[s].map(function(b){return b.slice()});ST.segs=PSEG[s].slice();if(ST.unk>ST.bends.length)ST.unk=ST.bends.length;labels();render()}
+if(ST.R==null){ST.rAuto=true;autos()}
+document.addEventListener('input',function(e){var x=e.target,v=num(x.value);
+ if(x.id==='od'){if(v>=3){ST.OD=v;autos();$('rr').value=ST.R;labels();render()}return}
+ if(x.id==='wt'){if(v>0){ST.t=v;labels();render()}return}
+ if(x.id==='rr'){if(v>0){ST.R=v;ST.rAuto=false;render()}return}
+ else if(x.id==='flatIn')ST.flatIn=v;
+ else if(x.id==='nb'){if(x.value!==''&&v>=1)setN(v);return}
+ else if(x.dataset.ba!=null){ST.bends[+x.dataset.ba][0]=v;ST.pre='X'}
+ else if(x.dataset.sg!=null)ST.segs[+x.dataset.sg]=v;
+ else return;render()});
+document.addEventListener('change',function(e){var x=e.target;
+ if(x.id==='mat'){ST.mat=+x.value;labels();render()}
+ else if(x.id==='mode'){ST.mode=x.value;buildSegs();render()}
+ else if(x.id==='unk'){ST.unk=+x.value;buildSegs();render()}
+ else if(x.id==='rev'){ST.rev=x.checked;buildSegs();render()}
+ else if(x.dataset.bd!=null){ST.bends[+x.dataset.bd][1]=+x.value;ST.pre='X';labels();render()}});
+document.addEventListener('click',function(e){var b=e.target.closest('button,tr[data-z]');if(!b)return;
+ if(b.dataset.lg!=null){LG=+b.dataset.lg;try{var q=JSON.parse(localStorage.getItem('qg')||'{}');q.l=LG;localStorage.setItem('qg',JSON.stringify(q))}catch(x){}labels();render();return}
+ if(b.dataset.s){setPre(b.dataset.s);return}
+ if(b.dataset.z!=null){var z=SZ[+b.dataset.z];setSize(z[1],z[2]);if(b.tagName==='TR')window.scrollTo({top:0,behavior:'smooth'});return}
+ if(b.dataset.rx){ST.R=Math.round(+b.dataset.rx*ST.OD);ST.rAuto=false;fill();labels();render();return}
+ if(b.id==='nbm'){setN(ST.bends.length-1);return}if(b.id==='nbp'){setN(ST.bends.length+1);return}
+ if(b.id==='aR'){ST.rAuto=true;autos();fill();labels();render();return}
+ if(b.id==='bPrint'){try{window.print()}catch(x){}return}
+ if(b.id==='bCopy'){var o=calc(),s='Padhopadao India · Pipe Bending Calculator\n'+MATS[ST.mat].n[2]+' · OD '+ST.OD+' x '+ST.t+' · CLR '+ST.R+' · '+o.n+' bends\nCut length = '+f2(o.cut)+' mm\nBend marks from end 1: '+o.mk.map(function(p){return f1(p[0])+'-'+f1(p[1])}).join(', ')+' mm\nTorque ~ '+f0(o.tor)+' N.m';
+  try{navigator.clipboard.writeText(s).then(function(){b.textContent='✅ '+t('copied')},function(){b.textContent='✗'})}catch(x){}setTimeout(labels,1600)}});
+fill();labels();render();
+})();
+</script>
+</body>
+</html>
