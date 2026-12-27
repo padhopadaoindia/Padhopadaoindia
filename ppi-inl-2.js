@@ -255,7 +255,7 @@ var LZQ=[];function lzSrc(fn){var i=LZQ.push(fn)-1;return 'data:image/gif;base64
 function scan(r){if(!r.querySelectorAll)return;r.querySelectorAll('img[data-lz]').forEach(function(im){if(im.dataset.lzo)return;im.dataset.lzo=1;if(io)io.observe(im);else{var f=LZQ[im.getAttribute('data-lz')];if(f)im.src=f().url}})}
 function go(){scan(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(scan)})}).observe(document.documentElement,{childList:true,subtree:true})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
-var SIGI=new Image();window.addEventListener('load',function(){setTimeout(function(){ppiLoad('ppi-sig.js?v=1',function(){try{SIGI.src=PPI_SIG}catch(e){}})},1200)});
+var SIGI=new Image();window.addEventListener('load',function(){setTimeout(function(){ppiLoad('ppi-sig.js?v=2',function(){try{SIGI.src=PPI_SIG}catch(e){}})},1200)});
 function certGrade(p){return p>=90?'Distinction':p>=75?'Merit':'Pass'}
 var CU={};
 function dlHref(href,name){var a=document.createElement('a');a.href=href;a.download=name;document.body.appendChild(a);a.click();a.remove()}
