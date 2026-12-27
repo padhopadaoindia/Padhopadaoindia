@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Material Finder</title>
-<meta name="description" content="Free material finder and decoder with 130+ materials: type Fe410C, EN8, SS304, 6061-T6 or 8.8 from a drawing and see what it is, strength, weldability, uses, equivalents, compare materials, weight calculator. Hinglish, Hindi, English. Padhopadao India.">
+<meta name="description" content="Free material finder and decoder with 130+ materials: type Fe410C, EN8, SS304, 6061-T6 or 8.8 from a drawing and see what it is, strength, weldability, uses, equivalents, compare materials, hardness converter (HV HRC HB), weight calculator. Hinglish, Hindi, English. Padhopadao India.">
 <link rel="canonical" href="https://www.padhopadaoindia.com/tools/material-finder.html">
 <link rel="icon" href="../favicon-48x48.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
@@ -117,6 +117,7 @@ table.dec td:first-child{font:800 14px var(--fh);color:#b86a00;white-space:nowra
 .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.cg button{display:grid;gap:2px;text-align:left;min-height:64px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:600 14px var(--fb);cursor:pointer}.cg button:hover{border-color:var(--green);background:#f4faf1}.cg small{color:var(--mute)}
 .back{border:0;background:none;color:var(--green-d);font:800 14px var(--fb);cursor:pointer;padding:6px 0;min-height:40px}
 @media print{.gl div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.tb tr.hit td{background:#fff4d1;font-weight:800}
 </style>
 </head>
 <body>
@@ -172,9 +173,12 @@ table.dec td:first-child{font:800 14px var(--fh);color:#b86a00;white-space:nowra
   <label class="f" for="u3"><span>kgf/mm²</span><input id="u3" type="number" inputmode="decimal" step="any"></label></div>
   <p class="note" data-k="nunit"></p></div>
  <div class="card"><h2 data-k="thard"></h2><p class="note" data-k="nhard"></p>
-  <div class="tw"><table class="tb" id="hardt" style="min-width:420px"></table></div>
-  <div class="g" style="margin-top:12px"><label class="f" for="hb"><span data-k="lhb"></span><input id="hb" type="number" inputmode="decimal" step="1" value="200"></label></div>
-  <p class="ok" id="hbo"></p></div>
+  <div class="g"><label class="f" for="hs"><span data-k="lhs"></span><select id="hs"><option value="hv">HV (Vickers)</option><option value="hrc">HRC (Rockwell C)</option><option value="hb">HB / HBW (Brinell)</option><option value="hrb">HRB (Rockwell B)</option></select></label>
+  <label class="f" for="hb"><span data-k="lhv"></span><input id="hb" type="number" inputmode="decimal" step="any" value="350"></label></div>
+  <div id="hmsg"></div>
+  <div class="tiles" id="htiles" style="margin-top:10px"></div>
+  <h3 data-k="hfull" style="margin:16px 0 6px;font:800 15px var(--fh);color:var(--green-d)"></h3>
+  <div class="tw" style="max-height:420px;overflow-y:auto"><table class="tb" id="hardt" style="min-width:0"></table></div></div>
 </section>
 
 <section id="p-all" class="pn" hidden>
@@ -584,7 +588,7 @@ sh_plate:['Plate / sheet','प्लेट / शीट','Plate / sheet'],sh_roun
 dL:['Lambai L (mm)','लंबाई L (mm)','Length L (mm)'],dW:['Chaudai W (mm)','चौड़ाई W (mm)','Width W (mm)'],dT:['Motai T (mm)','मोटाई T (mm)','Thickness T (mm)'],dD:['Diameter D (mm)','डायमीटर D (mm)','Diameter D (mm)'],dA:['Side A (mm)','साइड A (mm)','Side A (mm)'],dAF:['Across flats AF (mm)','एक्रॉस फ्लैट्स AF (mm)','Across flats AF (mm)'],dOD:['Bahar ka OD (mm)','बाहर का OD (mm)','Outside diameter OD (mm)'],dWT:['Deewar t (mm)','दीवार t (mm)','Wall t (mm)'],
 wkg1:['Ek piece','एक पीस','One piece'],wden:['Density','डेंसिटी','Density'],wpm:['Per metre','प्रति मीटर','Per metre'],
 tunit:['Strength unit converter','स्ट्रेंथ यूनिट कन्वर्टर','Strength unit converter'],nunit:['1 ksi = 6.895 MPa. 1 kgf/mm² = 9.807 MPa. Purani drawing me kgf/mm² milta hai.','1 ksi = 6.895 MPa। 1 kgf/mm² = 9.807 MPa। पुरानी ड्रॉइंग में kgf/mm² मिलता है।','1 ksi = 6.895 MPa. 1 kgf/mm² = 9.807 MPa. Older drawings use kgf/mm².'],
-thard:['Hardness conversion (steel, lagbhag)','हार्डनेस कन्वर्ज़न (स्टील, लगभग)','Hardness conversion (steel, approximate)'],nhard:['HRC, HV aur HB ka andaaza (ASTM E140 jaisi tables ke aadhar par). Sirf steel ke liye.','HRC, HV और HB का अंदाज़ा (ASTM E140 जैसी टेबल के आधार पर)। सिर्फ स्टील के लिए।','Approximate HRC, HV and HB values (based on tables like ASTM E140). For steel only.'],
+thard:['Hardness conversion (steel, lagbhag)','हार्डनेस कन्वर्ज़न (स्टील, लगभग)','Hardness conversion (steel, approximate)'],nhard:['Koi bhi ek value daalo (HV, HRC, HB ya HRB), baaki sab apne aap nikal aayengi. ASTM E140 jaisi tables ke aadhar par lagbhag value (± kuch ank). Sirf carbon aur low alloy steel ke liye; stainless, aluminium, copper me alag hoti hai. Exact ke liye hardness tester se naapo.','कोई भी एक वैल्यू डालें (HV, HRC, HB या HRB), बाकी सब अपने आप निकल आएँगी। ASTM E140 जैसी टेबल के आधार पर लगभग वैल्यू (± कुछ अंक)। सिर्फ कार्बन और लो अलॉय स्टील के लिए; स्टेनलेस, एल्युमिनियम, कॉपर में अलग होती है। सटीक के लिए हार्डनेस टेस्टर से नापें।','Enter any one value (HV, HRC, HB or HRB) and the rest are worked out. Approximate values based on tables like ASTM E140 (± a few points). For carbon and low alloy steel only; stainless, aluminium and copper differ. Measure with a hardness tester for exact values.'],
 lhb:['Brinell hardness HB daalo','ब्रिनेल हार्डनेस HB डालें','Enter Brinell hardness HB'],
 hbres:['Lagbhag tensile strength (UTS) ≈ 3.45 × HB = ','लगभग टेन्साइल स्ट्रेंथ (UTS) ≈ 3.45 × HB = ','Approximate tensile strength (UTS) ≈ 3.45 × HB = '],hbnote:[' MPa (carbon aur low alloy steel ke liye thumb rule)',' MPa (कार्बन और लो अलॉय स्टील के लिए मोटा नियम)',' MPa (rule of thumb for carbon and low-alloy steel)'],
 call:['Sab','सब','All'],
@@ -597,6 +601,10 @@ var WORD={st:['—','Low','Medium','Good','High','Very high'],wd:['—','Not sui
 var WORDH={st:['—','Kam','Medium','Achhi','Zyada','Bahut zyada'],wd:['—','Nahi hota','Mushkil (preheat)','Theek','Achhi','Bahut achhi'],mc:['—','Bahut hard','Hard','Average','Achhi','Bahut achhi'],cr:['—','Zang lagta','Thodi','Medium','Achhi','Bahut achhi'],lw:['—','Bhaari','Bhaari','Medium','Halka','Bahut halka'],co:['—','Mehnga','Mehnga','Medium','Sasta','Bahut sasta']};
 var WORDI={st:['—','कम','मीडियम','अच्छी','ज़्यादा','बहुत ज़्यादा'],wd:['—','नहीं होता','मुश्किल (प्रीहीट)','ठीक','अच्छी','बहुत अच्छी'],mc:['—','बहुत हार्ड','हार्ड','एवरेज','अच्छी','बहुत अच्छी'],cr:['—','जंग लगता','थोड़ी','मीडियम','अच्छी','बहुत अच्छी'],lw:['—','भारी','भारी','मीडियम','हल्का','बहुत हल्का'],co:['—','महँगा','महँगा','मीडियम','सस्ता','बहुत सस्ता']};
 
+K.lhs=['Kaunsa value aapke paas hai?','आपके पास कौन सी वैल्यू है?','Which value do you have?'];K.lhv=['Value daalo','वैल्यू डालें','Enter the value'];K.hfull=['Poori conversion table (steel)','पूरी कन्वर्ज़न टेबल (स्टील)','Full conversion table (steel)'];K.hut=['Tensile strength ≈','टेन्साइल स्ट्रेंथ ≈','Tensile strength ≈'];
+K.hbad=['Sahi value daalo (0 se zyada).','सही वैल्यू डालें (0 से ज़्यादा)।','Enter a valid value (above 0).'];K.hrng=['Table ki range se bahar. Steel ke liye range:','टेबल की रेंज से बाहर। स्टील के लिए रेंज:','Outside the table range. Range for steel:'];
+K.hsoft=['Ye bahut naram material hai (jaise lead, tin, naram aluminium). Isme HRC/HRB nahi banta aur HB lagbhag HV ke barabar hota hai. Steel ki table HRC 20 (HV 238) se shuru hoti hai.','यह बहुत नरम मटेरियल है (जैसे लेड, टिन, नरम एल्युमिनियम)। इसमें HRC/HRB नहीं बनता और HB लगभग HV के बराबर होता है। स्टील की टेबल HRC 20 (HV 238) से शुरू होती है।','This is a very soft material (like lead, tin, soft aluminium). HRC/HRB do not apply and HB is about equal to HV. The steel table starts at HRC 20 (HV 238).'];
+K.hmid=['Ye HRC 20 se neeche ka naram steel hai. Yahan HRB scale use hota hai aur HB lagbhag HV ke barabar hai.','यह HRC 20 से नीचे का नरम स्टील है। यहाँ HRB स्केल इस्तेमाल होता है और HB लगभग HV के बराबर है।','This is soft steel below HRC 20. The HRB scale applies here and HB is about equal to HV.'];
 K.sgl=['Ek nazar me','एक नज़र में','At a glance'];K.sdet=['Aur details','और डिटेल','More details'];
 K.dE=['Stiffness (Elastic modulus)','कड़ापन (इलास्टिक मॉड्यूलस)','Stiffness (elastic modulus)'];K.dmp=['Pighalne ka temperature','पिघलने का तापमान','Melting point'];K.dk=['Garmi ka conduction','गर्मी का कंडक्शन','Thermal conductivity'];K.dcte=['Garmi se failna','गर्मी से फैलना','Thermal expansion'];K.dmag=['Magnetic?','मैग्नेटिक?','Magnetic?'];K.dtmax=['Max kaam ka temperature','मैक्स काम का तापमान','Max working temperature'];
 K.yes=['Haan','हाँ','Yes'];K.no=['Nahi','नहीं','No'];
@@ -766,15 +774,46 @@ function wtCalc(){var m=byId($('wm').value),s=$('ws').value,v={};SHP[s].forEach(
  var pm=area*1000*m.rho/1e6;
  $('wTiles').innerHTML='<div><small>'+t('wkg1')+'</small><b>'+one.toFixed(3)+' kg</b></div><div><small>'+t('wden')+'</small><b>'+m.rho+' g/cm³</b></div>'+(s==='plate'?'':'<div><small>'+t('wpm')+'</small><b>'+pm.toFixed(3)+' kg/m</b></div>')}
 /* ---------- tables ---------- */
-var HRD=[[20,238,226],[25,266,253],[30,302,286],[35,345,327],[40,392,371],[45,446,421],[50,513,481],[55,595,560],[60,697,null],[65,832,null]];
+var HT_=[[68,940,null],[67,900,null],[66,865,null],[65,832,null],[64,800,722],[63,772,705],[62,746,688],[61,720,670],[60,697,654],[59,674,634],[58,653,615],[57,633,595],[56,613,577],[55,595,560],[54,577,543],[53,560,525],[52,544,512],[51,528,496],[50,513,481],[49,498,469],[48,484,455],[47,471,443],[46,458,432],[45,446,421],[44,434,409],[43,423,400],[42,412,390],[41,402,381],[40,392,371],[39,382,362],[38,372,353],[37,363,344],[36,354,336],[35,345,327],[34,336,319],[33,327,311],[32,318,301],[31,310,294],[30,302,286],[29,294,279],[28,286,271],[27,279,264],[26,272,258],[25,266,253],[24,260,247],[23,254,243],[22,248,237],[21,243,231],[20,238,226]];
+var SF_=[[100,240],[95,210],[90,185],[85,165],[80,150],[75,137],[70,128],[65,119],[60,111]];
+function ip(pts,x){/* pts [[x,y]] any order; linear interpolation; null if outside */
+ var p=pts.slice().sort(function(a,b){return a[0]-b[0]});if(x<p[0][0]||x>p[p.length-1][0])return null;
+ for(var i=0;i<p.length-1;i++){if(x>=p[i][0]&&x<=p[i+1][0]){var f=(x-p[i][0])/((p[i+1][0]-p[i][0])||1);return p[i][1]+f*(p[i+1][1]-p[i][1])}}return null}
+function hconv(sc,v){var o={hv:null,hb:null,hrc:null,hrb:null,msg:'',uts:null};
+ if(!(v>0)){o.msg='bad';return o}
+ var hv=null;
+ if(sc==='hv')hv=v;
+ else if(sc==='hrc'){hv=ip(HT_.map(function(r){return[r[0],r[1]]}),v);if(hv==null){o.msg='hrc';return o}}
+ else if(sc==='hb'){if(v>=226){hv=ip(HT_.filter(function(r){return r[2]}).map(function(r){return[r[2],r[1]]}),v);if(hv==null){o.msg='hb';return o}}else hv=v}
+ else if(sc==='hrb'){hv=ip(SF_.map(function(r){return[r[0],r[1]]}),v);if(hv==null){o.msg='hrb';return o}}
+ if(hv>940){o.msg='hv';return o}
+ o.hv=hv;
+ if(hv>=238){o.hrc=ip(HT_.map(function(r){return[r[1],r[0]]}),hv);o.hb=hv<=800?ip(HT_.filter(function(r){return r[2]}).map(function(r){return[r[1],r[2]]}),hv):null}else o.hb=hv;
+ if(hv>=111&&hv<=240)o.hrb=ip(SF_.map(function(r){return[r[1],r[0]]}),hv);
+ if(hv<100)o.msg='soft';
+ var hb=o.hb||(hv>=238?hv*0.95:hv);
+ if(hv>=100&&hv<=900)o.uts=3.45*hb;
+ return o}
+function hfmt(x,d){return x==null?'—':(+x).toFixed(d||0)}
+function hCalc(){var sc=$('hs').value,v=+$('hb').value,o=hconv(sc,v),m='';
+ if(o.msg==='bad')m='<p class="warn">'+t('hbad')+'</p>';else if(o.msg==='hrc')m='<p class="warn">'+t('hrng')+' HRC 20–68.</p>';else if(o.msg==='hb')m='<p class="warn">'+t('hrng')+' HB 226–739.</p>';else if(o.msg==='hrb')m='<p class="warn">'+t('hrng')+' HRB 60–100.</p>';else if(o.msg==='hv')m='<p class="warn">'+t('hrng')+' HV ≤ 940.</p>';else if(o.msg==='soft')m='<p class="warn">'+t('hsoft')+'</p>';
+ else if(o.hv<238&&o.hv>=100)m='<p class="ok">'+t('hmid')+'</p>';
+ $('hmsg').innerHTML=m;
+ if(o.hv==null){$('htiles').innerHTML='';hrows(null);return}
+ var tl=[['HV',hfmt(o.hv)],['HB (HBW)',o.hb!=null?hfmt(o.hb):'—'],['HRC',o.hrc!=null?hfmt(o.hrc,1):'—'],['HRB',o.hrb!=null?hfmt(o.hrb,1):'—']];
+ var h=tl.map(function(x){return '<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('');
+ if(o.uts)h+='<div><small>'+t('hut')+'</small><b>'+Math.round(o.uts)+' <i>MPa</i></b><small>'+Math.round(o.uts/6.895)+' ksi · '+Math.round(o.uts/9.807)+' kgf/mm²</small></div>';
+ $('htiles').innerHTML=h;hrows(o.hv)}
+function hrows(hv){var rows=HT_.map(function(r){return{hv:r[1],h:'<td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+nm(r[2])+'</td><td>—</td><td>'+(r[2]?Math.round(r[2]*3.45):Math.round(r[1]*3.3))+'</td>'}});
+ SF_.forEach(function(r){rows.push({hv:r[1],h:'<td>—</td><td>'+r[1]+'</td><td>≈ '+r[1]+'</td><td>'+r[0]+'</td><td>≈ '+Math.round(r[1]*3.3)+'</td>'})});
+ var best=-1,bd=1e9;if(hv!=null)rows.forEach(function(r,i){var d=Math.abs(r.hv-hv);if(d<bd){bd=d;best=i}});
+ $('hardt').innerHTML='<tr><th>HRC</th><th>HV</th><th>HB</th><th>HRB</th><th>UTS ≈ MPa</th></tr>'+rows.map(function(r,i){return '<tr'+(i===best&&bd<30?' class="hit"':'')+'>'+r.h+'</tr>'}).join('')}
+function hardInit(){$('hs').onchange=function(){hCalc()};$('hb').oninput=hCalc;hCalc()}
 function unitInit(){var a=$('u1'),b=$('u2'),c=$('u3');
  function f(x){return isFinite(x)?String(Math.round(x*100)/100):''}
  a.oninput=function(){var v=+a.value;b.value=f(v/6.895);c.value=f(v/9.807)};
  b.oninput=function(){var v=+b.value*6.895;a.value=f(v);c.value=f(v/9.807)};
  c.oninput=function(){var v=+c.value*9.807;a.value=f(v);b.value=f(v/6.895)};a.oninput()}
-function hardInit(){$('hardt').innerHTML='<tr><th>HRC</th><th>HV</th><th>HB</th><th>UTS ≈ MPa</th></tr>'+HRD.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+nm(r[2])+'</td><td>'+(r[2]?Math.round(r[2]*3.45):'≈ '+Math.round(r[1]*3.3))+'</td></tr>'}).join('');
- $('hb').oninput=hbCalc;hbCalc()}
-function hbCalc(){var v=+$('hb').value;$('hbo').textContent=v>0?t('hbres')+Math.round(v*3.45)+t('hbnote'):''}
 /* ---------- browse ---------- */
 var CF='all';
 function browse(){var cats=['all'].concat(Object.keys(CAT));
