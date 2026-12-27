@@ -184,10 +184,9 @@ function addCustomQuestion(){
  ["adminQuestion","adminA","adminB","adminC","adminD","adminExplanation"].forEach(x=>$(x).value="");
 }
 function printCertificate(){
- const w=window.open("","_blank");
- if(!w){alert("Please allow pop-ups to print your certificate.");return;}
- const name=state.profile||"Student / Engineer", mod=currentModule?currentModule.en:"Engineering Master"; const certId="EM-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
- w.document.write(`<!doctype html><html><head><title>Engineering Master Certificate</title><style>body{font-family:Georgia,serif;background:#f3f5f8;padding:25px}.sheet{background:white;color:#14233b;max-width:850px;margin:20px auto;padding:55px;border:12px double #b68a35;text-align:center}h1{font-size:38px;color:#173c70}.name{font-size:30px;font-weight:bold;border-bottom:1px solid #888;display:inline-block;padding:10px 35px}.muted{color:#475569}</style></head><body><div class="sheet"><img src="${EM_LOGO}" alt="Padhopadao India logo" style="height:74px"><p class="muted">PADHOPADAO INDIA PRESENTS</p><h1>ENGINEERING MASTER</h1><h2>CERTIFICATE OF ACHIEVEMENT</h2><p>This certificate is presented to</p><div class="name">${escapeHtml(name)}</div><p>for completing the ${escapeHtml(mod)} challenge</p><h2>Score: ${score}/10 | XP earned: +${lastXP}</h2><p class="muted">Date: ${new Date().toLocaleDateString()} • Certificate ID: ${certId}</p><p class="muted">Learning achievement only; not an accredited professional qualification.</p><p class="muted" style="font-size:12px">© 2026 Padhopadao India. All Rights Reserved. Engineering Master™ · Founded by Ajay Yadav · www.padhopadaoindia.com</p></div><script>window.onload=()=>window.print()<\/script></body></html>`);
+ let _h="";const w={document:{write:function(s){_h+=s},close:function(){emShowCert(_h)}}};
+ const demo=window.EM_DEMO===true;const name=demo?"Your Name":(state.profile||"Student / Engineer"), mod=demo?"Sample Module":(currentModule?currentModule.en:"Engineering Master"); const certId="EM-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();
+ w.document.write(`<!doctype html><html><head><title>Engineering Master Certificate</title><style>body{font-family:Georgia,serif;background:#f3f5f8;padding:25px}.sheet{background:white;color:#14233b;max-width:850px;margin:20px auto;padding:55px;border:12px double #b68a35;text-align:center}h1{font-size:38px;color:#173c70}.name{font-size:30px;font-weight:bold;border-bottom:1px solid #888;display:inline-block;padding:10px 35px}.muted{color:#475569}</style></head><body><div class="sheet"><img src="${EM_LOGO}" alt="Padhopadao India logo" style="height:74px"><p class="muted">PADHOPADAO INDIA PRESENTS</p><h1>ENGINEERING MASTER</h1><h2>CERTIFICATE OF ACHIEVEMENT</h2><p>This certificate is presented to</p><div class="name">${escapeHtml(name)}</div><p>for completing the ${escapeHtml(mod)} challenge</p>${demo?"<h2>Score: 10/10 | XP earned: +150</h2><p style=\"color:#b00020;font-weight:bold\">SAMPLE CERTIFICATE – DEMO ONLY</p>":"<h2>Score: "+score+"/10 | XP earned: +"+lastXP+"</h2>"}<p class="muted">Date: ${new Date().toLocaleDateString()} • Certificate ID: ${certId}</p><p class="muted">Learning achievement only; not an accredited professional qualification.</p><p class="muted" style="font-size:12px">© 2026 Padhopadao India. All Rights Reserved. Engineering Master™ · Founded by Ajay Yadav · www.padhopadaoindia.com</p></div></body></html>`);
  w.document.close();
 }
 
@@ -309,6 +308,13 @@ finishQuiz=function(){
  state.history=state.history.slice(-30);save();renderLeaderboard();
 };
 renderHome();
+
+function emShowCert(h){var o=document.getElementById('certOv');if(o)o.remove();o=document.createElement('div');o.id='certOv';o.setAttribute('role','dialog');o.setAttribute('aria-label','Certificate');o.style.cssText='position:fixed;inset:0;z-index:200;background:#000c;display:flex;flex-direction:column;padding:10px;gap:8px';
+o.innerHTML='<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn primary" id="certPrint">🖨 Print / Save PDF</button><button class="btn" id="certClose">✕ Close</button></div><iframe id="certFrame" title="Certificate" style="flex:1;width:100%;border:0;border-radius:12px;background:#fff"></iframe>';
+document.body.appendChild(o);document.getElementById('certFrame').srcdoc=h;
+document.getElementById('certClose').onclick=function(){o.remove();window.EM_DEMO=false};
+document.getElementById('certPrint').onclick=function(){var f=document.getElementById('certFrame');try{f.contentWindow.focus();f.contentWindow.print()}catch(e){window.print()}};}
+function demoCertificate(){window.EM_DEMO=true;printCertificate()}
 
 /* ===== site integration: bilingual landing + legal anchors ===== */
 function applyLandingLang(){document.querySelectorAll('[data-hi]').forEach(function(e){e.textContent=lang==="en"?e.getAttribute('data-en'):e.getAttribute('data-hi')});var b=$("langNav");if(b)b.textContent=lang==="en"?"हिंदी":"English";document.documentElement.lang=lang==="en"?"en":"hi"}
