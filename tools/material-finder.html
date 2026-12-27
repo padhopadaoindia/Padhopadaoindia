@@ -118,6 +118,8 @@ table.dec td:first-child{font:800 14px var(--fh);color:#b86a00;white-space:nowra
 .back{border:0;background:none;color:var(--green-d);font:800 14px var(--fb);cursor:pointer;padding:6px 0;min-height:40px}
 @media print{.gl div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 .tb tr.hit td{background:#fff4d1;font-weight:800}
+.qo{display:grid;gap:8px}.qo button{min-height:48px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font:700 15px var(--fb);cursor:pointer}.qo button:hover:not(:disabled){border-color:var(--green)}.qo button.good{border-color:#2f8a1f;background:#e7f4e1}.qo button.bad{border-color:#cf2f35;background:#fde9ea}.qo button:disabled{cursor:default}
+@media print{#p-qz{display:none!important}}
 </style>
 </head>
 <body>
@@ -187,6 +189,10 @@ table.dec td:first-child{font:800 14px var(--fh);color:#b86a00;white-space:nowra
 
 <section id="p-gd" class="pn" hidden>
  <div class="card"><h2 data-k="tgd"></h2><div id="guide"></div></div>
+</section>
+
+<section id="p-qz" class="pn" hidden>
+ <div class="card"><h2 data-k="tqzh"></h2><div id="qzbox"></div></div>
 </section>
 
 <div class="acts noprint"><button class="p" id="bPrint" type="button" data-k="bprint"></button></div>
@@ -628,6 +634,8 @@ K.lhs=['Kaunsa value aapke paas hai?','आपके पास कौन सी �
 K.hbad=['Sahi value daalo (0 se zyada).','सही वैल्यू डालें (0 से ज़्यादा)।','Enter a valid value (above 0).'];K.hrng=['Table ki range se bahar. Steel ke liye range:','टेबल की रेंज से बाहर। स्टील के लिए रेंज:','Outside the table range. Range for steel:'];
 K.hsoft=['Ye bahut naram material hai (jaise lead, tin, naram aluminium). Isme HRC/HRB nahi banta aur HB lagbhag HV ke barabar hota hai. Steel ki table HRC 20 (HV 238) se shuru hoti hai.','यह बहुत नरम मटेरियल है (जैसे लेड, टिन, नरम एल्युमिनियम)। इसमें HRC/HRB नहीं बनता और HB लगभग HV के बराबर होता है। स्टील की टेबल HRC 20 (HV 238) से शुरू होती है।','This is a very soft material (like lead, tin, soft aluminium). HRC/HRB do not apply and HB is about equal to HV. The steel table starts at HRC 20 (HV 238).'];
 K.hmid=['Ye HRC 20 se neeche ka naram steel hai. Yahan HRB scale use hota hai aur HB lagbhag HV ke barabar hai.','यह HRC 20 से नीचे का नरम स्टील है। यहाँ HRB स्केल इस्तेमाल होता है और HB लगभग HV के बराबर है।','This is soft steel below HRC 20. The HRB scale applies here and HB is about equal to HV.'];
+K.tqz=['🧠 Quiz','🧠 क्विज़','🧠 Quiz'];K.tqzh=['Chota Quiz: apni material jaankari parkho','छोटा क्विज़: अपनी मटेरियल जानकारी परखें','Short quiz: test your material knowledge'];K.qn=['Sawal','सवाल','Question'];K.qright=['Sahi!','सही!','Correct!'];K.qwrong=['Galat.','गलत।','Not quite.'];K.qnext=['Agla sawal →','अगला सवाल →','Next question →'];K.qfin=['Result dekho','रिज़ल्ट देखें','See result'];K.qscore=['Aapka score','आपका स्कोर','Your score'];K.qagain=['Dobara khelo','दोबारा खेलें','Play again'];
+K.qgood=['Bahut badhiya! Aap material ke bare me achha jaante hain.','बहुत बढ़िया! आप मटेरियल के बारे में अच्छा जानते हैं।','Great! You know your materials well.'];K.qok=['Achha! Thoda aur practice karo, "Drawing kaise padhein" tab dekho.','अच्छा! थोड़ा और अभ्यास करें, "ड्रॉइंग कैसे पढ़ें" टैब देखें।','Good! Practise a little more and read the "Reading drawings" tab.'];K.qlow=['Koi baat nahi. "Drawing kaise padhein" tab padho aur dobara try karo.','कोई बात नहीं। "ड्रॉइंग कैसे पढ़ें" टैब पढ़ें और दोबारा कोशिश करें।','No problem. Read the "Reading drawings" tab and try again.'];
 K.sgl=['Ek nazar me','एक नज़र में','At a glance'];K.sdet=['Aur details','और डिटेल','More details'];
 K.dE=['Stiffness (Elastic modulus)','कड़ापन (इलास्टिक मॉड्यूलस)','Stiffness (elastic modulus)'];K.dmp=['Pighalne ka temperature','पिघलने का तापमान','Melting point'];K.dk=['Garmi ka conduction','गर्मी का कंडक्शन','Thermal conductivity'];K.dcte=['Garmi se failna','गर्मी से फैलना','Thermal expansion'];K.dmag=['Magnetic?','मैग्नेटिक?','Magnetic?'];K.dtmax=['Max kaam ka temperature','मैक्स काम का तापमान','Max working temperature'];
 K.yes=['Haan','हाँ','Yes'];K.no=['Nahi','नहीं','No'];
@@ -883,8 +891,50 @@ var GD=[
  'On an EN 10204 3.1 certificate check: (1) grade and standard match the drawing, (2) heat number matches the stamp on the material, (3) chemical composition is within limits, (4) yield, UTS and elongation are above the minimums, (5) supplier name, date and signature or stamp are present. If anything does not match, reject or hold the material.']
 ];
 function guide(){$('guide').innerHTML=GD.map(function(g,i){return '<details'+(i===0?' open':'')+'><summary>'+g[LG]+'</summary><p>'+g[3+LG]+'</p></details>'}).join('')}
+/* ---------- quiz ---------- */
+var QS={q:[],i:0,s:0,a:null,done:false};
+var QF=[
+['Drawing me Fe410C likha hai. 410 ka matlab?','ड्रॉइंग में Fe410C लिखा है। 410 का मतलब?','A drawing says Fe410C. What does 410 mean?',['Minimum tensile strength 410 MPa','Carbon 0.410%','Hardness 410 HB','Thickness 410 mm'],'Fe ke baad ka number minimum tensile strength (MPa) hota hai. Naye naam E250 me number minimum yield hota hai.','Fe के बाद का नंबर मिनिमम टेन्साइल स्ट्रेंथ (MPa) होता है। नए नाम E250 में नंबर मिनिमम यील्ड होता है।','The number after Fe is the minimum tensile strength in MPa. In the new name E250 the number is minimum yield.',['न्यूनतम टेन्साइल स्ट्रेंथ 410 MPa','कार्बन 0.410%','हार्डनेस 410 HB','मोटाई 410 mm'],['Minimum tensile strength 410 MPa','Carbon 0.410%','Hardness 410 HB','Thickness 410 mm']],
+['IS 2062 E250 me 250 ka matlab?','IS 2062 E250 में 250 का मतलब?','In IS 2062 E250, what does 250 mean?',['Minimum yield strength 250 MPa','Maximum tensile strength 250 MPa','Carbon 0.25%','Density 250'],'E ke baad ka number minimum yield strength (MPa) hai. E250 ≈ purana Fe410.','E के बाद का नंबर मिनिमम यील्ड स्ट्रेंथ (MPa) है। E250 ≈ पुराना Fe410।','The number after E is the minimum yield strength in MPa. E250 ≈ the old Fe410.',['मिनिमम यील्ड स्ट्रेंथ 250 MPa','मैक्सिमम टेन्साइल स्ट्रेंथ 250 MPa','कार्बन 0.25%','डेंसिटी 250'],['Minimum yield strength 250 MPa','Maximum tensile strength 250 MPa','Carbon 0.25%','Density 250']],
+['Bolt class 8.8 ki yield strength kitni hoti hai?','बोल्ट क्लास 8.8 की यील्ड स्ट्रेंथ कितनी होती है?','What is the yield strength of bolt class 8.8?',['640 MPa','800 MPa','88 MPa','880 MPa'],'UTS = 8 × 100 = 800 MPa. Yield = 8 × 8 × 10 = 640 MPa.','UTS = 8 × 100 = 800 MPa। यील्ड = 8 × 8 × 10 = 640 MPa।','UTS = 8 × 100 = 800 MPa. Yield = 8 × 8 × 10 = 640 MPa.',['640 MPa','800 MPa','88 MPa','880 MPa'],['640 MPa','800 MPa','88 MPa','880 MPa']],
+['SS 304L me L ka matlab?','SS 304L में L का मतलब?','In SS 304L, what does L mean?',['Low carbon (better for welding)','Large grain','Light weight','Laser cut'],'L = low carbon (≤0.03%). Weld ke baad intergranular zang ka khatra kam.','L = लो कार्बन (≤0.03%)। वेल्ड के बाद इंटरग्रैनुलर जंग का खतरा कम।','L = low carbon (≤0.03%). Lower risk of intergranular corrosion after welding.',['लो कार्बन (वेल्डिंग के लिए बेहतर)','बड़ा ग्रेन','हल्का वज़न','लेज़र कट'],['Low carbon (better for welding)','Large grain','Light weight','Laser cut']],
+['Aluminium 6061-T6 me T6 ka matlab?','एल्युमिनियम 6061-T6 में T6 का मतलब?','In aluminium 6061-T6, what does T6 mean?',['Solution heat treated and artificially aged','Annealed (softest)','Cold rolled only','Tempered at 6 °C'],'T6 = solution treat + artificial ageing, yaani peak strength. O = annealed, softest.','T6 = सॉल्यूशन ट्रीट + आर्टिफिशियल एजिंग, यानी पीक स्ट्रेंथ। O = एनील्ड, सबसे नरम।','T6 = solution treated and artificially aged, giving peak strength. O = annealed, the softest.',['सॉल्यूशन हीट ट्रीटेड और आर्टिफिशियल एजिंग','एनील्ड (सबसे नरम)','सिर्फ कोल्ड रोल्ड','6 °C पर टेम्पर्ड'],['Solution heat treated and artificially aged','Annealed (softest)','Cold rolled only','Tempered at 6 °C']],
+['42CrMo4 me carbon lagbhag kitna hai?','42CrMo4 में कार्बन लगभग कितना है?','About how much carbon is in 42CrMo4?',['0.42%','4.2%','0.042%','42%'],'EN naam me pehle ank carbon ka 100 guna hote hain: 42 ÷ 100 = 0.42%.','EN नाम में पहले अंक कार्बन का 100 गुना होते हैं: 42 ÷ 100 = 0.42%।','In EN names the first digits are carbon × 100: 42 ÷ 100 = 0.42%.',['0.42%','4.2%','0.042%','42%'],['0.42%','4.2%','0.042%','42%']],
+['FG200 grey cast iron me 200 ka matlab?','FG200 ग्रे कास्ट आयरन में 200 का मतलब?','In FG200 grey cast iron, what does 200 mean?',['Minimum tensile strength 200 MPa','Hardness 200 HRC','Carbon 2.00%','Weight 200 kg'],'FG = flake graphite (grey) iron. Number = minimum tensile strength in MPa.','FG = फ्लेक ग्रेफाइट (ग्रे) आयरन। नंबर = मिनिमम टेन्साइल स्ट्रेंथ MPa में।','FG = flake graphite (grey) iron. The number is minimum tensile strength in MPa.',['मिनिमम टेन्साइल स्ट्रेंथ 200 MPa','हार्डनेस 200 HRC','कार्बन 2.00%','वज़न 200 kg'],['Minimum tensile strength 200 MPa','Hardness 200 HRC','Carbon 2.00%','Weight 200 kg']],
+['X5CrNi18-10 kaunsa stainless steel hai?','X5CrNi18-10 कौन सा स्टेनलेस स्टील है?','Which stainless steel is X5CrNi18-10?',['SS 304','SS 316','SS 410','SS 430'],'18% Cr aur 10% Ni = 304 (1.4301). 316 me molybdenum bhi hota hai.','18% Cr और 10% Ni = 304 (1.4301)। 316 में मोलिब्डेनम भी होता है।','18% Cr and 10% Ni = 304 (1.4301). 316 also has molybdenum.',['SS 304','SS 316','SS 410','SS 430'],['SS 304','SS 316','SS 410','SS 430']],
+['1045 (AISI) ka kaunsa Indian / EN naam hai?','1045 (AISI) का कौन सा भारतीय / EN नाम है?','Which Indian / EN name matches AISI 1045?',['EN8 (C45)','EN24','EN31','SS304'],'1045 = 0.45% carbon plain steel = EN8 / C45 / 45C8.','1045 = 0.45% कार्बन प्लेन स्टील = EN8 / C45 / 45C8।','1045 = 0.45% carbon plain steel = EN8 / C45 / 45C8.',['EN8 (C45)','EN24','EN31','SS304'],['EN8 (C45)','EN24','EN31','SS304']]
+];
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function pick(arr,n){return shuf(arr).slice(0,n)}
+function uniqBy(arr,f,n){var seen={},o=[];shuf(arr).forEach(function(m){var k=f(m);if(!seen[k]&&o.length<n){seen[k]=1;o.push(m)}});return o}
+function genQ(){var mt=DB.filter(function(m){return m.c!=='plastic'}),k=Math.floor(Math.random()*6),a,c;
+ if(k===0){var w=DB.filter(function(m){return m.uts&&m.c!=='plastic'});var m=pick(w,1)[0];var ds=uniqBy(w.filter(function(x){return x.uts!==m.uts}),function(x){return x.uts},3);var opts=[m].concat(ds);return{k:'g',ty:0,m:m,opts:shuf(opts)}}
+ if(k===1){a=uniqBy(mt.filter(function(m){return m.ys}),function(m){return m.ys},4);return{k:'g',ty:1,opts:shuf(a)}}
+ if(k===2){a=uniqBy(DB,function(m){return m.rho},4);return{k:'g',ty:2,opts:shuf(a)}}
+ if(k===3){var hi=pick(mt.filter(function(m){return m.r[1]===5}),1)[0];var lo=pick(mt.filter(function(m){return m.r[1]<=2}),3);return{k:'g',ty:3,opts:shuf([hi].concat(lo))}}
+ if(k===4){var nm0=mt.filter(function(m){return !xd(m).mag}),mg=mt.filter(function(m){return xd(m).mag});return{k:'g',ty:4,opts:shuf(pick(nm0,1).concat(pick(mg,3)))}}
+ var ok=pick(mt.filter(function(m){return m.r[3]>=4}),1)[0],bad=pick(mt.filter(function(m){return m.r[3]<=1}),3);return{k:'g',ty:5,opts:shuf([ok].concat(bad))}}
+function qzStart(){var fx=pick(QF.map(function(q,i){return i}),4).map(function(i){return{k:'f',i:i}}),g=[];for(var i=0;i<6;i++)g.push(genQ());QS={q:shuf(fx.concat(g)),i:0,s:0,a:null,done:false};qzRender()}
+function qzView(q){/* returns {text,opts[],ok,exp} for current language */
+ if(q.k==='f'){var f=QF[q.i];var ord=q.ord||(q.ord=shuf([0,1,2,3]));var oa=LG===1?f[7]:LG===2?f[8]:f[3];return{text:f[LG],opts:ord.map(function(i){return oa[i]}),ok:ord.indexOf(0),exp:f[4+LG]}}
+ var T=[
+ ['Kis material ki tensile strength lagbhag '+(q.m?q.m.uts:'')+' MPa hai? (ya: '+(q.m?q.m.n:'')+' ki tensile strength kitni?)','',''],
+ ];
+ var o=q.opts,txt,opts,ok,exp,f;
+ if(q.ty===0){f=function(x){return x.uts+' MPa'};txt=[q.m.n+' ki tensile strength (UTS) lagbhag kitni hai?',q.m.n+' की टेन्साइल स्ट्रेंथ (UTS) लगभग कितनी है?','Roughly what is the tensile strength (UTS) of '+q.m.n+'?'][LG];opts=o.map(f);ok=o.indexOf(q.m);exp=q.m.n+': UTS '+q.m.uts+' MPa'+(q.m.ty?[' (typical).',' (टिपिकल)।',' (typical).'][LG]:'.')}
+ else if(q.ty===1){var mx=o.reduce(function(a,b){return b.ys>a.ys?b:a});txt=['Inme se kiski yield strength sabse zyada hai?','इनमें से किसकी यील्ड स्ट्रेंथ सबसे ज़्यादा है?','Which of these has the highest yield strength?'][LG];opts=o.map(function(x){return x.n});ok=o.indexOf(mx);exp=o.map(function(x){return x.n+' '+x.ys+' MPa'}).join(' · ')}
+ else if(q.ty===2){var mn=o.reduce(function(a,b){return b.rho<a.rho?b:a});txt=['Inme se kaun sabse halka (kam density) hai?','इनमें से कौन सबसे हल्का (कम डेंसिटी) है?','Which of these is the lightest (lowest density)?'][LG];opts=o.map(function(x){return x.n});ok=o.indexOf(mn);exp=o.map(function(x){return x.n+' '+x.rho+' g/cm³'}).join(' · ')}
+ else if(q.ty===3){var wd=o.filter(function(x){return x.r[1]===5})[0];txt=['Inme se kise weld karna sabse aasan hai?','इनमें से किसे वेल्ड करना सबसे आसान है?','Which of these is the easiest to weld?'][LG];opts=o.map(function(x){return x.n});ok=o.indexOf(wd);exp=wd.n+' '+['weld me aasan hai.','वेल्ड में आसान है।','is easy to weld.'][LG]}
+ else if(q.ty===4){var nmg=o.filter(function(x){return !xd(x).mag})[0];txt=['Inme se kaun magnetic nahi hai (magnet nahi chipakta)?','इनमें से कौन मैग्नेटिक नहीं है (मैग्नेट नहीं चिपकता)?','Which of these is non-magnetic (a magnet will not stick)?'][LG];opts=o.map(function(x){return x.n});ok=o.indexOf(nmg);exp=nmg.n+' '+['magnetic nahi hai.','मैग्नेटिक नहीं है।','is non-magnetic.'][LG]}
+ else{var rs=o.filter(function(x){return x.r[3]>=4})[0];txt=['Inme se kaun zang (rust) ke liye sabse achha hai?','इनमें से कौन जंग (रस्ट) के लिए सबसे अच्छा है?','Which of these resists rust best?'][LG];opts=o.map(function(x){return x.n});ok=o.indexOf(rs);exp=rs.n+' '+['zang rodhi hai.','जंग-रोधी है।','resists corrosion well.'][LG]}
+ return{text:txt,opts:opts,ok:ok,exp:exp}}
+function qzRender(){var box=$('qzbox');if(!box)return;if(!QS.q.length){qzStart();return}
+ if(QS.done){var pc=Math.round(QS.s/QS.q.length*100);box.innerHTML='<div class="res"><div class="big"><small>'+t('qscore')+'</small><b>'+QS.s+' / '+QS.q.length+'</b></div></div><p style="margin:12px 0">'+(pc>=80?t('qgood'):pc>=50?t('qok'):t('qlow'))+'</p><button class="p auto" type="button" data-qr="1">'+t('qagain')+'</button>';return}
+ var q=QS.q[QS.i],v=qzView(q);
+ box.innerHTML='<p class="note">'+t('qn')+' '+(QS.i+1)+' / '+QS.q.length+'</p><h3 style="margin:6px 0 10px;font:800 17px var(--fh)">'+esc(v.text)+'</h3><div class="qo">'+v.opts.map(function(o,i){var c='';if(QS.a!==null){if(i===v.ok)c=' good';else if(i===QS.a)c=' bad'}return '<button type="button" class="'+c.trim()+'" data-qa="'+i+'"'+(QS.a!==null?' disabled':'')+'>'+esc(o)+'</button>'}).join('')+'</div>'+
+ (QS.a!==null?'<div class="'+(QS.a===v.ok?'ok':'warn')+'" style="margin-top:10px"><b>'+(QS.a===v.ok?t('qright'):t('qwrong'))+'</b> '+esc(v.exp)+'</div><button class="p auto" type="button" data-qn="1" style="margin-top:10px">'+(QS.i+1>=QS.q.length?t('qfin'):t('qnext'))+'</button>':'')}
 /* ---------- wiring ---------- */
-var TABS=[['find','tfind'],['cmp','tcmp'],['pick','tpick'],['wt','twt'],['tab','ttab'],['all','tall'],['gd','tgd']];
+var TABS=[['find','tfind'],['cmp','tcmp'],['pick','tpick'],['wt','twt'],['tab','ttab'],['all','tall'],['gd','tgd'],['qz','tqz']];
 function tabs(){$('tabs').innerHTML=TABS.map(function(x){return '<button type="button" role="tab" class="'+(x[0]===TAB?'on':'')+'" data-tab="'+x[0]+'">'+t(x[1])+'</button>'}).join('');
  TABS.forEach(function(x){$('p-'+x[0]).hidden=x[0]!==TAB})}
 function setTab(x){TAB=x;tabs();try{history.replaceState(null,'','#'+x)}catch(e){}}
@@ -894,14 +944,17 @@ function applyLang(){document.documentElement.lang=['hi-Latn','hi','en'][LG];
  document.querySelectorAll('.lg button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-lg')===LG)});
  tabs();chipsInit();pkPresets();pkSliders();pkRes();
  var s1=$('ws').value||'plate',wm1=$('wm').value;wtFill();$('ws').value=s1;if(wm1)$('wm').value=wm1;wtDims(true);
- hardInit();guide();browse();
+ hardInit();guide();browse();qzRender();
  var a=$('c1').value,b=$('c2').value;cmpRender();
  if(CUR)show(CUR);else runSearch($('q').value)}
 function init(){
  fillSel('c1','e250');fillSel('c2','en8');if(!byId('en8'))fillSel('c2',DB[1].id);
  wtFill();unitInit();
- document.addEventListener('click',function(e){var b=e.target.closest('[data-cat2],[data-use],[data-home],[data-lg],[data-tab],[data-q],[data-open],[data-cmp],[data-pre],[data-cat]');if(!b)return;
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-qa],[data-qn],[data-qr],[data-cat2],[data-use],[data-home],[data-lg],[data-tab],[data-q],[data-open],[data-cmp],[data-pre],[data-cat]');if(!b)return;
   if(b.hasAttribute('data-lg')){LG=+b.getAttribute('data-lg');try{var o=JSON.parse(localStorage.getItem('qg')||'{}');o.l=LG;localStorage.setItem('qg',JSON.stringify(o))}catch(x){}applyLang()}
+  else if(b.hasAttribute('data-qa')){if(QS.a===null){QS.a=+b.getAttribute('data-qa');var vv=qzView(QS.q[QS.i]);if(QS.a===vv.ok)QS.s++;qzRender()}}
+  else if(b.hasAttribute('data-qn')){QS.a=null;QS.i++;if(QS.i>=QS.q.length)QS.done=true;qzRender();window.scrollTo(0,0)}
+  else if(b.hasAttribute('data-qr')){qzStart()}
   else if(b.hasAttribute('data-cat2')){var c2=b.getAttribute('data-cat2');$('res').innerHTML=listOf(DB.filter(function(m){return m.c===c2}),L3(CAT[c2]))}
   else if(b.hasAttribute('data-use')){var tg=b.getAttribute('data-use');$('res').innerHTML=listOf(DB.filter(function(m){return m.u.indexOf(tg)>=0}),t('uselist')+': '+L3(TAG[tg]))}
   else if(b.hasAttribute('data-home')){CUR=null;$('q').value='';home()}
