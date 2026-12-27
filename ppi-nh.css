@@ -117,3 +117,7 @@ html.nh :is(#p2,#p16,#p1,#p7,#p12,#p4,#p9,#p6,#p8,#p18,#p19) .sec{font-size:20px
 html.nh .fx-nav button span{display:flex;align-items:center;justify-content:center;min-height:24px;font-size:22px}
 html.nh .fx-nav button span svg{width:22px;height:22px;display:block;stroke:currentColor;fill:none}
 html.nh .fx-nav button span:not(:has(svg)){font-size:22px!important;line-height:1}
+/* speed: skip layout/paint of off-screen cards in long lists */
+.in-card{content-visibility:auto;contain-intrinsic-size:auto 250px}
+#p12 article.c2{content-visibility:auto;contain-intrinsic-size:auto 150px}
+#p10 .tg>.tc{content-visibility:auto;contain-intrinsic-size:auto 110px}
