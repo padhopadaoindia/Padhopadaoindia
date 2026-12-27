@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sheet Metal Gyan</title>
+<meta name="description" content="Free sheet metal guide: which process (laser, plasma, waterjet, punching, shearing, press brake bending, welding, powder coating) and machine to use at each thickness, design rules, force calculator and part cost estimate in rupees. Hinglish, Hindi, English. Padhopadao India.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/tools/sheet-metal.html">
+<link rel="icon" href="../favicon-48x48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<!-- © 2026 Padhopadao India (Quality Gyan). Founder: Ajay Yadav. All rights reserved. -->
+<style>
+:root{--bg:#f5f8f2;--card:#fff;--ink:#0c1829;--mute:#5b6779;--line:#dfe5da;--green:#2f8a1f;--green-d:#1d6b12;--gold:#f4b500;--gold-d:#b86a00;--red:#cf2f35;--navy:#0f1b2d;--soft:#eef5ea;--in:#fffdf3;--fh:"Baloo 2","Mukta",system-ui,sans-serif;--fb:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb)}
+.w{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.top{background:var(--navy);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+.top img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.top b{font:800 18px var(--fh);display:block;line-height:1.1}.top small{color:#c9d3e0;font-size:12.5px}
+.top a{margin-left:10px;color:var(--gold);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.lg{margin-left:auto;display:flex;gap:4px}.lg button{border:1px solid #3a4a62;background:none;color:#dfe7f2;font:700 13px var(--fb);padding:0 11px;min-height:34px;border-radius:999px;cursor:pointer}
+.lg button.on{background:var(--gold);color:#0c1829;border-color:var(--gold)}
+.ph{display:none}.pf{display:none}
+h1{font:800 clamp(24px,5vw,34px)/1.1 var(--fh);margin:22px 0 6px;text-wrap:balance}
+h1:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--green))}
+h2{font:800 19px var(--fh);margin:0 0 8px}
+.lead{margin:8px 0 14px;color:var(--mute);max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.shapes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.shapes button{flex:1 1 90px;min-height:46px;border:2px solid var(--line);background:#fff;border-radius:12px;font:800 16px var(--fh);color:var(--ink);cursor:pointer}
+.shapes button.on{border-color:var(--green);background:var(--soft);color:var(--green-d)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label.f{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);min-width:0}
+.f input,.f select{width:100%;min-width:0;font:600 16px var(--fb);color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;margin-top:4px}
+.f .row{display:flex;gap:6px;align-items:flex-end}.f .row input{margin-top:4px}
+.auto{min-height:44px;margin-top:4px;border:1px solid var(--green);background:var(--soft);color:var(--green-d);font:700 12.5px var(--fb);border-radius:10px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.auto.is{background:var(--green);color:#fff}
+.bl{display:grid;gap:8px;margin-top:10px}.bl .br{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.bl .br b{font:800 15px var(--fh);align-self:center}.rev{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.chk{font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer}.chk input{width:20px;height:20px}.f input:disabled{background:#e7f4e1;color:var(--green-d)}
+.ex{display:inline-block;background:#fff4d6;border:1px solid #efc95a;color:#7a4a00;font:700 12.5px var(--fb);border-radius:999px;padding:3px 12px;margin-bottom:8px}.st{font:800 16px var(--fh);margin:14px 0 8px;color:var(--green-d)}.adv{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}.adv summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}.pbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.pbig div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.pbig small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.pbig b{font:800 clamp(26px,7vw,38px)/1.1 var(--fh);color:var(--green-d);font-variant-numeric:tabular-nums}ol.how{padding-left:22px}ol.how li{margin:6px 0}
+.hint{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.chips button{min-height:36px;min-width:46px;border:1px solid var(--line);background:#fff;border-radius:999px;font:700 13.5px var(--fb);cursor:pointer;padding:0 12px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:0 0 16px}
+.res .big small{display:block;color:#c9d3e0;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.res .big b{font:800 clamp(34px,9vw,52px)/1.05 var(--fh);color:var(--gold);font-variant-numeric:tabular-nums}
+.res .big b i{font:600 18px var(--fb);font-style:normal;color:#fff;margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.tiles div{background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px}
+.tiles small{display:block;font-size:11.5px;color:#c9d3e0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tiles b{font:800 20px var(--fh);font-variant-numeric:tabular-nums}
+.fm{margin:12px 0 0;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px;font-weight:600;overflow-x:auto;white-space:nowrap}
+.strip{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.strip div{display:flex;align-items:center;justify-content:center;font:700 12px var(--fb);overflow:hidden;white-space:nowrap;min-width:0}
+.strip .fl{background:var(--soft);color:var(--green-d)}.strip .bd{background:var(--gold);color:#0c1829}
+.strip+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.mk{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mk td,.mk th{padding:7px 8px;border-top:1px solid var(--line);text-align:left}
+.mk td:last-child,.mk th:last-child{text-align:right;font-weight:800}
+.warn{background:#fff4d6;border:1px solid #efc95a;border-left:5px solid var(--gold-d);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.warn.bad{background:#fde8e9;border-color:#e9a1a4;border-left-color:var(--red)}
+.ok{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tb{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+.tb th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:right;padding:8px;background:var(--soft)}
+.tb td{padding:7px 8px;border-top:1px solid var(--line);text-align:right}
+.tb th:first-child,.tb td:first-child{text-align:left;font-weight:800}
+.tb tr{cursor:pointer}.tb tr:hover td{background:#fffbea}.tb tr.on td{background:#e7f4e1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.acts button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 16px;font:700 14.5px var(--fb);cursor:pointer}
+.acts button.p{background:var(--green);color:#fff;border-color:var(--green)}
+ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
+.note{color:var(--mute);font-size:13.5px}
+.foot{margin-top:20px;text-align:center;font-size:12.5px;color:var(--mute)}
+@media(max-width:520px){.top>div:nth-child(2){display:none}.top{gap:8px}.top a{font-size:13px}.lg button{padding:0 9px;font-size:12.5px}}
+@media print{
+ .adv,.ex{display:none!important}
+ @page{size:A4;margin:12mm}
+ body{background:#fff;color:#000;font-size:12px}.top,.acts,.noprint,.chips,.auto,.shapes button:not(.on),.lg,.foot{display:none!important}
+ .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #f4b500;padding-bottom:6px;margin-bottom:8px}.ph img{width:56px;height:56px}.ph b{font:800 18px var(--fh);display:block}
+ .pf{display:block;margin-top:12px;border-top:2px solid #f4b500;padding-top:5px;font-size:10.5px;text-align:center}
+ .w{max-width:none;padding:0}.card,.res{break-inside:avoid;border-color:#bbb}
+ .res{background:#fff;color:#000;border:1px solid #999}.res .big b{color:#b86a00}.res .big small,.tiles small{color:#444}.tiles div,.fm{background:#f3f3f3}
+ .strip .bd,.strip .fl,.tb th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .f input,.f select{border:0;background:none;padding:0;min-height:0;-webkit-appearance:none;appearance:none}
+}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:6px 0 4px;scrollbar-width:thin}
+.tabs button{flex:0 0 auto;min-height:42px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:0 14px;font:700 14px var(--fb);cursor:pointer;white-space:nowrap}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.pn[hidden]{display:none}
+.qrow{display:flex;gap:8px;margin-top:4px}.qrow input{flex:1;min-width:0;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:0 12px;font:700 17px var(--fb)}.qrow input:focus{outline:none;border-color:var(--green)}
+.qrow .go{flex:0 0 auto;min-height:48px;padding:0 18px;border-radius:12px}
+.chips span{align-self:center;font-size:13px;color:var(--mute);font-weight:700}
+.sugg{display:grid;gap:6px;margin-top:8px}.sugg:empty{display:none}
+.sugg button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font:600 14px var(--fb);cursor:pointer}.sugg small{color:var(--mute);font-weight:600}
+.rc h2{margin:0 0 6px}.rc h3{margin:16px 0 6px;font:800 15px var(--fh);color:var(--green-d)}
+.pill{display:inline-block;background:#e7f4e1;color:var(--green-d);border-radius:999px;padding:3px 10px;font:700 12.5px var(--fb);margin:2px 4px 2px 0}.pill.s{background:#fff4d1;color:#7a4a00}.pill.u{background:#eef2f8;color:#0f1b2d}
+.mono{font:600 13.5px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere}
+.tiles b.sm{font-size:14px}
+.rb{display:grid;gap:7px}.rr{display:grid;grid-template-columns:minmax(88px,120px) 1fr minmax(70px,110px);gap:8px;align-items:center;font-size:13.5px}.rr span{font-weight:700}.rr i{display:block;height:10px;background:#e8ecef;border-radius:6px;overflow:hidden}.rr u{display:block;height:100%;background:linear-gradient(90deg,#f4b500,#2f8a1f);border-radius:6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rr em{font-style:normal;color:var(--mute);font-size:12.5px}
+table.dec td:first-child{font:800 14px var(--fh);color:#b86a00;white-space:nowrap;width:1%}
+.cmpt td.win{background:#e7f4e1;font-weight:800;color:var(--green-d)}.cmpt th{white-space:normal}
+.clk{cursor:pointer}.clk:hover td{background:#f4faf1}
+.sc{height:9px;background:#e8ecef;border-radius:6px;overflow:hidden;min-width:70px;margin-bottom:3px}.sc u{display:block;height:100%;background:var(--green)}
+#guide details{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:#fff}#guide summary{cursor:pointer;padding:12px 14px;font:800 15px var(--fh);min-height:44px}#guide details p{margin:0;padding:0 14px 14px;line-height:1.6}
+.card small{color:var(--mute)}
+
+@media print{.chips.st{display:flex!important}.pn[hidden]{display:none!important}.sugg{display:none!important}}
+.rc .tb td,.rc .tb td:last-child,.rc .tb th{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.rc table.dec td:first-child{white-space:nowrap}
+.rc .tb{min-width:0!important;width:100%}.rc .tb td{min-width:0}
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px;margin:6px 0 4px}.gl div{border-radius:12px;padding:8px 10px;background:#eef2f8;border:1px solid var(--line)}.gl small{display:block;font-weight:700;font-size:12px}.gl b{font:800 15px var(--fh)}
+.gl .g{background:#e7f4e1;border-color:#b9deac}.gl .g b{color:var(--green-d)}.gl .m{background:#fff4d1;border-color:#f0d98a}.gl .m b{color:#7a4a00}.gl .b{background:#fde9ea;border-color:#f0b5b8}.gl .b b{color:#cf2f35}
+.fx{display:grid;gap:8px;margin-top:10px}.fx div{background:var(--soft);border-radius:10px;padding:8px 10px;display:grid;gap:2px}.fx b{font-size:13px;color:var(--green-d)}.fx span{line-height:1.5}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.cg button{display:grid;gap:2px;text-align:left;min-height:64px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:600 14px var(--fb);cursor:pointer}.cg button:hover{border-color:var(--green);background:#f4faf1}.cg small{color:var(--mute)}
+.back{border:0;background:none;color:var(--green-d);font:800 14px var(--fb);cursor:pointer;padding:6px 0;min-height:40px}
+@media print{.gl div{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.tb tr.hit td{background:#fff4d1;font-weight:800}
+.qo{display:grid;gap:8px}.qo button{min-height:48px;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 14px;font:700 15px var(--fb);cursor:pointer}.qo button:hover:not(:disabled){border-color:var(--green)}.qo button.good{border-color:#2f8a1f;background:#e7f4e1}.qo button.bad{border-color:#cf2f35;background:#fde9ea}.qo button:disabled{cursor:default}
+@media print{#p-qz{display:none!important}}
+.rp{display:inline-block;border-radius:999px;padding:3px 10px;font:800 12.5px var(--fb);white-space:nowrap}.rp.r3{background:#e7f4e1;color:var(--green-d)}.rp.r2{background:#fff4d1;color:#7a4a00}.rp.r1{background:#ffe6d0;color:#a24a00}.rp.r0{background:#fde9ea;color:#cf2f35}
+.ct td.wh,.tb td.wh{text-align:left!important;white-space:normal;min-width:140px;font-size:13px}.ct td{vertical-align:top}.tb tr.dim td{color:var(--mute)}
+.card .tb td:first-child,.card .tb th:first-child{text-align:left}
+.dt{display:inline-flex;gap:3px;margin:0 12px 0 6px;vertical-align:middle}.dt i{width:12px;height:12px;border-radius:50%;background:#e1e6ea}.dt i.on{background:var(--green)}.bars{display:flex;flex-wrap:wrap;gap:4px 0;align-items:center;margin:8px 0;font-size:13.5px;font-weight:700}
+.pc .rh{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.pc h2{margin:0 0 8px}.mc{background:var(--soft);border-radius:10px;padding:8px 10px;font-size:13.5px}.gd{color:var(--green-d)}.rd{color:#cf2f35}
+.rte{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}.rte summary{cursor:pointer;font-weight:800;min-height:40px;display:flex;align-items:center}
+ol.how{margin:6px 0 0;padding-left:22px}ol.how li{margin:5px 0}
+.res .big b i{margin-left:6px}
+.cl{display:grid;gap:8px}.cr{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff}.cr .ch{display:flex;justify-content:space-between;gap:8px;align-items:center}.cr .sp{display:block;color:var(--mute);margin-top:2px}.cr .wh2{font-size:13.5px;margin-top:4px;line-height:1.45}.g.two{grid-template-columns:1fr 1fr}.g.two .f span{font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India</b><small data-k="sub"></small></div><div class="lg" role="group" aria-label="Language"><button type="button" data-lg="0">Hinglish</button><button type="button" data-lg="1">हिन्दी</button><button type="button" data-lg="2">English</button></div><a href="../" data-k="home"></a></div>
+<div class="ph"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India · Sheet Metal Gyan</b><span data-k="phsub"></span></div></div>
+<h1 data-k="h1"></h1>
+<p class="lead" data-k="lead"></p>
+<div class="card" id="selcard"><div class="g"><label class="f" for="gm"><span data-k="lgm"></span><select id="gm"></select></label><label class="f" for="gt"><span data-k="lgt"></span><input id="gt" type="number" inputmode="decimal" step="any" min="0.3" max="100" value="3"></label></div><div class="chips noprint" id="gchips0" style="margin-top:8px"></div></div>
+<div class="tabs noprint" id="tabs" role="tablist"></div>
+<section id="p-th" class="pn"><div id="thbox"></div></section>
+<section id="p-pr" class="pn" hidden><div id="prbox"></div></section>
+<section id="p-co" class="pn" hidden><div class="card"><h2 data-k="ccost"></h2><p class="note" data-k="cnote"></p><div id="cobox"></div><div id="coout" style="margin-top:12px"></div></div></section>
+<section id="p-ds" class="pn" hidden><div id="dsbox"></div></section>
+<div class="acts noprint"><button class="p" id="bPrint" type="button" data-k="bprint"></button></div>
+<p class="note" data-k="disc"></p>
+<div class="pf" data-k="pf"></div>
+<div class="foot">© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="../" style="color:inherit">www.padhopadaoindia.com</a></div>
+</div>
+<script>
+var PR=[];function P(id,g,n,thk,tol,q,sp,co,mach,use,avoid){PR.push({id:id,g:g,n:n,thk:thk,tol:tol,q:q,sp:sp,co:co,mach:mach,use:use,avoid:avoid})}
+/* ---- cutting ---- */
+P('laser','cut',['Laser cutting (fiber)','लेज़र कटिंग (फाइबर)','Laser cutting (fiber)'],'0.5–25 mm (MS), 0.5–20 SS/Al (6 kW)','±0.1–0.2 mm',5,5,3,'Fiber laser 1.5 / 3 / 6 / 12 kW, flat bed; CO2 laser (older)',
+['Sabse popular process. Patli se medium sheet (0.5–12 mm) me complex shape, chhote hole aur saaf edge. Programme change karke koi bhi design, tooling cost zero. Prototype se medium batch tak best.','सबसे पॉपुलर प्रोसेस। पतली से मीडियम शीट (0.5–12 mm) में कॉम्प्लेक्स शेप, छोटे होल और साफ किनारा। प्रोग्राम बदलकर कोई भी डिज़ाइन, टूलिंग खर्च ज़ीरो। प्रोटोटाइप से मीडियम बैच तक बेस्ट।','The most popular process. Complex shapes, small holes and clean edges in thin to medium sheet (0.5–12 mm). Any design by changing the program, zero tooling cost. Best from prototype to medium batches.'],
+['Bahut moti plate (>25 mm) aur bahut bade batch (10,000+) me press tool sasta padta hai. Copper/brass jaise reflective metal me dhyan rakho.','बहुत मोटी प्लेट (>25 mm) और बहुत बड़े बैच (10,000+) में प्रेस टूल सस्ता पड़ता है। कॉपर/ब्रास जैसे रिफ्लेक्टिव मेटल में ध्यान रखें।','Very thick plate (>25 mm) and very large batches (10,000+) are cheaper with a press tool. Take care with reflective metals like copper and brass.']);
+P('plasma','cut',['Plasma cutting','प्लाज़्मा कटिंग','Plasma cutting'],'3–40 mm (best 6–25 mm)','±0.5–1.0 mm',3,4,2,'CNC plasma table 45–400 A (HD plasma for better edge)',
+['Moti plate (6–40 mm) ko tez aur sasta kaatne ke liye. MS, SS, aluminium sab conductive metal. Fabrication, structure, base plate, flange.','मोटी प्लेट (6–40 mm) को तेज़ और सस्ता काटने के लिए। MS, SS, एल्युमिनियम सब कंडक्टिव मेटल। फैब्रिकेशन, स्ट्रक्चर, बेस प्लेट, फ्लैंज।','Fast, low-cost cutting of thick plate (6–40 mm). MS, SS and aluminium, all conductive metals. Fabrication, structures, base plates, flanges.'],
+['Patli sheet (<2 mm) me bahut garmi se ainthti. Chhote hole aur tight tolerance laser se hi. Edge par dross aur HAZ (kinara hard) hota hai.','पतली शीट (<2 mm) में बहुत गर्मी से ऐंठती है। छोटे होल और टाइट टॉलरेंस लेज़र से ही। किनारे पर ड्रॉस और HAZ (किनारा हार्ड) होता है।','Thin sheet (<2 mm) warps with the heat. Small holes and tight tolerance need laser. Edges get dross and a hardened HAZ.']);
+P('oxy','cut',['Oxy-fuel (gas) cutting','ऑक्सी-फ्यूल (गैस) कटिंग','Oxy-fuel (gas) cutting'],'6–300 mm (MS only)','±1–2 mm',2,2,1,'Gas cutting torch / CNC gas profile cutter (LPG / acetylene + oxygen)',
+['Sirf mild steel aur low alloy ki bahut moti plate (20–300 mm) ke liye sabse sasta. Heavy fabrication, ship, bridge, press frame.','सिर्फ माइल्ड स्टील और लो अलॉय की बहुत मोटी प्लेट (20–300 mm) के लिए सबसे सस्ता। हेवी फैब्रिकेशन, शिप, ब्रिज, प्रेस फ्रेम।','The cheapest option for very thick mild and low alloy steel plate only (20–300 mm). Heavy fabrication, ships, bridges, press frames.'],
+['Stainless, aluminium, copper par kaam nahi karta. Patli plate (<6 mm) ainthti hai. Edge kharab aur zyada machining allowance.','स्टेनलेस, एल्युमिनियम, कॉपर पर काम नहीं करता। पतली प्लेट (<6 mm) ऐंठती है। किनारा खराब और ज़्यादा मशीनिंग अलाउंस।','Does not work on stainless, aluminium or copper. Thin plate (<6 mm) warps. Poor edge and more machining allowance.']);
+P('wj','cut',['Waterjet cutting','वॉटरजेट कटिंग','Waterjet cutting'],'0.5–150 mm (any material)','±0.1–0.25 mm',4,1,5,'Abrasive waterjet 3-axis or 5-axis, pump 60,000 psi',
+['Koi bhi material (steel, titanium, glass, stone, rubber, composite). Garmi nahi, isliye HAZ aur ainthan nahi. Heat sensitive, hard aur moti alloy ke liye.','कोई भी मटेरियल (स्टील, टाइटेनियम, कांच, पत्थर, रबर, कंपोज़िट)। गर्मी नहीं, इसलिए HAZ और ऐंठन नहीं। हीट सेंसिटिव, हार्ड और मोटी अलॉय के लिए।','Any material (steel, titanium, glass, stone, rubber, composite). No heat, so no HAZ or warping. For heat-sensitive, hard and thick alloys.'],
+['Bahut dheema aur mehnga. Normal MS sheet ke liye laser ya plasma sasta. Garnet (abrasive) aur paani ka kharcha.','बहुत धीमा और महँगा। नॉर्मल MS शीट के लिए लेज़र या प्लाज़्मा सस्ता। गार्नेट (एब्रेसिव) और पानी का खर्चा।','Very slow and costly. For normal MS sheet laser or plasma is cheaper. Garnet (abrasive) and water add cost.']);
+P('shear','cut',['Shearing (guillotine)','शियरिंग (गिलोटिन)','Shearing (guillotine)'],'0.5–12 mm (up to 25 mm heavy)','±0.2–0.5 mm',3,5,1,'Hydraulic / mechanical guillotine shear (e.g., 3 m × 6 mm, 4 m × 10 mm)',
+['Seedhi line me sheet ko size me kaatna (rectangle blank). Sabse sasta aur tez. Har sheet metal shop ka pehla step.','सीधी लाइन में शीट को साइज़ में काटना (रेक्टेंगल ब्लैंक)। सबसे सस्ता और तेज़। हर शीट मेटल शॉप का पहला स्टेप।','Cutting sheet to size in straight lines (rectangular blanks). Cheapest and fastest. The first step in every sheet metal shop.'],
+['Sirf seedhi line. Curve, hole, shape nahi. Patli strip me twist aur burr; kam clearance se edge kharab.','सिर्फ सीधी लाइन। कर्व, होल, शेप नहीं। पतली स्ट्रिप में ट्विस्ट और बर; कम क्लीयरेंस से किनारा खराब।','Straight lines only. No curves, holes or shapes. Thin strips twist and get burrs; wrong blade clearance spoils the edge.']);
+P('punch','cut',['CNC turret punching','CNC टरेट पंचिंग','CNC turret punching'],'0.5–6 mm (MS up to 6.35)','±0.1 mm',4,5,2,'CNC turret punch press 20–30 ton, 20–60 tools (with forming tools)',
+['Bahut saare hole, slot, louver, emboss, countersink ek saath. Electrical panel, ventilation panel, mesh. Laser se tez jab holes zyada hon. Forming tool se louver aur emboss bhi.','बहुत सारे होल, स्लॉट, लूवर, एम्बॉस, काउंटरसिंक एक साथ। इलेक्ट्रिकल पैनल, वेंटिलेशन पैनल, मेश। होल ज़्यादा हों तो लेज़र से तेज़। फॉर्मिंग टूल से लूवर और एम्बॉस भी।','Many holes, slots, louvres, embosses and countersinks in one go. Electrical panels, ventilation panels, mesh. Faster than laser when there are many holes. Forming tools make louvres and embosses.'],
+['Moti sheet (>6 mm). Bahut complex curve me nibbling dheema aur kinare par step. Naye shape ke liye naya tool.','मोटी शीट (>6 mm)। बहुत कॉम्प्लेक्स कर्व में निब्लिंग धीमी और किनारे पर स्टेप। नए शेप के लिए नया टूल।','Thick sheet (>6 mm). Nibbling very complex curves is slow and leaves steps on the edge. New shapes may need new tools.']);
+P('tube','cut',['Tube / pipe laser cutting','ट्यूब / पाइप लेज़र कटिंग','Tube / pipe laser cutting'],'Wall 0.8–12 mm, OD 10–300 mm','±0.15 mm',5,4,3,'Tube laser (fiber), round, square, rectangular, angle, channel',
+['Pipe aur section par slot, hole, mitre, fish-mouth cut. Furniture, frame, handrail, gym equipment.','पाइप और सेक्शन पर स्लॉट, होल, माइटर, फिश-माउथ कट। फर्नीचर, फ्रेम, हैंडरेल, जिम इक्विपमेंट।','Slots, holes, mitres and fish-mouth cuts on pipe and sections. Furniture, frames, handrails, gym equipment.'],
+['Sirf flat sheet ho to flat laser. Bahut chhota batch ho to hand saw aur drill sasta.','सिर्फ फ्लैट शीट हो तो फ्लैट लेज़र। बहुत छोटा बैच हो तो हैंड सॉ और ड्रिल सस्ता।','Use a flat laser for flat sheet. For a very small batch a saw and drill can be cheaper.']);
+/* ---- forming ---- */
+P('pb','form',['Press brake bending','प्रेस ब्रेक बेंडिंग','Press brake bending'],'0.5–25 mm (length up to 6 m)','Angle ±0.5–1°, length ±0.2–0.5',4,3,2,'CNC hydraulic press brake 40–1000 ton, V-die and punch tools',
+['Sheet ko V, L, U, Z, hat channel me modna. Cabinet, bracket, chassis, enclosure. Beshumar shape ek hi machine se. Kitne ton press chahiye iska hisaab Bending Calculator me.','शीट को V, L, U, Z, हैट चैनल में मोड़ना। कैबिनेट, ब्रैकेट, चेसिस, एनक्लोज़र। बेशुमार शेप एक ही मशीन से। कितने टन प्रेस चाहिए इसका हिसाब बेंडिंग कैलकुलेटर में।','Bending sheet into V, L, U, Z and hat channels. Cabinets, brackets, chassis, enclosures. Countless shapes on one machine. See the Bending Calculator for the press tonnage.'],
+['Bahut chhota flange (<4× thickness), bahut tight radius, ya bahut bade batch (die se sasta). Hard material me springback.','बहुत छोटा फ्लैंज (<4× थिकनेस), बहुत टाइट रेडियस, या बहुत बड़े बैच (डाई से सस्ता)। हार्ड मटेरियल में स्प्रिंगबैक।','Very short flanges (<4× thickness), very tight radii, or very large batches (a die is cheaper). Springback in hard materials.']);
+P('panel','form',['Panel bender / folding machine','पैनल बेंडर / फोल्डिंग मशीन','Panel bender / folding machine'],'0.5–3 mm (some to 3.2 SS)','±0.2 mm, angle ±0.3°',5,5,3,'Automatic panel bender (e.g., Salvagnini type), CNC folder',
+['Patli sheet ke bahut saare part tez aur sahi, bina tool badle. Lift panel, kitchen equipment, electrical cabinet. Bade batch me labour kam.','पतली शीट के बहुत सारे पार्ट तेज़ और सही, बिना टूल बदले। लिफ्ट पैनल, किचन इक्विपमेंट, इलेक्ट्रिकल कैबिनेट। बड़े बैच में लेबर कम।','Many thin-sheet parts quickly and accurately with no tool change. Lift panels, kitchen equipment, electrical cabinets. Lower labour on big batches.'],
+['Moti sheet aur heavy part. Machine bahut mehngi, chhote workshop ke liye press brake.','मोटी शीट और हेवी पार्ट। मशीन बहुत महँगी, छोटे वर्कशॉप के लिए प्रेस ब्रेक।','Thick sheet and heavy parts. The machine is very costly; small workshops use a press brake.']);
+P('roll','form',['Plate / sheet roll bending (3-roll, 4-roll)','प्लेट / शीट रोल बेंडिंग (3-रोल, 4-रोल)','Plate / sheet roll bending (3-roll, 4-roll)'],'0.5–100 mm (width up to 4 m)','Diameter ±1–3 mm',3,3,2,'3-roll / 4-roll plate bending machine (pyramid / initial pinch)',
+['Sheet ko cylinder, cone, tank shell, pipe me rolling. Boiler shell, chimney, hopper, drum, silo.','शीट को सिलेंडर, कोन, टैंक शेल, पाइप में रोलिंग। बॉयलर शेल, चिमनी, हॉपर, ड्रम, साइलो।','Rolling sheet into cylinders, cones, tank shells and pipes. Boiler shells, chimneys, hoppers, drums, silos.'],
+['Bahut chhota diameter moti plate me. 3-roll me dono kinare flat reh jate hain (pre-bend zaroori).','बहुत छोटा डायमीटर मोटी प्लेट में। 3-रोल में दोनों किनारे फ्लैट रह जाते हैं (प्री-बेंड ज़रूरी)।','Very small diameters in thick plate. A 3-roll machine leaves flat ends (pre-bending is needed).']);
+P('rollform','form',['Roll forming','रोल फॉर्मिंग','Roll forming'],'0.3–6 mm, coil fed','±0.2–0.5 mm',4,5,3,'Roll forming line (stands of rollers), coil to profile, auto cut-off',
+['Lambi same profile (purlin, shutter patti, roofing sheet, C/Z section, door frame) bahut zyada quantity me. Per metre bahut sasta.','लंबी एक जैसी प्रोफाइल (पर्लिन, शटर पट्टी, रूफिंग शीट, C/Z सेक्शन, डोर फ्रेम) बहुत ज़्यादा क्वांटिटी में। प्रति मीटर बहुत सस्ता।','Long constant profiles (purlins, shutter slats, roofing sheet, C/Z sections, door frames) in high volume. Very cheap per metre.'],
+['Chhota batch aur alag-alag shape ke liye roller set mehnga. Sirf constant cross-section.','छोटा बैच और अलग-अलग शेप के लिए रोलर सेट महँगा। सिर्फ constant क्रॉस-सेक्शन।','Roller sets are costly for small batches and varying shapes. Constant cross-section only.']);
+P('stamp','form',['Press tool: blanking, piercing, forming','प्रेस टूल: ब्लैंकिंग, पियर्सिंग, फॉर्मिंग','Press tool: blanking, piercing, forming'],'0.2–10 mm','±0.05–0.15 mm',4,5,4,'Mechanical / hydraulic power press 10–500 ton, C-frame or H-frame, with dies',
+['Bahut bade batch (10,000+). Ek stroke me poora part ya bahut tez. Tool ek baar banta hai (₹ lakhs), phir per part bahut sasta. Auto parts, clip, washer, bracket.','बहुत बड़े बैच (10,000+)। एक स्ट्रोक में पूरा पार्ट या बहुत तेज़। टूल एक बार बनता है (₹ लाखों), फिर प्रति पार्ट बहुत सस्ता। ऑटो पार्ट, क्लिप, वॉशर, ब्रैकेट।','Very large batches (10,000+). A whole part per stroke, very fast. The tool is made once (₹ lakhs), then very cheap per part. Auto parts, clips, washers, brackets.'],
+['Chhota batch ya design badalne wala: tool ka kharcha vasool nahi hota. Tool banne me 3–8 hafte lagte hain.','छोटा बैच या डिज़ाइन बदलने वाला: टूल का खर्चा वसूल नहीं होता। टूल बनने में 3–8 हफ्ते लगते हैं।','Small batches or changing designs: the tool cost is not recovered. Tool making takes 3–8 weeks.']);
+P('prog','form',['Progressive die (strip fed)','प्रोग्रेसिव डाई (स्ट्रिप फेड)','Progressive die (strip fed)'],'0.2–6 mm','±0.05–0.1 mm',5,5,5,'High speed power press 25–400 ton with progressive die and coil feeder (30–400 strokes/min)',
+['Chhote complex part (terminal, bracket, clip) lakhon/crore me, ek stroke me ek part. Sabse sasta per piece.','छोटे कॉम्प्लेक्स पार्ट (टर्मिनल, ब्रैकेट, क्लिप) लाखों/करोड़ में, एक स्ट्रोक में एक पार्ट। प्रति पीस सबसे सस्ता।','Small complex parts (terminals, brackets, clips) in lakhs to crores, one part per stroke. The cheapest per piece.'],
+['Tool bahut mehnga (₹ 5–50 lakh). 1 lakh se kam pieces ho to mat banao. Design freeze hone ke baad hi.','टूल बहुत महँगा (₹ 5–50 लाख)। 1 लाख से कम पीस हों तो मत बनाएँ। डिज़ाइन फ्रीज़ होने के बाद ही।','The tool is very costly (₹ 5–50 lakh). Do not build it for under 1 lakh pieces. Only after the design is frozen.']);
+P('draw','form',['Deep drawing','डीप ड्रॉइंग','Deep drawing'],'0.3–10 mm','±0.1–0.3 mm',4,4,4,'Hydraulic / mechanical drawing press 25–1000 ton with draw dies and blank holder',
+['Sheet ko gehre cup, tank, utensil, kitchen sink, cylinder me khinchna bina joint ke. Pressure cooker, gas cylinder end, filter housing.','शीट को गहरे कप, टैंक, बर्तन, किचन सिंक, सिलेंडर में खींचना बिना जोड़ के। प्रेशर कुकर, गैस सिलेंडर एंड, फिल्टर हाउसिंग।','Drawing sheet into deep cups, tanks, utensils, sinks and cylinders without joints. Pressure cookers, gas cylinder ends, filter housings.'],
+['Draw ratio (depth / diameter) bahut zyada ho to ek se zyada draw aur anneal. Material deep drawing quality (DDQ, EDD) chahiye. Tool mehnga.','ड्रॉ रेशियो (गहराई / डायमीटर) ज़्यादा हो तो एक से ज़्यादा ड्रॉ और एनील। मटेरियल डीप ड्रॉइंग क्वालिटी (DDQ, EDD) चाहिए। टूल महँगा।','High draw ratios (depth / diameter) need several draws and annealing. The material must be deep drawing quality (DDQ, EDD). Tooling is costly.']);
+P('spin','form',['Metal spinning','मेटल स्पिनिंग','Metal spinning'],'0.5–6 mm, dia up to 1.5 m','±0.2–0.5 mm',3,2,2,'CNC or manual spinning lathe with mandrel and roller',
+['Gol (axisymmetric) part: dome, cone, bowl, reflector, lamp shade, utensils. Chhote batch me die se bahut sasta (sirf mandrel).','गोल (एक्सिसिमेट्रिक) पार्ट: डोम, कोन, बाउल, रिफ्लेक्टर, लैंप शेड, बर्तन। छोटे बैच में डाई से बहुत सस्ता (सिर्फ मैंड्रल)।','Round (axisymmetric) parts: domes, cones, bowls, reflectors, lamp shades, utensils. Much cheaper than a die on small batches (only a mandrel).'],
+['Gol na ho to nahi. Bahut moti ya hard material me mushkil. Dheema, skilled operator.','गोल न हो तो नहीं। बहुत मोटी या हार्ड मटेरियल में मुश्किल। धीमा, स्किल्ड ऑपरेटर।','Not for non-round shapes. Hard in very thick or hard material. Slow and needs a skilled operator.']);
+P('hydro','form',['Hydroforming','हाइड्रोफॉर्मिंग','Hydroforming'],'0.5–5 mm','±0.2 mm',4,2,5,'Hydroforming press (sheet or tube) with fluid pressure',
+['Complex curved shape bina wrinkle ke, jaise car body panel, bike tank, aerospace part. Tool aadha (ek hi die).','कॉम्प्लेक्स कर्व्ड शेप बिना सिलवट के, जैसे कार बॉडी पैनल, बाइक टैंक, एयरोस्पेस पार्ट। टूल आधा (एक ही डाई)।','Complex curved shapes without wrinkles, such as car body panels, bike tanks and aerospace parts. Half the tooling (a single die).'],
+['Machine bahut mehngi aur dheema. Aam workshop ke liye nahi.','मशीन बहुत महँगी और धीमी। आम वर्कशॉप के लिए नहीं।','The machine is very costly and slow. Not for ordinary workshops.']);
+/* ---- joining ---- */
+P('mig','join',['MIG / MAG welding','MIG / MAG वेल्डिंग','MIG / MAG welding'],'0.8–25 mm','—',3,4,2,'MIG welder 200–500 A with wire feeder (CO2 / Argon-CO2 mix)',
+['Sabse common welding. MS, SS (Ar-mix), aluminium (spool gun). Tez aur seekhne me aasan. Frame, tank, chassis, structure.','सबसे कॉमन वेल्डिंग। MS, SS (Ar-मिक्स), एल्युमिनियम (स्पूल गन)। तेज़ और सीखने में आसान। फ्रेम, टैंक, चेसिस, स्ट्रक्चर।','The most common welding. MS, SS (Ar mix) and aluminium (spool gun). Fast and easy to learn. Frames, tanks, chassis, structures.'],
+['Bahut patli sheet (<0.8 mm) me jal jati hai. Spatter saaf karna padta hai. Bahar hawa me gas ud jati hai.','बहुत पतली शीट (<0.8 mm) में जल जाती है। स्पैटर साफ करना पड़ता है। बाहर हवा में गैस उड़ जाती है।','Burns through very thin sheet (<0.8 mm). Spatter needs cleaning. Shielding gas blows away in wind outdoors.']);
+P('tig','join',['TIG / argon welding','TIG / आर्गन वेल्डिंग','TIG / argon welding'],'0.3–10 mm','—',5,2,3,'TIG welder AC/DC 200–400 A with argon',
+['Patli SS, aluminium, titanium, tube aur food / pharma / pressure kaam jahan saaf aur sundar weld chahiye. Quality sabse achhi.','पतली SS, एल्युमिनियम, टाइटेनियम, ट्यूब और फूड / फार्मा / प्रेशर काम जहाँ साफ और सुंदर वेल्ड चाहिए। क्वालिटी सबसे अच्छी।','Thin SS, aluminium, titanium, tube and food / pharma / pressure work where a clean, neat weld is needed. The best quality.'],
+['Dheema aur skilled welder chahiye. Moti plate me bahut slow.','धीमा और स्किल्ड वेल्डर चाहिए। मोटी प्लेट में बहुत स्लो।','Slow and needs a skilled welder. Very slow on thick plate.']);
+P('spot','join',['Spot / projection welding','स्पॉट / प्रोजेक्शन वेल्डिंग','Spot / projection welding'],'0.3–4 mm (per sheet)','—',3,5,1,'Spot welding machine 10–100 kVA, projection welder for nuts and studs',
+['Do patli sheet ko jodna bina filler ke, bahut tez. Cabinet, car body, kitchen, furniture. Weld nut aur stud bhi (projection).','दो पतली शीट को जोड़ना बिना फिलर के, बहुत तेज़। कैबिनेट, कार बॉडी, किचन, फर्नीचर। वेल्ड नट और स्टड भी (प्रोजेक्शन)।','Joining two thin sheets without filler, very fast. Cabinets, car bodies, kitchens, furniture. Weld nuts and studs too (projection).'],
+['Aluminium aur coated sheet me parameter mushkil. Dono taraf se electrode pahunch chahiye. Seam leak-proof nahi.','एल्युमिनियम और कोटेड शीट में पैरामीटर मुश्किल। दोनों तरफ से इलेक्ट्रोड पहुँच चाहिए। सीम लीक-प्रूफ नहीं।','Aluminium and coated sheet need tricky settings. Electrodes need access to both sides. The seam is not leak-proof.']);
+P('laserweld','join',['Laser welding','लेज़र वेल्डिंग','Laser welding'],'0.3–6 mm','—',5,5,4,'Handheld laser welder (1–3 kW) or robotic laser welding cell',
+['Bahut kam garmi, kam ainthan, saaf seam. Patli SS aur aluminium. Handheld laser welder ab TIG ka tez vikalp.','बहुत कम गर्मी, कम ऐंठन, साफ सीम। पतली SS और एल्युमिनियम। हैंडहेल्ड लेज़र वेल्डर अब TIG का तेज़ विकल्प।','Very low heat, little distortion, clean seam. Thin SS and aluminium. The handheld laser welder is now a fast alternative to TIG.'],
+['Machine mehngi. Gap fit-up bahut tight chahiye. Moti plate me limited.','मशीन महँगी। गैप फिट-अप बहुत टाइट चाहिए। मोटी प्लेट में सीमित।','Costly machine. Needs very tight gap fit-up. Limited in thick plate.']);
+P('rivet','join',['Riveting, clinching, PEM insertion','रिवेटिंग, क्लिंचिंग, PEM इंसर्शन','Riveting, clinching, PEM insertion'],'0.5–6 mm','—',3,4,2,'Pop riveter, clinching tool, PEM / hardware insertion press',
+['Bina garmi ke joint: pop rivet, clinch, self-clinching nut/stud (PEM). Powder coat ke baad assemble, aluminium aur alag-alag metal ke liye.','बिना गर्मी के जोड़: पॉप रिवेट, क्लिंच, सेल्फ-क्लिंचिंग नट/स्टड (PEM)। पाउडर कोट के बाद असेंबल, एल्युमिनियम और अलग-अलग मेटल के लिए।','Heat-free joints: pop rivets, clinching, self-clinching nuts and studs (PEM). Assembly after powder coating, for aluminium and mixed metals.'],
+['Leak-proof joint chahiye to weld. Bahut zyada load me weld ya bolt.','लीक-प्रूफ जोड़ चाहिए तो वेल्ड। बहुत ज़्यादा लोड में वेल्ड या बोल्ट।','Welding is needed for leak-proof joints. Use welds or bolts for very high loads.']);
+/* ---- finishing ---- */
+P('deburr','fin',['Deburring, edge rounding','डीबरिंग, एज राउंडिंग','Deburring, edge rounding'],'0.5–20 mm','—',3,3,2,'Deburring and graining machine (belt / brush / wheel), vibratory finishing, hand file',
+['Cutting ke baad kinara chikna aur surakshit. Plasma / punching ke burr hatana. Powder coat se pehle zaroori.','कटिंग के बाद किनारा चिकना और सुरक्षित। प्लाज़्मा / पंचिंग के बर हटाना। पाउडर कोट से पहले ज़रूरी।','Smooth, safe edges after cutting. Removing burrs from plasma or punching. Needed before powder coating.'],
+['Skip karne par haath kat sakta hai aur coating kinare par se utar jati hai.','स्किप करने पर हाथ कट सकता है और कोटिंग किनारे से उतर जाती है।','Skipping it can cut hands and the coating peels from sharp edges.']);
+P('tap','fin',['Tapping, countersinking, extruded holes','टैपिंग, काउंटरसिंकिंग, एक्सट्रूडेड होल','Tapping, countersinking, extruded holes'],'1–6 mm','—',3,3,2,'Tapping machine, drill press, flow-drill / extruded hole tool',
+['Patli sheet me dhaga: extruded (flow drilled) hole se 2–3 guna zyada thread length. Screw ya bolt lagane ke liye.','पतली शीट में धागा: एक्सट्रूडेड (फ्लो ड्रिल्ड) होल से 2–3 गुना ज़्यादा थ्रेड लेंथ। स्क्रू या बोल्ट लगाने के लिए।','Threads in thin sheet: an extruded (flow-drilled) hole gives 2–3 times more thread length. For fitting screws or bolts.'],
+['1 mm se patli sheet me seedha tap nahi, PEM nut ya rivet nut lo.','1 mm से पतली शीट में सीधा टैप नहीं, PEM नट या रिवेट नट लें।','Do not tap directly into sheet under 1 mm; use a PEM nut or rivet nut.']);
+P('powder','fin',['Powder coating','पाउडर कोटिंग','Powder coating'],'any','Coat 60–100 µm',4,4,2,'Pretreatment (7-tank or spray), powder spray booth, curing oven 180–200 °C',
+['Sabse popular finish: rang, jung se bachav, mazboot. Cabinet, furniture, enclosure. Outdoor ke liye polyester powder.','सबसे पॉपुलर फिनिश: रंग, जंग से बचाव, मज़बूत। कैबिनेट, फर्नीचर, एनक्लोज़र। आउटडोर के लिए पॉलिएस्टर पाउडर।','The most popular finish: colour, corrosion protection and toughness. Cabinets, furniture, enclosures. Polyester powder for outdoors.'],
+['Thread aur earthing point par mask lagao. Hole aur tight fit me 60–100 µm moti parat ka dhyan rakho. Bahut garam / chemical jagah ke liye nahi.','थ्रेड और अर्थिंग पॉइंट पर मास्क लगाएँ। होल और टाइट फिट में 60–100 µm मोटी परत का ध्यान रखें। बहुत गर्म / केमिकल जगह के लिए नहीं।','Mask threads and earthing points. Allow for the 60–100 µm layer in holes and tight fits. Not for very hot or chemical areas.']);
+P('zinc','fin',['Zinc plating / hot dip galvanising','ज़िंक प्लेटिंग / हॉट डिप गैल्वनाइज़िंग','Zinc plating / hot dip galvanising'],'any','Zinc 5–15 µm (plating), 50–100 µm (HDG)',3,3,2,'Electroplating line (zinc, zinc-nickel), hot dip galvanising kettle',
+['Steel ko jung se bachana: chhote part ke liye zinc plating, bade structure ke liye hot dip galvanising (tower, pole, frame).','स्टील को जंग से बचाना: छोटे पार्ट के लिए ज़िंक प्लेटिंग, बड़े स्ट्रक्चर के लिए हॉट डिप गैल्वनाइज़िंग (टावर, पोल, फ्रेम)।','Protecting steel from rust: zinc plating for small parts, hot dip galvanising for big structures (towers, poles, frames).'],
+['HDG me part ka size aur ainthan; sealed box me hawa ke hole zaroori. Plating me hydrogen embrittlement (hard bolt).','HDG में पार्ट का साइज़ और ऐंठन; सील्ड बॉक्स में हवा के होल ज़रूरी। प्लेटिंग में हाइड्रोजन एम्ब्रिटलमेंट (हार्ड बोल्ट)।','HDG affects part size and warps; sealed boxes need vent holes. Plating risks hydrogen embrittlement (hard bolts).']);
+P('anod','fin',['Anodising (aluminium)','एनोडाइज़िंग (एल्युमिनियम)','Anodising (aluminium)'],'any aluminium','10–25 µm',4,3,3,'Anodising tanks (sulphuric acid), dyeing and sealing',
+['Aluminium par sakht, jung rodhi aur rang wali parat. Electronics enclosure, panel, architectural.','एल्युमिनियम पर सख्त, जंग-रोधी और रंग वाली परत। इलेक्ट्रॉनिक्स एनक्लोज़र, पैनल, आर्किटेक्चरल।','A hard, corrosion resistant, coloured layer on aluminium. Electronics enclosures, panels, architectural work.'],
+['Sirf aluminium. Casting aur alag alloy me rang ka farak. Weld ke paas rang alag.','सिर्फ एल्युमिनियम। कास्टिंग और अलग अलॉय में रंग का फर्क। वेल्ड के पास रंग अलग।','Aluminium only. Colour varies between castings and alloys. Colour differs near welds.']);
+P('polish','fin',['Brushing, polishing, buffing (SS)','ब्रशिंग, पॉलिशिंग, बफिंग (SS)','Brushing, polishing, buffing (SS)'],'any','Ra 0.2–1.6 µm',3,2,3,'Belt grinder, satin / hairline brushing machine, buffing wheel, electropolish',
+['Stainless aur aluminium par satin, hairline, mirror finish. Kitchen, lift, railing, medical, food equipment.','स्टेनलेस और एल्युमिनियम पर सैटिन, हेयरलाइन, मिरर फिनिश। किचन, लिफ्ट, रेलिंग, मेडिकल, फूड इक्विपमेंट।','Satin, hairline and mirror finishes on stainless and aluminium. Kitchens, lifts, railings, medical and food equipment.'],
+['Weld seam ko pehle grind karna padta hai. Mirror finish bahut mehnga aur mehnat wala.','वेल्ड सीम को पहले ग्राइंड करना पड़ता है। मिरर फिनिश बहुत महँगा और मेहनत वाला।','Weld seams must be ground first. A mirror finish is costly and labour intensive.']);
+
+var LG=0;try{var qg=JSON.parse(localStorage.getItem('qg')||'{}');LG=qg.l===1||qg.l===2?qg.l:0}catch(e){}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function L3(a){return a[LG]}
+function R2(x,d){return (Math.round(x*Math.pow(10,d||2))/Math.pow(10,d||2))}
+function inr(x){if(!isFinite(x))return '—';var v=x<100?x.toFixed(2):x<10000?Math.round(x).toString():Math.round(x).toString();var s=v.split('.');var a=s[0],l=a.slice(-3),r=a.slice(0,-3);if(r)r=r.replace(/\B(?=(\d{2})+(?!\d))/g,',')+',';return '₹ '+r+l+(s[1]?'.'+s[1]:'')}
+/* materials: rho g/cm3, uts MPa, rate Rs/kg, minr x t, sh shear max mm, tp punch max mm */
+var MATS=[
+{id:'ms',n:'MS (mild steel) HR / plate',g:'ms',rho:7.85,uts:410,rate:62,minr:1.0,sh:12,tp:6,mag:1},
+{id:'crca',n:'MS CRCA sheet',g:'ms',rho:7.85,uts:340,rate:68,minr:0.8,sh:6,tp:6,mag:1},
+{id:'gi',n:'GI sheet (galvanised)',g:'ms',rho:7.85,uts:340,rate:75,minr:1.0,sh:4,tp:4,mag:1},
+{id:'ss304',n:'Stainless steel 304',g:'ss',rho:7.93,uts:600,rate:230,minr:1.5,sh:8,tp:3,mag:0},
+{id:'ss316',n:'Stainless steel 316',g:'ss',rho:7.98,uts:590,rate:330,minr:1.5,sh:8,tp:3,mag:0},
+{id:'al5052',n:'Aluminium 5052',g:'al',rho:2.68,uts:230,rate:330,minr:1.0,sh:8,tp:4,mag:0},
+{id:'brass',n:'Brass 70/30',g:'cu',rho:8.5,uts:340,rate:520,minr:0.8,sh:6,tp:3,mag:0},
+{id:'cu',n:'Copper (ETP)',g:'cu',rho:8.94,uts:220,rate:850,minr:0.5,sh:6,tp:3,mag:0}];
+function mat(id){for(var i=0;i<MATS.length;i++)if(MATS[i].id===id)return MATS[i];return MATS[0]}
+var THK=[0.5,0.8,1,1.2,1.5,2,2.5,3,4,5,6,8,10,12,16,20,25];
+var SWG={0.5:'25',0.8:'21',1:'19',1.2:'18',1.5:'16',2:'14',2.5:'12',3:'11',4:'8',5:'6',6:'4'};
+var USE=[
+[0.9,['Ducting, light covers, name plates, shims, small boxes','डक्टिंग, हल्के कवर, नेम प्लेट, शिम, छोटे बॉक्स','Ducting, light covers, name plates, shims, small boxes']],
+[1.3,['Electrical panels, covers, kitchen equipment, lift cladding, furniture','इलेक्ट्रिकल पैनल, कवर, किचन इक्विपमेंट, लिफ्ट क्लैडिंग, फर्नीचर','Electrical panels, covers, kitchen equipment, lift cladding, furniture']],
+[2.2,['Cabinets, enclosures, server racks, machine guards, light brackets','कैबिनेट, एनक्लोज़र, सर्वर रैक, मशीन गार्ड, हल्के ब्रैकेट','Cabinets, enclosures, server racks, machine guards, light brackets']],
+[3.5,['Chassis, trays, heavy brackets, machine covers, control panel frames','चेसिस, ट्रे, हेवी ब्रैकेट, मशीन कवर, कंट्रोल पैनल फ्रेम','Chassis, trays, heavy brackets, machine covers, control panel frames']],
+[5.5,['Frames, mounting plates, base plates, structural brackets','फ्रेम, माउंटिंग प्लेट, बेस प्लेट, स्ट्रक्चरल ब्रैकेट','Frames, mounting plates, base plates, structural brackets']],
+[11,['Machine plates, flanges, gussets, heavy brackets, base frames','मशीन प्लेट, फ्लैंज, गसेट, हेवी ब्रैकेट, बेस फ्रेम','Machine plates, flanges, gussets, heavy brackets, base frames']],
+[99,['Base plates, press and tool plates, heavy flanges, structural joints','बेस प्लेट, प्रेस और टूल प्लेट, हेवी फ्लैंज, स्ट्रक्चरल जॉइंट','Base plates, press and tool plates, heavy flanges, structural joints']]];
+function useFor(t){for(var i=0;i<USE.length;i++)if(t<=USE[i][0])return USE[i][1];return USE[USE.length-1][1]}
+function swg(t){return SWG[t]||'—'}
+function ipl(tb,x){/* log interp of [[t,v]] */var p=tb;if(x<=p[0][0])return p[0][1];if(x>=p[p.length-1][0])return p[p.length-1][1];for(var i=0;i<p.length-1;i++)if(x>=p[i][0]&&x<=p[i+1][0]){var f=(x-p[i][0])/(p[i+1][0]-p[i][0]);return Math.exp(Math.log(p[i][1])+f*(Math.log(p[i+1][1])-Math.log(p[i][1])))}}
+/* cutting speeds m/min */
+var SP={
+lms:[[0.5,40],[1,25],[1.5,15],[2,10],[3,5.5],[4,3.5],[5,2.6],[6,2.2],[8,1.5],[10,1.1],[12,0.9],[16,0.6],[20,0.4],[25,0.25]],
+lss:[[0.5,45],[1,28],[1.5,16],[2,10],[3,5.5],[4,3.5],[5,2.5],[6,1.8],[8,0.9],[10,0.5],[12,0.3],[20,0.1]],
+lal:[[0.5,40],[1,25],[1.5,15],[2,9.5],[3,5],[4,3],[5,2],[6,1.4],[8,0.7],[10,0.4],[16,0.12]],
+lcu:[[0.5,30],[1,15],[1.5,9],[2,6],[3,3],[4,1.8],[5,1.2],[6,0.8],[10,0.3]],
+plasma:[[1.5,5],[2,4.5],[3,3.5],[4,3],[5,2.7],[6,2.4],[8,1.8],[10,1.5],[12,1.2],[16,0.9],[20,0.65],[25,0.45],[30,0.3],[40,0.18]],
+oxy:[[5,0.6],[6,0.55],[10,0.45],[16,0.42],[20,0.38],[25,0.35],[40,0.3],[100,0.18]],
+wj:[[0.5,1.0],[1,0.7],[2,0.45],[3,0.32],[5,0.2],[6,0.17],[10,0.1],[12,0.08],[16,0.06],[20,0.045],[25,0.035],[50,0.015]]};
+var LMAX={ms:{1.5:8,3:16,6:25,12:40},ss:{1.5:5,3:10,6:20,12:40},al:{1.5:4,3:8,6:16,12:30},cu:{1.5:3,3:5,6:10,12:15}};
+var KWF={1.5:0.55,3:1,6:1.8,12:3.2};
+function lasMax(g,kw){return LMAX[g][kw]}
+function bestKw(g,t){var ks=[1.5,3,6,12];for(var i=0;i<ks.length;i++)if(lasMax(g,ks[i])>=t)return ks[i];return null}
+function speed(proc,m,t,kw){var v;
+ if(proc==='laser'){var tb=SP['l'+m.g];v=ipl(tb,t)*(KWF[kw]||1);if(t<=1.5)v=Math.min(v,60);return v}
+ if(proc==='plasma'){v=ipl(SP.plasma,t);return m.g==='ms'?v:v*0.85}
+ if(proc==='oxy')return ipl(SP.oxy,t);
+ if(proc==='wj'){var f={ms:1,ss:0.85,al:1.4,cu:0.9}[m.g];return ipl(SP.wj,t)*f}
+ return 0}
+function feasible(proc,m,t,kw){
+ if(proc==='laser'){return t<=lasMax(m.g,kw)&&t>=0.3}
+ if(proc==='plasma'){return m.g!=='cu'&&t>=1.5&&t<=(m.g==='ms'?40:30)}
+ if(proc==='oxy'){return m.id==='ms'&&t>=5&&t<=200}
+ if(proc==='wj')return t<=100;
+ if(proc==='shear')return t<=m.sh;
+ if(proc==='punch')return t<=m.tp;
+ return false}
+/* rating for cutting table: [level 0 no,1 poor,2 ok,3 best, reason index] */
+function rateCut(proc,m,t,kw){
+ if(!feasible(proc,m,t,kw)){var why=proc==='oxy'&&m.id!=='ms'?'mat':'thk';if(proc==='plasma'&&m.g==='cu')why='mat';return[0,why]}
+ if(proc==='laser'){if(t<=6)return[3,'lb'];if(t<=12)return[2,'lo'];return[1,'lp']}
+ if(proc==='plasma'){if(t<3)return[1,'pp'];if(t<6)return[1,'pp2'];if(t<=25)return[3,'pb'];return[2,'po']}
+ if(proc==='oxy'){if(t<12)return[1,'op'];if(t<20)return[2,'oo'];return[3,'ob']}
+ if(proc==='wj'){if(t>25)return[3,'wb'];return[2,'wo']}
+ if(proc==='shear')return[3,'sb'];
+ if(proc==='punch'){if(t<=3)return[3,'tb'];return[2,'to']}}
+var RS={
+thk:['Is thickness ke liye nahi bana / limit se bahar','इस थिकनेस के लिए नहीं बना / लिमिट से बाहर','Not suited to this thickness / beyond its limit'],
+mat:['Is material par kaam nahi karta','इस मटेरियल पर काम नहीं करता','Does not work on this material'],
+lb:['Sabse achha: saaf edge, tez, tight tolerance','सबसे अच्छा: साफ किनारा, तेज़, टाइट टॉलरेंस','Best choice: clean edge, fast, tight tolerance'],
+lo:['Kaam karta hai par dheema aur zyada power (kW) chahiye','काम करता है पर धीमा और ज़्यादा पावर (kW) चाहिए','Works, but slower and needs more power (kW)'],
+lp:['Possible lekin bahut dheema aur mehnga: plasma dekho','संभव लेकिन बहुत धीमा और महँगा: प्लाज़्मा देखें','Possible but very slow and costly: consider plasma'],
+pp:['Patli sheet me garmi se ainthti hai, laser lo','पतली शीट में गर्मी से ऐंठती है, लेज़र लें','Thin sheet warps from heat; use laser'],
+pp2:['Chalta hai par edge ruff aur ainthan: laser behtar','चलता है पर किनारा रफ और ऐंठन: लेज़र बेहतर','Works but a rough edge and distortion; laser is better'],
+pb:['Is moti plate ke liye tez aur sasta','इस मोटी प्लेट के लिए तेज़ और सस्ता','Fast and low-cost for this plate thickness'],
+po:['Chalta hai, edge par machining allowance rakho','चलता है, किनारे पर मशीनिंग अलाउंस रखें','Works; leave machining allowance on the edge'],
+op:['Plasma ya laser tez aur saaf','प्लाज़्मा या लेज़र तेज़ और साफ','Plasma or laser is faster and cleaner'],
+oo:['Chalta hai, plasma tez','चलता है, प्लाज़्मा तेज़','Works; plasma is faster'],
+ob:['Is moti plate ke liye sabse sasta','इस मोटी प्लेट के लिए सबसे सस्ता','The cheapest for this thick plate'],
+wb:['Bahut moti plate aur heat-free ke liye achha','बहुत मोटी प्लेट और हीट-फ्री के लिए अच्छा','Good for very thick plate and heat-free cutting'],
+wo:['Chalta hai, par dheema aur mehnga. Heat-sensitive ya mixed material ke liye','चलता है, पर धीमा और महँगा। हीट-सेंसिटिव या मिक्स्ड मटेरियल के लिए','Works but slow and costly. For heat-sensitive or mixed materials'],
+sb:['Seedhi line ke blank ke liye sabse sasta','सीधी लाइन के ब्लैंक के लिए सबसे सस्ता','The cheapest for straight-line blanks'],
+tb:['Bahut saare hole / slot ho to sabse tez aur sasta','बहुत सारे होल / स्लॉट हों तो सबसे तेज़ और सस्ता','Fastest and cheapest when there are many holes or slots'],
+to:['Chalta hai, par heavy tonnage press chahiye','चलता है, पर हेवी टनेज प्रेस चाहिए','Works but needs a heavy-tonnage press']};
+var PN={laser:['Laser (fiber)','लेज़र (फाइबर)','Laser (fiber)'],plasma:['Plasma','प्लाज़्मा','Plasma'],oxy:['Oxy-fuel (gas)','ऑक्सी-फ्यूल (गैस)','Oxy-fuel (gas)'],wj:['Waterjet','वॉटरजेट','Waterjet'],shear:['Shearing','शियरिंग','Shearing'],punch:['Turret punch','टरेट पंच','Turret punch']};
+/* bending */
+var VST=[4,5,6,8,10,12,16,20,25,32,40,50,63,80,100,125,160];
+function vDie(t){var raw=t<=8?8*t:t<=10?10*t:12*t;for(var i=0;i<VST.length;i++)if(VST[i]>=raw*0.98)return VST[i];return VST[VST.length-1]}
+function bendInfo(m,t){var V=vDie(t),R=Math.max(0.16*V,m.minr*t),rt=R/t,K=rt<1?0.33:rt<=3?0.4:0.5;
+ var kn=1.42*m.uts*t*t/V,tons=kn/9.81,BA=Math.PI/2*(R+K*t),BD=2*(R+t)-BA;
+ return{V:V,R:R,K:K,kn:kn,tons:tons,rec:tons*1.2,flange:0.7*V,BA:BA,BD:BD}}
+function pressSize(tons){var s=[20,30,40,60,80,100,125,160,200,250,320,400,600,800,1000];for(var i=0;i<s.length;i++)if(s[i]>=tons)return s[i];return Math.ceil(tons/100)*100}
+function gasFor(m,t){if(m.g==='ms')return t<=4?['Nitrogen / air (clean edge)','नाइट्रोजन / एयर (साफ किनारा)','Nitrogen / air (clean edge)']:['Oxygen (faster, oxide edge)','ऑक्सीजन (तेज़, ऑक्साइड किनारा)','Oxygen (faster, oxide edge)'];
+ if(m.g==='ss')return['Nitrogen (bright, oxide free edge)','नाइट्रोजन (चमकदार, ऑक्साइड-फ्री किनारा)','Nitrogen (bright, oxide free edge)'];
+ if(m.g==='al')return['Nitrogen or air','नाइट्रोजन या एयर','Nitrogen or air'];
+ return['Nitrogen (reflective metal, use anti-reflection laser)','नाइट्रोजन (रिफ्लेक्टिव मेटल, एंटी-रिफ्लेक्शन लेज़र)','Nitrogen (reflective metal, use anti-reflection laser)']}
+/* ===== cost ===== */
+var RATE0={laser15:2000,laser3:2800,laser6:3800,laser12:5500,plasma:1400,oxy:1000,wj:3500,punch:1500,shear:500,pb:900,handling:3,scrapPct:40,setupCut:600,setupPunch:900,setupPb:900,mig:150,spot:4,oh:12,profit:15};
+var FIN=[['none',['Koi nahi','कोई नहीं','None'],0,'m2'],['powder',['Powder coating (₹/m²)','पाउडर कोटिंग (₹/m²)','Powder coating (₹/m²)'],140,'m2'],['paint',['Paint (₹/m²)','पेंट (₹/m²)','Paint (₹/m²)'],110,'m2'],['zinc',['Zinc plating (₹/kg)','ज़िंक प्लेटिंग (₹/kg)','Zinc plating (₹/kg)'],35,'kg'],['hdg',['Hot dip galvanising (₹/kg)','हॉट डिप गैल्वनाइज़िंग (₹/kg)','Hot dip galvanising (₹/kg)'],28,'kg'],['anod',['Anodising (₹/m²)','एनोडाइज़िंग (₹/m²)','Anodising (₹/m²)'],260,'m2'],['polish',['Brushing / satin (₹/m²)','ब्रशिंग / सैटिन (₹/m²)','Brushing / satin (₹/m²)'],180,'m2']];
+var RT={};function rtLoad(){RT={};for(var k in RATE0)RT[k]=RATE0[k];try{var o=JSON.parse(localStorage.getItem('ppiSM1')||'{}');for(var k2 in o)if(k2 in RT)RT[k2]=+o[k2]}catch(e){}}
+function laserRate(kw){return RT['laser'+(kw===1.5?'15':kw)]}
+function pierceS(proc,m,t){if(proc==='laser'){if(m.g==='ms')return t<=3?0.3:t<=6?0.7:t<=10?2:t<=16?5:9;return t<=3?0.3:t<=6?1:t<=10?3:6}
+ if(proc==='plasma')return 0.5+0.12*t;if(proc==='wj')return 1+0.5*t;if(proc==='oxy')return 6+0.5*t;return 0}
+function costFor(proc,I){var m=mat(I.mat),t=I.t,kw=I.kw,res={proc:proc,ok:false,why:''};
+ var shapeOK=true;
+ if((proc==='punch'||proc==='shear')&&I.shape==='complex'){res.why=['Complex outline: ye process nahi','कॉम्प्लेक्स आउटलाइन: ये प्रोसेस नहीं','Complex outline: not suitable'][LG];return res}
+ if(!feasible(proc,m,t,kw)){res.why=RS[(proc==='oxy'&&m.id!=='ms')?'mat':'thk'][LG];return res}
+ var wt=I.L*I.W*t*m.rho/1e6;/* kg per blank */
+ var nest=Math.max(0.3,I.nest/100);var gross=wt/nest;
+ var matC=gross*m.rate*I.rateMul-(gross-wt)*m.rate*I.rateMul*RT.scrapPct/100;
+ var holes=I.holes,hd=I.hd,cutLen=2*(I.L+I.W)+holes*Math.PI*hd+I.extra;
+ var pierces=1+holes+(I.extra>0?1:0);
+ var mins,rate,setup;
+ if(proc==='punch'||proc==='shear'){var shT=0.3+(proc==='shear'?0:0);var hits=holes*0.014;mins=shT+(proc==='punch'?hits:0)+(proc==='shear'&&holes>0?holes*0.35:0);rate=proc==='punch'?RT.punch:RT.shear;setup=proc==='punch'?RT.setupPunch:RT.setupCut;
+  if(proc==='shear'&&holes>0){res.note=['Shear me hole drill karne padte hain (dheema).','शियर में होल ड्रिल करने पड़ते हैं (धीमा)।','Holes must be drilled after shearing (slow).'][LG];mins+=0}
+  rate=proc==='punch'?RT.punch:RT.shear;}
+ else{var v=speed(proc,m,t,kw);mins=cutLen/1000/v+pierces*pierceS(proc,m,t)/60+0.4;rate=proc==='laser'?laserRate(kw):RT[proc];setup=RT.setupCut}
+ var cut=mins*rate/60;
+ var bendC=0,bsetup=0;if(I.bends>0){var sec=10+1.5*t;bendC=(I.bends*sec+20)/3600*RT.pb;bsetup=RT.setupPb}
+ var weld=I.weldLen/1000*RT.mig+I.spots*RT.spot;
+ var fin=0,f=null;for(var i=0;i<FIN.length;i++)if(FIN[i][0]===I.fin)f=FIN[i];
+ var area=2*I.L*I.W/1e6*(I.bends>0?1.15:1);if(f&&f[0]!=='none'){var rr=I.finRate;fin=f[3]==='m2'?area*rr:wt*rr}
+ var other=I.hw+RT.handling;
+ var per=matC+cut+bendC+weld+fin+other,setupB=setup+bsetup;
+ var per2=per*(1+RT.oh/100)*(1+RT.profit/100);
+ res.ok=true;res.wt=wt;res.gross=gross;res.mat=matC;res.cut=cut;res.bend=bendC;res.weld=weld;res.fin=fin;res.other=other;res.mins=mins;res.setupB=setupB;res.per=per;res.unit=function(q){return (per+setupB/q)*(1+RT.oh/100)*(1+RT.profit/100)};res.price=res.unit(I.qty);res.total=res.price*I.qty;res.cutLen=cutLen;res.area=area;
+ return res}
+function dieCost(I){var cutcm=(2*(I.L+I.W)+I.holes*Math.PI*I.hd+I.extra)/10;return 100000+100*cutcm+25000*I.bends}
+
+var K={
+sub:['Free Quality Tool','मुफ़्त क्वालिटी टूल','Free Quality Tool'],home:['← Home','← होम','← Home'],
+phsub:['Sheet metal guide, process aur cost','शीट मेटल गाइड, प्रोसेस और कॉस्ट','Sheet metal guide, processes and cost'],
+h1:['Sheet Metal Gyan','शीट मेटल ज्ञान','Sheet Metal Guide'],
+lead:['Thickness ke hisaab se kaunsa process, kaunsi machine, kaunsa material kab lagana hai, aur part kitne me banega. Sab ek jagah.','थिकनेस के हिसाब से कौन सा प्रोसेस, कौन सी मशीन, कौन सा मटेरियल कब लगाना है, और पार्ट कितने में बनेगा। सब एक जगह।','Which process, which machine and which material to use at each thickness, and what a part will cost. All in one place.'],
+lgm:['Material','मटेरियल','Material'],lgt:['Thickness (mm)','थिकनेस (mm)','Thickness (mm)'],
+tth:['📏 Thickness ke hisaab se','📏 थिकनेस के हिसाब से','📏 By thickness'],tpr:['⚙️ Process aur Machine','⚙️ प्रोसेस और मशीन','⚙️ Processes & machines'],tco:['💰 Cost / Kitne me banega','💰 कॉस्ट / कितने में बनेगा','💰 Cost estimate'],tds:['📐 Design rules','📐 डिज़ाइन रूल','📐 Design rules'],
+sums:['Aapke thickness ke liye','आपके थिकनेस के लिए','For your thickness'],
+swt:['Weight','वज़न','Weight'],sswg:['Gauge (SWG, lagbhag)','गेज (SWG, लगभग)','Gauge (SWG, approx)'],skw:['Laser power chahiye','लेज़र पावर चाहिए','Laser power needed'],sgas:['Laser gas','लेज़र गैस','Laser gas'],
+nokw:['12 kW se zyada ya plasma / gas better','12 kW से ज़्यादा या प्लाज़्मा / गैस बेहतर','Above 12 kW; plasma or gas is better'],
+scut:['Cutting: kaunsa process','कटिंग: कौन सा प्रोसेस','Cutting: which process'],sbend:['Bending (press brake)','बेंडिंग (प्रेस ब्रेक)','Bending (press brake)'],suse:['Aam taur par kahan use hota hai','आम तौर पर कहाँ इस्तेमाल होता है','Typically used for'],
+cpr:['Process','प्रोसेस','Process'],crt:['Rating','रेटिंग','Rating'],cspd:['Speed (m/min)','स्पीड (m/min)','Speed (m/min)'],cwhy:['Kyun','क्यों','Why'],
+rb:['Best','Best','Best'],ro:['Theek','ठीक','OK'],rp:['Kamzor','कमज़ोर','Weak'],rn:['Nahi','नहीं','No'],
+bV:['V-die','V-डाई','V-die'],bR:['Min inside radius','मिन इनसाइड रेडियस','Min inside radius'],bF:['Min flange','मिन फ्लैंज','Min flange'],bT:['Force (ton / metre)','फोर्स (टन / मीटर)','Force (ton / metre)'],bP:['Press (1 m part)','प्रेस (1 m पार्ट)','Press (1 m part)'],bK:['K-factor','K-फैक्टर','K-factor'],bBD:['Bend deduction 90°','बेंड डिडक्शन 90°','Bend deduction 90°'],
+bnote:['Poora flat length, bend order aur multi-bend ke liye "Bending Calculator" kholo.','पूरी फ्लैट लेंथ, बेंड ऑर्डर और मल्टी-बेंड के लिए "बेंडिंग कैलकुलेटर" खोलें।','For the full flat length, bend order and multi-bend parts, open the Bending Calculator.'],
+bopen:['Bending Calculator kholo →','बेंडिंग कैलकुलेटर खोलें →','Open Bending Calculator →'],
+sall:['Sab thickness ek table me','सब थिकनेस एक टेबल में','All thicknesses in one table'],
+cT:['Thickness','थिकनेस','Thickness'],cG:['SWG','SWG','SWG'],cW:['kg / m²','kg / m²','kg / m²'],cC:['Best cutting','बेस्ट कटिंग','Best cutting'],cB:['V-die · ton/m','V-डाई · टन/m','V-die · ton/m'],
+flowh:['Ek part kaise banta hai (aam order)','एक पार्ट कैसे बनता है (आम क्रम)','How a part is made (usual order)'],
+flow:['Design / drawing → DXF flat pattern','ड्रॉइंग / डिज़ाइन → DXF फ्लैट पैटर्न','Design / drawing → DXF flat pattern','Material kharido, MTC check','मटेरियल खरीदें, MTC चेक','Buy material, check the MTC','Cutting: laser / plasma / punch / shear','कटिंग: लेज़र / प्लाज़्मा / पंच / शियर','Cutting: laser / plasma / punch / shear','Deburr aur edge saaf','डीबर और किनारा साफ','Deburr and clean edges','Bending: press brake','बेंडिंग: प्रेस ब्रेक','Bending: press brake','Welding: MIG / TIG / spot','वेल्डिंग: MIG / TIG / स्पॉट','Welding: MIG / TIG / spot','Grinding aur cleaning','ग्राइंडिंग और क्लीनिंग','Grinding and cleaning','Finish: powder coat / plating / polish','फिनिश: पाउडर कोट / प्लेटिंग / पॉलिश','Finish: powder coat / plating / polish','Assembly (nut, rivet, hardware)','असेंबली (नट, रिवेट, हार्डवेयर)','Assembly (nuts, rivets, hardware)','Inspection aur packing','इंस्पेक्शन और पैकिंग','Inspection and packing'],
+gall:['Sab','सब','All'],gcut:['Cutting','कटिंग','Cutting'],gform:['Forming / Bending','फॉर्मिंग / बेंडिंग','Forming / bending'],gjoin:['Joining / Welding','जोड़ना / वेल्डिंग','Joining / welding'],gfin:['Finishing','फिनिश','Finishing'],
+pthk:['Thickness','थिकनेस','Thickness'],ptol:['Tolerance','टॉलरेंस','Tolerance'],pmach:['Machine','मशीन','Machine'],pq:['Quality / accuracy','क्वालिटी / एक्यूरेसी','Quality / accuracy'],psp:['Speed','स्पीड','Speed'],pco:['Cost','कॉस्ट','Cost'],puse:['Kab use karein','कब इस्तेमाल करें','When to use'],pav:['Kab nahi','कब नहीं','When not'],
+ccost:['Part ka cost nikalo','पार्ट का कॉस्ट निकालें','Estimate part cost'],cnote:['Rate India ke aam market ke hisaab se andaaza hain. Apne supplier aur vendor ke rate "Rate badlo" me daalo.','रेट भारत के आम मार्केट के हिसाब से अंदाज़ा हैं। अपने सप्लायर और वेंडर के रेट "रेट बदलो" में डालें।','Rates are indicative for the Indian market. Enter your own supplier and vendor rates under "Edit rates".'],
+iL:['Blank length L (mm)','ब्लैंक लंबाई L (mm)','Blank length L (mm)'],iW:['Blank width W (mm)','ब्लैंक चौड़ाई W (mm)','Blank width W (mm)'],iq:['Quantity (nos)','संख्या (नग)','Quantity (nos)'],ih:['Holes (nos)','होल (नग)','Holes (nos)'],ihd:['Hole dia (mm)','होल डायमीटर (mm)','Hole dia (mm)'],iex:['Extra cut length (mm)','एक्स्ट्रा कट लेंथ (mm)','Extra cut length (mm)'],ish:['Outline','आउटलाइन','Outline'],irect:['Rectangle','रेक्टेंगल','Rectangle'],icx:['Complex shape','कॉम्प्लेक्स शेप','Complex shape'],ib:['Bends (nos)','बेंड (नग)','Bends (nos)'],iwl:['Weld length (mm)','वेल्ड लेंथ (mm)','Weld length (mm)'],isp:['Spot welds (nos)','स्पॉट वेल्ड (नग)','Spot welds (nos)'],ihw:['Hardware / insert (₹ per part)','हार्डवेयर / इंसर्ट (₹ प्रति पार्ट)','Hardware / inserts (₹ per part)'],ifn:['Finish','फिनिश','Finish'],ifr:['Finish rate','फिनिश रेट','Finish rate'],ikw:['Laser power (kW)','लेज़र पावर (kW)','Laser power (kW)'],inest:['Nesting efficiency (%)','नेस्टिंग एफिशिएंसी (%)','Nesting efficiency (%)'],imr:['Material rate (₹ / kg)','मटेरियल रेट (₹ / kg)','Material rate (₹ / kg)'],
+rtedit:['Rate badlo (machine, labour, profit)','रेट बदलो (मशीन, लेबर, प्रॉफिट)','Edit rates (machine, labour, profit)'],rtreset:['Default rate wapas','डिफ़ॉल्ट रेट वापस','Reset to default'],
+cbest:['Sabse sasta tareeka','सबसे सस्ता तरीका','Cheapest way'],cper:['per part','प्रति पार्ट','per part'],ctot:['Kul batch','कुल बैच','Batch total'],cwt:['Blank weight','ब्लैंक वज़न','Blank weight'],
+cbk:['Cost ka breakup (per part)','कॉस्ट का ब्रेकअप (प्रति पार्ट)','Cost breakdown (per part)'],bkm:['Material (scrap credit ke baad)','मटेरियल (स्क्रैप क्रेडिट के बाद)','Material (after scrap credit)'],bkc:['Cutting','कटिंग','Cutting'],bkb:['Bending','बेंडिंग','Bending'],bkw:['Welding','वेल्डिंग','Welding'],bkf:['Finish','फिनिश','Finish'],bko:['Hardware + handling','हार्डवेयर + हैंडलिंग','Hardware + handling'],bks:['Setup (batch ka, per part)','सेटअप (बैच का, प्रति पार्ट)','Setup (batch, per part)'],bkoh:['Overhead + profit','ओवरहेड + प्रॉफिट','Overhead + profit'],bkt:['Price per part','प्रति पार्ट कीमत','Price per part'],
+ccmp:['Process ka comparison (isi part ke liye)','प्रोसेस की तुलना (इसी पार्ट के लिए)','Process comparison (for this part)'],cqty:['Quantity badhne par rate','क्वांटिटी बढ़ने पर रेट','Price as quantity grows'],cstamp:['Press tool (die) kab sasta padega','प्रेस टूल (डाई) कब सस्ता पड़ेगा','When a press tool (die) pays off'],
+cstx:['Andaaza: tool ka kharcha ₹ {D}. Press tool se per part lagbhag ₹ {S}. Break-even lagbhag {Q} pieces par.','अंदाज़ा: टूल का खर्चा ₹ {D}। प्रेस टूल से प्रति पार्ट लगभग ₹ {S}। ब्रेक-ईवन लगभग {Q} पीस पर।','Estimate: tool cost ₹ {D}. A press tool gives about ₹ {S} per part. Break-even is around {Q} pieces.'],
+cstn:['Press tool abhi sasta nahi padta (ya bahut zyada quantity chahiye). Tool ka quote vendor se lo.','प्रेस टूल अभी सस्ता नहीं पड़ता (या बहुत ज़्यादा क्वांटिटी चाहिए)। टूल का कोटेशन वेंडर से लें।','A press tool does not pay off yet (or needs a much higher quantity). Get a tool quote from a vendor.'],
+cdis:['Ye kaam ka andaaza hai, final quotation nahi. Packing, freight aur GST alag. Drawing, tolerance aur finish ke hisaab se rate badalte hain.','यह काम का अंदाज़ा है, फाइनल कोटेशन नहीं। पैकिंग, फ्रेट और GST अलग। ड्रॉइंग, टॉलरेंस और फिनिश के हिसाब से रेट बदलते हैं।','This is a working estimate, not a final quotation. Packing, freight and GST are extra. Rates change with the drawing, tolerance and finish.'],
+dh:['Design rules (aapke material aur thickness ke liye)','डिज़ाइन रूल (आपके मटेरियल और थिकनेस के लिए)','Design rules (for your material and thickness)'],
+dr:['Rule','रूल','Rule'],dv:['Value','वैल्यू','Value'],
+d1:['Minimum hole (laser)','मिनिमम होल (लेज़र)','Minimum hole (laser)'],d2:['Minimum hole (punch)','मिनिमम होल (पंच)','Minimum hole (punch)'],d3:['Hole se edge ki doori','होल से किनारे की दूरी','Hole to edge distance'],d4:['Hole se hole ki doori','होल से होल की दूरी','Hole to hole distance'],d5:['Hole se bend line ki doori','होल से बेंड लाइन की दूरी','Hole to bend line distance'],d6:['Minimum flange (bend ke baad)','मिनिमम फ्लैंज (बेंड के बाद)','Minimum flange (after bend)'],d7:['Minimum inside bend radius','मिनिमम इनसाइड बेंड रेडियस','Minimum inside bend radius'],d8:['Bend relief (chaudai × gaharai)','बेंड रिलीफ (चौड़ाई × गहराई)','Bend relief (width × depth)'],d9:['Minimum slot / tab chaudai','मिनिमम स्लॉट / टैब चौड़ाई','Minimum slot / tab width'],d10:['Laser kerf (kata hua chauda)','लेज़र केर्फ (कटी हुई चौड़ाई)','Laser kerf (cut width)'],d11:['Plasma kerf','प्लाज़्मा केर्फ','Plasma kerf'],d12:['Waterjet kerf','वॉटरजेट केर्फ','Waterjet kerf'],d13:['Bend angle tolerance','बेंड एंगल टॉलरेंस','Bend angle tolerance'],d14:['Grain direction','ग्रेन डायरेक्शन','Grain direction'],
+d14v:['Bend ko rolling direction ke 90° par rakho (crack kam)','बेंड को रोलिंग डायरेक्शन के 90° पर रखें (क्रैक कम)','Put bends at 90° to the rolling direction (fewer cracks)'],
+d13v:['±1° (CNC press brake par ±0.5° mumkin)','±1° (CNC प्रेस ब्रेक पर ±0.5° संभव)','±1° (±0.5° possible on a CNC press brake)'],
+fh:['Force calculator','फोर्स कैलकुलेटर','Force calculator'],fp:['Punching: hole dia (mm)','पंचिंग: होल डायमीटर (mm)','Punching: hole dia (mm)'],fs:['Shearing: cut length (mm)','शियरिंग: कट लेंथ (mm)','Shearing: cut length (mm)'],fpr:['Punching force','पंचिंग फोर्स','Punching force'],fsr:['Shearing force','शियरिंग फोर्स','Shearing force'],frec:['Machine capacity (×1.3 margin)','मशीन कैपेसिटी (×1.3 मार्जिन)','Machine capacity (×1.3 margin)'],
+fn:['Shear strength ≈ 0.7 × UTS. Shear blade rake 2° maana hai. Hamesha machine ki rating se compare karo.','शियर स्ट्रेंथ ≈ 0.7 × UTS। शियर ब्लेड रेक 2° माना है। हमेशा मशीन की रेटिंग से तुलना करें।','Shear strength ≈ 0.7 × UTS. A 2° blade rake is assumed. Always compare with the machine rating.'],
+disc:['Ye guide hai: asli machine, operator, tooling aur material lot ke hisaab se speed, tolerance aur cost badalte hain. Production se pehle trial lo.','यह गाइड है: असली मशीन, ऑपरेटर, टूलिंग और मटेरियल लॉट के हिसाब से स्पीड, टॉलरेंस और कॉस्ट बदलते हैं। प्रोडक्शन से पहले ट्रायल लें।','This is a guide: speed, tolerance and cost change with the actual machine, operator, tooling and material lot. Run a trial before production.'],
+bprint:['🖨️ Print / PDF','🖨️ प्रिंट / PDF','🖨️ Print / PDF'],pf:['© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com','© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com','© 2026 Padhopadao India · Founder: Ajay Yadav · www.padhopadaoindia.com'],
+thk:['Is thickness par ye nahi','इस थिकनेस पर ये नहीं','Not at this thickness'],nopr:['Is combination ke liye process nahi mila.','इस कॉम्बिनेशन के लिए प्रोसेस नहीं मिला।','No process found for this combination.']
+};
+function t(k){var v=K[k];return v?v[LG]:''}
+var TAB='th',G='all';
+function selMat(){return mat($('gm').value)}
+function selT(){var v=+$('gt').value;return v>0?v:2}
+function pill(l){return '<span class="rp r'+l+'">'+[t('rn'),t('rp'),t('ro'),t('rb')][l]+'</span>'}
+function dots(n){var s='';for(var i=1;i<=5;i++)s+='<i class="'+(i<=n?'on':'')+'"></i>';return '<span class="dt">'+s+'</span>'}
+function thRender(){var m=selMat(),tt=selT(),kw=bestKw(m.g,tt),bi=bendInfo(m,tt),h='';
+ var wkg=tt*m.rho;
+ h+='<div class="card"><h2>'+t('sums')+': '+esc(m.n)+', '+tt+' mm</h2><div class="tiles">'+
+ '<div><small>'+t('swt')+'</small><b>'+R2(wkg,2)+' <i>kg/m²</i></b></div>'+
+ '<div><small>'+t('sswg')+'</small><b>'+swg(tt)+'</b></div>'+
+ '<div><small>'+t('skw')+'</small><b class="sm">'+(kw?kw+' kW':t('nokw'))+'</b></div>'+
+ '<div><small>'+t('sgas')+'</small><b class="sm">'+L3(gasFor(m,tt))+'</b></div></div>';
+ h+='<h3>'+t('scut')+'</h3><div class="cl">';
+ var kk=kw||12;
+ ['laser','plasma','oxy','wj','shear','punch'].forEach(function(p){var r=rateCut(p,m,tt,kk),sp='';
+  if(r[0]>0&&p!=='shear'&&p!=='punch')sp=R2(speed(p,m,tt,kk),2)+' m/min';
+  var nm=L3(PN[p])+(p==='laser'&&kw?' '+kw+' kW':'');
+  h+='<div class="cr"><div class="ch"><b>'+nm+'</b>'+pill(r[0])+'</div>'+(sp?'<small class="sp">'+t('cspd').split(' (')[0]+': '+sp+'</small>':'')+'<div class="wh2">'+L3(RS[r[1]])+'</div></div>'});
+ h+='</div>';
+ h+='<h3>'+t('sbend')+'</h3><div class="tiles"><div><small>'+t('bV')+'</small><b>'+bi.V+' <i>mm</i></b></div><div><small>'+t('bR')+'</small><b>'+R2(bi.R,1)+' <i>mm</i></b></div><div><small>'+t('bF')+'</small><b>'+R2(bi.flange,1)+' <i>mm</i></b></div><div><small>'+t('bT')+'</small><b>'+R2(bi.tons,1)+'</b></div><div><small>'+t('bP')+'</small><b>'+pressSize(bi.rec)+' <i>ton</i></b></div><div><small>'+t('bK')+'</small><b>'+bi.K+'</b></div><div><small>'+t('bBD')+'</small><b>'+R2(bi.BD,2)+' <i>mm</i></b></div></div>';
+ h+='<p class="note">'+t('bnote')+' <a href="bending.html">'+t('bopen')+'</a></p>';
+ h+='<h3>'+t('suse')+'</h3><p>'+L3(useFor(tt))+'</p></div>';
+ h+='<div class="card"><h2>'+t('sall')+'</h2><div class="tw" style="max-height:440px;overflow-y:auto"><table class="tb" style="min-width:0"><tr><th>'+t('cT')+'</th><th>'+t('cG')+'</th><th>'+t('cW')+'</th><th>'+t('cC')+'</th><th>'+t('cB')+'</th></tr>';
+ var near=0,bd=1e9;THK.forEach(function(x,i){if(Math.abs(x-tt)<bd){bd=Math.abs(x-tt);near=i}});
+ THK.forEach(function(x,i){var b2=bendInfo(m,x),k2=bestKw(m.g,x),best=[];
+  ['laser','plasma','oxy','wj'].forEach(function(p){var r=rateCut(p,m,x,k2||12);if(r[0]===3)best.push(L3(PN[p]).split(' ')[0])});
+  if(!best.length)['laser','plasma','wj'].forEach(function(p){var r=rateCut(p,m,x,k2||12);if(r[0]>=2)best.push(L3(PN[p]).split(' ')[0])});
+  h+='<tr'+(i===near?' class="hit"':'')+'><td>'+x+'</td><td>'+swg(x)+'</td><td>'+R2(x*m.rho,1)+'</td><td>'+(best.join(', ')||'—')+'</td><td>'+b2.V+' · '+R2(b2.tons,1)+'</td></tr>'});
+ h+='</table></div></div>';
+ $('thbox').innerHTML=h}
+function prRender(){
+ var F=K.flow,list='';for(var i=0;i<F.length;i+=3)list+='<li>'+F[i+LG]+'</li>';
+ var gs=[['all','gall'],['cut','gcut'],['form','gform'],['join','gjoin'],['fin','gfin']];
+ var h='<div class="card"><h2>'+t('flowh')+'</h2><ol class="how">'+list+'</ol></div><div class="chips" id="gchips">'+gs.map(function(x){return '<button type="button" class="'+(x[0]===G?'on':'')+'" data-g="'+x[0]+'">'+t(x[1])+'</button>'}).join('')+'</div>';
+ PR.filter(function(p){return G==='all'||p.g===G}).forEach(function(p){
+  h+='<div class="card pc"><div class="rh"><h2>'+L3(p.n)+'</h2><span class="pill">'+t('g'+p.g)+'</span></div>'+
+  '<div class="tiles"><div><small>'+t('pthk')+'</small><b class="sm">'+esc(p.thk)+'</b></div><div><small>'+t('ptol')+'</small><b class="sm">'+esc(p.tol)+'</b></div></div>'+
+  '<div class="bars"><span>'+t('pq')+'</span>'+dots(p.q)+'<span>'+t('psp')+'</span>'+dots(p.sp)+'<span>'+t('pco')+'</span>'+dots(p.co)+'</div>'+
+  '<p class="mc"><b>'+t('pmach')+':</b> '+esc(p.mach)+'</p><p><b class="gd">'+t('puse')+':</b> '+L3(p.use)+'</p><p><b class="rd">'+t('pav')+':</b> '+L3(p.avoid)+'</p></div>'});
+ $('prbox').innerHTML=h}
+/* ---- cost UI ---- */
+var CF=[['L','iL',400],['W','iW',200],['qty','iq',100],['holes','ih',8],['hd','ihd',10],['extra','iex',0],['bends','ib',2],['weldLen','iwl',0],['spots','isp',0],['hw','ihw',0],['nest','inest',75]];
+function coBuild(){var h='<div class="g two">'+CF.map(function(c){return '<label class="f" for="ci_'+c[0]+'"><span>'+t(c[1])+'</span><input id="ci_'+c[0]+'" type="number" inputmode="decimal" step="any" min="0" value="'+c[2]+'"></label>'}).join('')+'</div>';
+ h+='<div class="g" style="margin-top:10px"><label class="f" for="ci_shape"><span>'+t('ish')+'</span><select id="ci_shape"><option value="rect">'+t('irect')+'</option><option value="complex">'+t('icx')+'</option></select></label>'+
+ '<label class="f" for="ci_kw"><span>'+t('ikw')+'</span><select id="ci_kw"><option>1.5</option><option selected>3</option><option>6</option><option>12</option></select></label>'+
+ '<label class="f" for="ci_fin"><span>'+t('ifn')+'</span><select id="ci_fin">'+FIN.map(function(f){return '<option value="'+f[0]+'">'+L3(f[1])+'</option>'}).join('')+'</select></label>'+
+ '<label class="f" for="ci_finRate"><span>'+t('ifr')+'</span><input id="ci_finRate" type="number" inputmode="decimal" step="any" min="0" value="0"></label>'+
+ '<label class="f" for="ci_rate"><span>'+t('imr')+'</span><input id="ci_rate" type="number" inputmode="decimal" step="any" min="0" value="62"></label></div>';
+ var rl=[['laser15','Laser 1.5 kW ₹/hr'],['laser3','Laser 3 kW ₹/hr'],['laser6','Laser 6 kW ₹/hr'],['laser12','Laser 12 kW ₹/hr'],['plasma','Plasma ₹/hr'],['oxy','Oxy-fuel ₹/hr'],['wj','Waterjet ₹/hr'],['punch','Turret punch ₹/hr'],['shear','Shear / drill ₹/hr'],['pb','Press brake ₹/hr'],['handling','Handling + deburr ₹/part'],['scrapPct','Scrap value % of material rate'],['setupCut','Setup cutting ₹/batch'],['setupPunch','Setup punch ₹/batch'],['setupPb','Setup bending ₹/batch'],['mig','MIG weld ₹/metre'],['spot','Spot weld ₹ each'],['oh','Overhead %'],['profit','Profit %']];
+ h+='<details class="rte"><summary>'+t('rtedit')+'</summary><div class="g">'+rl.map(function(r){return '<label class="f" for="rt_'+r[0]+'"><span>'+r[1]+'</span><input id="rt_'+r[0]+'" type="number" inputmode="decimal" step="any" min="0" value="'+RT[r[0]]+'"></label>'}).join('')+'</div><button type="button" class="auto" id="rtreset" style="margin-top:8px">'+t('rtreset')+'</button></details>';
+ $('cobox').innerHTML=h;
+ CF.forEach(function(c){$('ci_'+c[0]).oninput=coCalc});['ci_shape','ci_kw','ci_fin'].forEach(function(i){$(i).onchange=function(){if(i==='ci_fin')finDef();coCalc()}});$('ci_finRate').oninput=coCalc;$('ci_rate').oninput=function(){this.dataset.u=1;coCalc()};
+ document.querySelectorAll('[id^=rt_]').forEach(function(e){e.oninput=function(){RT[e.id.slice(3)]=+e.value||0;try{localStorage.setItem('ppiSM1',JSON.stringify(RT))}catch(x){}coCalc()}});
+ $('rtreset').onclick=function(){try{localStorage.removeItem('ppiSM1')}catch(x){}rtLoad();coBuild();coInit();coCalc()}}
+function finDef(){var f=$('ci_fin').value;for(var i=0;i<FIN.length;i++)if(FIN[i][0]===f)$('ci_finRate').value=FIN[i][2]}
+function coInit(){finDef();$('ci_fin').value='powder';finDef();$('ci_rate').value=selMat().rate;$('ci_rate').dataset.u=''}
+function coInputs(){var m=selMat(),I={mat:m.id,t:selT(),kw:+$('ci_kw').value,shape:$('ci_shape').value,fin:$('ci_fin').value,finRate:+$('ci_finRate').value||0};
+ CF.forEach(function(c){I[c[0]]=+$('ci_'+c[0]).value||0});I.qty=Math.max(1,Math.round(I.qty));I.hd=Math.max(1,I.hd);
+ I.rateMul=(+$('ci_rate').value||m.rate)/m.rate;return I}
+function coCalc(){var I=coInputs(),m=mat(I.mat);
+ var P=['laser','plasma','oxy','wj','punch','shear'],R=[],best=null;
+ P.forEach(function(p){var r=costFor(p,I);R.push(r);if(r.ok&&(!best||r.price<best.price))best=r});
+ var h='';
+ if(!best){$('coout').innerHTML='<p class="warn bad">'+t('nopr')+'</p>';return}
+ var bn=L3(PN[best.proc])+(best.proc==='laser'?' '+I.kw+' kW':'');
+ h+='<div class="res"><div class="big"><small>'+t('cbest')+': '+bn+'</small><b>'+inr(best.price)+'<i>'+t('cper')+'</i></b></div><div class="tiles"><div><small>'+t('ctot')+' ('+I.qty+')</small><b>'+inr(best.total)+'</b></div><div><small>'+t('cwt')+'</small><b>'+R2(best.wt,2)+' <i>kg</i></b></div></div></div>';
+ var oh=(best.per+best.setupB/I.qty)*((1+RT.oh/100)*(1+RT.profit/100)-1);
+ h+='<h3>'+t('cbk')+'</h3><div class="tw"><table class="tb" style="min-width:0">'+[['bkm',best.mat],['bkc',best.cut],['bkb',best.bend],['bkw',best.weld],['bkf',best.fin],['bko',best.other],['bks',best.setupB/I.qty],['bkoh',oh]].map(function(r){return '<tr><td>'+t(r[0])+'</td><td>'+inr(r[1])+'</td></tr>'}).join('')+'<tr class="hit"><td><b>'+t('bkt')+'</b></td><td><b>'+inr(best.price)+'</b></td></tr></table></div>';
+ h+='<h3>'+t('ccmp')+'</h3><div class="tw"><table class="tb" style="min-width:0"><tr><th>'+t('cpr')+'</th><th>'+t('cper')+'</th><th>'+t('ctot')+'</th></tr>'+R.map(function(r,i){var nm=L3(PN[P[i]]);if(P[i]==='shear')nm+=' + drill';if(!r.ok)return '<tr class="dim"><td>'+nm+'</td><td colspan="2" class="wh">'+esc(r.why)+'</td></tr>';return '<tr'+(r===best?' class="hit"':'')+'><td>'+nm+(r.note?'<br><small>'+esc(r.note)+'</small>':'')+'</td><td>'+inr(r.price)+'</td><td>'+inr(r.total)+'</td></tr>'}).join('')+'</table></div>';
+ var qs=[1,5,10,25,50,100,250,500,1000,5000];
+ h+='<h3>'+t('cqty')+' ('+bn+')</h3><div class="tw"><table class="tb" style="min-width:0"><tr><th>Qty</th><th>'+t('cper')+'</th></tr>'+qs.map(function(q){return '<tr><td>'+q+'</td><td>'+inr(best.unit(q))+'</td></tr>'}).join('')+'</table></div>';
+ /* stamping */
+ var D=dieCost(I),sprt=(best.mat+best.other+best.weld+best.fin+ (0.07/60*2000))*(1+RT.oh/100)*(1+RT.profit/100);
+ var diff=best.unit(1e9)-sprt;h+='<h3>'+t('cstamp')+'</h3>';
+ if(diff>0.5){var q2=Math.ceil(D/diff);if(q2<=500000)h+='<p>'+t('cstx').replace('{D}',inr(D).slice(2)).replace('{S}',inr(sprt).slice(2)).replace('{Q}',q2.toLocaleString('en-IN'))+'</p>';else h+='<p>'+t('cstn')+'</p>'}else h+='<p>'+t('cstn')+'</p>';
+ h+='<p class="note">'+t('cdis')+'</p>';
+ $('coout').innerHTML=h}
+/* ---- design ---- */
+function dsRender(){var m=selMat(),tt=selT(),bi=bendInfo(m,tt),ss=m.g==='ss'||m.g==='cu';
+ var rows=[['d1',R2(Math.max(0.8,ss?1.2*tt:tt),1)+' mm'],['d2',R2(Math.max(1,ss?1.5*tt:tt),1)+' mm'],['d3','≥ '+R2(Math.max(2,1.5*tt),1)+' mm'],['d4','≥ '+R2(2*tt,1)+' mm'],['d5','≥ '+R2(bi.R+2.5*tt,1)+' mm'],['d6','≥ '+R2(bi.flange,1)+' mm'],['d7',R2(bi.R,1)+' mm ('+R2(bi.R/tt,2)+' × t)'],['d8',R2(tt,1)+' × '+R2(bi.R+tt,1)+' mm'],['d9','≥ '+R2(Math.max(1,tt),1)+' mm'],
+ ['d10',tt<=3?'0.15–0.25 mm':tt<=10?'0.25–0.4 mm':'0.4–0.6 mm'],['d11',tt<=6?'1.5–2 mm':tt<=20?'2–3 mm':'3–4 mm'],['d12','0.8–1.2 mm'],['d13',null],['d14',null]];
+ var h='<div class="card"><h2>'+t('dh')+': '+esc(m.n)+', '+tt+' mm</h2><div class="tw"><table class="tb" style="min-width:0"><tr><th>'+t('dr')+'</th><th>'+t('dv')+'</th></tr>'+rows.map(function(r){var v=r[1];if(r[0]==='d13')v=L3(K.d13v);if(r[0]==='d14')v=L3(K.d14v);return '<tr><td>'+t(r[0])+'</td><td>'+v+'</td></tr>'}).join('')+'</table></div></div>';
+ h+='<div class="card"><h2>'+t('fh')+'</h2><div class="g"><label class="f" for="fp"><span>'+t('fp')+'</span><input id="fp" type="number" inputmode="decimal" step="any" min="0" value="'+(FV.p)+'"></label><label class="f" for="fsl"><span>'+t('fs')+'</span><input id="fsl" type="number" inputmode="decimal" step="any" min="0" value="'+(FV.s)+'"></label></div><div class="tiles" id="fout" style="margin-top:10px"></div><p class="note">'+t('fn')+'</p></div>';
+ $('dsbox').innerHTML=h;$('fp').oninput=function(){FV.p=+this.value;fCalc()};$('fsl').oninput=function(){FV.s=+this.value;fCalc()};fCalc()}
+var FV={p:10,s:1000};
+function fCalc(){var m=selMat(),tt=selT(),tau=0.7*m.uts,d=Math.max(0,FV.p),L=Math.max(0,FV.s);
+ var Fp=Math.PI*d*tt*tau/9810;var l0=tt/Math.tan(2*Math.PI/180);var Fs=(L>=l0?tau*tt*l0:tau*tt*L)/9810;
+ $('fout').innerHTML='<div><small>'+t('fpr')+'</small><b>'+R2(Fp,2)+' <i>ton</i></b></div><div><small>'+t('frec')+'</small><b>'+R2(Fp*1.3,1)+' <i>ton</i></b></div><div><small>'+t('fsr')+'</small><b>'+R2(Fs,2)+' <i>ton</i></b></div><div><small>'+t('frec')+'</small><b>'+R2(Fs*1.3,1)+' <i>ton</i></b></div>'}
+/* ---- wiring ---- */
+var TABS=[['th','tth'],['pr','tpr'],['co','tco'],['ds','tds']];
+function tabs(){$('tabs').innerHTML=TABS.map(function(x){return '<button type="button" role="tab" class="'+(x[0]===TAB?'on':'')+'" data-tab="'+x[0]+'">'+t(x[1])+'</button>'}).join('');TABS.forEach(function(x){$('p-'+x[0]).hidden=x[0]!==TAB});$('selcard').hidden=(TAB==='pr')}
+function chips(){$('gchips0').innerHTML=THK.map(function(x){return '<button type="button" data-t="'+x+'" class="'+(+$('gt').value===x?'on':'')+'">'+x+'</button>'}).join('')}
+function renderAll(){tabs();chips();thRender();prRender();dsRender();coCalc()}
+function applyLang(){document.documentElement.lang=['hi-Latn','hi','en'][LG];document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t(e.getAttribute('data-k'))});document.querySelectorAll('.lg button').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-lg')===LG)});
+ var keep=$('p-co')&&$('ci_L')?CF.map(function(c){return $('ci_'+c[0]).value}):null,ks=$('ci_shape')?[$('ci_shape').value,$('ci_kw').value,$('ci_fin').value,$('ci_finRate').value,$('ci_rate').value]:null;
+ coBuild();if(keep){CF.forEach(function(c,i){$('ci_'+c[0]).value=keep[i]});$('ci_shape').value=ks[0];$('ci_kw').value=ks[1];$('ci_fin').value=ks[2];$('ci_finRate').value=ks[3];$('ci_rate').value=ks[4]}else coInit();
+ renderAll()}
+function onSel(){var m=selMat();if(!$('ci_rate').dataset.u)$('ci_rate').value=m.rate;renderAll()}
+function init(){rtLoad();$('gm').innerHTML=MATS.map(function(m){return '<option value="'+m.id+'">'+esc(m.n)+'</option>'}).join('');$('gt').value=3;
+ document.addEventListener('click',function(e){var b=e.target.closest('[data-lg],[data-tab],[data-t],[data-g]');if(!b)return;
+  if(b.hasAttribute('data-lg')){LG=+b.getAttribute('data-lg');try{var o=JSON.parse(localStorage.getItem('qg')||'{}');o.l=LG;localStorage.setItem('qg',JSON.stringify(o))}catch(x){}applyLang()}
+  else if(b.hasAttribute('data-tab')){TAB=b.getAttribute('data-tab');try{history.replaceState(null,'','#'+TAB)}catch(x){}tabs()}
+  else if(b.hasAttribute('data-t')){$('gt').value=b.getAttribute('data-t');onSel()}
+  else if(b.hasAttribute('data-g')){G=b.getAttribute('data-g');prRender()}});
+ $('gm').onchange=onSel;$('gt').oninput=onSel;$('bPrint').onclick=function(){window.print()};
+ var h=(location.hash||'').slice(1);if(TABS.some(function(x){return x[0]===h}))TAB=h;
+ applyLang()}
+init();
+
+</script>
+</body></html>
