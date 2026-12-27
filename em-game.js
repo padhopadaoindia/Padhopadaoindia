@@ -322,3 +322,78 @@ function applyLandingLang(){document.querySelectorAll('[data-hi]').forEach(funct
 function openLegal(){var h=(location.hash||'').slice(1),d=document.getElementById(h);if(d&&d.tagName==='DETAILS'){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:'smooth',block:'start'})},30)}}
 window.addEventListener('hashchange',openLegal);
 applyLandingLang();openLegal();
+
+/* ===== Certificate: same design as the main site (name entry, seal, signature) ===== */
+function emCertGrade(p){return p>=90?'Distinction':p>=75?'Merit':'Pass'}
+function emMakeCert(name,mod,sc,n,xp,demo){
+ var W=1754,H=1240,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+ var NAVY='#0f1b2d',GOLD='#b8892b',GOLD2='#e2c36b',GREEN='#2f8a1f',INK='#26364d',cx=W/2;
+ var d=new Date(),pct=n?Math.round(sc/n*100):0,ds=d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'});
+ var ymd=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
+ var id='PPI-EM-'+ymd+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+ function ls(v){try{x.letterSpacing=v+'px'}catch(e){}}
+ function t(s,px,y,f,col,al,sp){x.font=f;x.fillStyle=col;x.textAlign=al||'center';ls(sp||0);x.fillText(s,px,y);ls(0)}
+ x.fillStyle='#fffdf8';x.fillRect(0,0,W,H);
+ x.save();x.translate(W/2,H/2+20);x.strokeStyle='rgba(184,137,43,.07)';x.lineWidth=2;for(var r=120;r<760;r+=26){x.beginPath();x.arc(0,0,r,0,Math.PI*2);x.stroke()}x.restore();
+ x.strokeStyle=NAVY;x.lineWidth=14;x.strokeRect(34,34,W-68,H-68);x.strokeStyle=GOLD;x.lineWidth=4;x.strokeRect(58,58,W-116,H-116);x.strokeStyle=NAVY;x.lineWidth=1.5;x.strokeRect(70,70,W-140,H-140);
+ [[58,58],[W-58,58],[58,H-58],[W-58,H-58]].forEach(function(p){x.fillStyle=GOLD;x.save();x.translate(p[0],p[1]);x.rotate(Math.PI/4);x.fillRect(-14,-14,28,28);x.restore();x.fillStyle=NAVY;x.beginPath();x.arc(p[0],p[1],5,0,7);x.fill()});
+ var lg=emImgs.logo,sg=emImgs.sig,ly=200;
+ x.save();x.beginPath();x.arc(cx,ly,78,0,Math.PI*2);x.closePath();x.fillStyle='#fff';x.fill();x.clip();try{if(lg.naturalWidth)x.drawImage(lg,cx-78,ly-78,156,156)}catch(e){}x.restore();
+ x.strokeStyle=GOLD;x.lineWidth=6;x.beginPath();x.arc(cx,ly,82,0,Math.PI*2);x.stroke();
+ t('PADHOPADAO INDIA',cx,342,'700 30px Inter,Arial,sans-serif',NAVY,'center',9);
+ t('ENGINEERING MASTER™  ·  LEARN, PLAY, ACHIEVE',cx,382,'600 20px Inter,Arial,sans-serif',GREEN,'center',5);
+ t('Certificate of Achievement',cx,500,'700 98px Georgia,"Times New Roman",serif',NAVY);
+ x.strokeStyle=GOLD;x.lineWidth=3;x.beginPath();x.moveTo(cx-300,538);x.lineTo(cx-18,538);x.moveTo(cx+18,538);x.lineTo(cx+300,538);x.stroke();
+ x.fillStyle=GOLD;x.save();x.translate(cx,538);x.rotate(Math.PI/4);x.fillRect(-8,-8,16,16);x.restore();
+ t('THIS CERTIFICATE IS PROUDLY PRESENTED TO',cx,610,'600 24px Inter,Arial,sans-serif',INK,'center',6);
+ var fs=124;do{x.font='italic 700 '+fs+'px Georgia,"Times New Roman",serif';fs-=4}while(x.measureText(name).width>1180&&fs>48);
+ t(name,cx,740,x.font,GOLD,'center');var nw=Math.min(x.measureText(name).width+120,1300);
+ x.strokeStyle=NAVY;x.lineWidth=2;x.beginPath();x.moveTo(cx-nw/2,772);x.lineTo(cx+nw/2,772);x.stroke();
+ t('for completing the Engineering Master challenge',cx,842,'400 33px Georgia,"Times New Roman",serif',INK);
+ t(mod,cx,906,'700 40px Inter,Arial,sans-serif',NAVY);
+ t('Score  '+sc+' / '+n+'   ·   '+pct+'%   ·   XP earned +'+xp,cx,968,'600 30px Inter,Arial,sans-serif',GREEN,'center',1);
+ var fy=1076;
+ t(ds,300,fy,'600 28px Inter,Arial,sans-serif',NAVY);x.strokeStyle=NAVY;x.lineWidth=2;x.beginPath();x.moveTo(170,fy+14);x.lineTo(430,fy+14);x.stroke();
+ t('DATE OF ISSUE',300,fy+44,'600 17px Inter,Arial,sans-serif',INK,'center',4);
+ x.save();x.translate(cx,fy-16);x.scale(.8,.8);x.fillStyle=GOLD2;x.beginPath();for(var k=0;k<48;k++){var a=k/48*Math.PI*2,r2=k%2?66:75;x.lineTo(Math.cos(a)*r2,Math.sin(a)*r2)}x.closePath();x.fill();
+ x.fillStyle=GOLD;x.beginPath();x.arc(0,0,60,0,7);x.fill();x.save();x.beginPath();x.arc(0,0,54,0,7);x.clip();x.fillStyle='#0b0b0b';x.fillRect(-54,-54,108,108);try{if(lg.naturalWidth)x.drawImage(lg,-54,-54,108,108)}catch(e){}x.restore();x.restore();
+ if(sg.naturalWidth){var sh=104,sw=sh*sg.naturalWidth/sg.naturalHeight;x.drawImage(sg,W-300-sw/2,fy+8-sh,sw,sh)}else t('Ajay Yadav',W-300,fy-4,'italic 400 62px "Brush Script MT","Segoe Script",cursive',NAVY);
+ x.strokeStyle=NAVY;x.lineWidth=2;x.beginPath();x.moveTo(W-460,fy+14);x.lineTo(W-140,fy+14);x.stroke();
+ t('AJAY YADAV',W-300,fy+42,'700 19px Inter,Arial,sans-serif',NAVY,'center',3);
+ t('Founder, Padhopadao India',W-300,fy+68,'400 16px Inter,Arial,sans-serif',INK);
+ t('Certificate ID: '+id,cx,H-118,'600 18px Inter,Arial,sans-serif',INK,'center',2);
+ t('© 2026 Padhopadao India. All Rights Reserved. Engineering Master™ · www.padhopadaoindia.com · Learning achievement only, not an accredited qualification.',cx,H-92,'400 14px Inter,Arial,sans-serif',INK);
+ var gr=emCertGrade(pct),GC=gr==='Distinction'?['#b8892b','#e2c36b']:gr==='Merit'?['#6b7785','#c9d1da']:['#2f8a1f','#8ccf7c'],ry=898;
+ x.save();x.translate(236,ry);x.lineWidth=14;x.strokeStyle='#e8e2d2';x.beginPath();x.arc(0,0,58,0,Math.PI*2);x.stroke();x.strokeStyle=GC[0];x.lineCap='round';x.beginPath();x.arc(0,0,58,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.02,Math.min(1,pct/100)));x.stroke();
+ t(pct+'%',0,12,'800 34px Inter,Arial,sans-serif',NAVY);t('SCORE',0,38,'600 11px Inter,Arial,sans-serif',INK,'center',3);x.restore();
+ x.save();x.translate(W-236,ry);x.fillStyle=GC[1];x.beginPath();for(var q=0;q<24;q++){var aa=q/24*Math.PI*2,rr=q%2?58:66;x.lineTo(Math.cos(aa)*rr,Math.sin(aa)*rr)}x.closePath();x.fill();
+ x.fillStyle=GC[0];x.beginPath();x.arc(0,0,50,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(0,0,44,0,7);x.stroke();
+ x.fillStyle='#fff';x.beginPath();for(var q2=0;q2<10;q2++){var a2=-Math.PI/2+q2*Math.PI/5,r3=q2%2?9:20;x.lineTo(Math.cos(a2)*r3,-10+Math.sin(a2)*r3)}x.closePath();x.fill();
+ t(gr.toUpperCase(),0,33,'800 11px Inter,Arial,sans-serif','#fff','center',0);x.restore();
+ if(demo){x.save();x.translate(cx,H/2+30);x.rotate(-.35);t('SAMPLE',0,0,'800 220px Inter,Arial,sans-serif','rgba(207,47,53,.10)');x.restore()}
+ return {url:c.toDataURL('image/png'),id:id}
+}
+var emImgs={logo:new Image(),sig:new Image()};emImgs.logo.src='logo.png';emImgs.sig.src='signature.png';
+function emOv(html){var o=document.getElementById('certOv');if(o)o.remove();o=document.createElement('div');o.id='certOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ o.style.cssText='position:fixed;inset:0;z-index:200;background:#0b1b2ecc;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12px;gap:10px;overflow:auto';
+ o.innerHTML=html;document.body.appendChild(o);return o}
+function emCloseCert(){var o=document.getElementById('certOv');if(o)o.remove();window.EM_DEMO=false}
+function emCertShow(name,mod,sc,n,xp,demo){
+ var go=function(){var c=emMakeCert(name,mod,sc,n,xp,demo);
+  var o=emOv('<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><a class="btn primary" style="text-decoration:none;color:#fff" id="certDl" download="Padhopadao_India_Engineering_Master_'+c.id+'.png" href="'+c.url+'">⬇ Download image</a><button class="btn" id="certPrint">🖨 Print / Save PDF</button><button class="btn" id="certClose">✕ Close</button></div><img alt="Engineering Master Certificate of Achievement" src="'+c.url+'" style="width:100%;max-width:900px;height:auto;border-radius:10px;background:#fff;box-shadow:0 10px 40px #0008">');
+  document.getElementById('certClose').onclick=emCloseCert;
+  document.getElementById('certPrint').onclick=function(){var f=document.createElement('iframe');f.style.cssText='position:fixed;width:0;height:0;border:0;right:0;bottom:0';document.body.appendChild(f);var w=f.contentWindow;w.document.open();w.document.write('<!doctype html><html><head><title>Certificate</title><style>@page{size:A4 landscape;margin:0}html,body{margin:0}img{width:100vw;height:auto;display:block}</style></head><body><img src="'+c.url+'"></body></html>');w.document.close();var im=w.document.querySelector('img');var pr=function(){try{w.focus();w.print()}catch(e){window.print()}setTimeout(function(){f.remove()},2000)};if(im.complete)pr();else im.onload=pr};};
+ if(emImgs.logo.complete&&emImgs.sig.complete)go();else{var k=0,d=function(){if(++k>=2)go()};[emImgs.logo,emImgs.sig].forEach(function(i){if(i.complete)d();else{i.onload=d;i.onerror=d}})}
+}
+function printCertificate(){
+ var demo=window.EM_DEMO===true;
+ var o=emOv('<div style="background:#fff;color:#0b1b2e;border-radius:16px;padding:20px;max-width:420px;width:100%;margin-top:8vh;box-shadow:0 10px 40px #0008"><h3 style="margin:0 0 6px;font-size:20px">'+(demo?'Demo certificate':'Your certificate')+'</h3><p style="margin:0 0 12px;color:#56637a;font-size:14px">'+t('Write the name to print on the certificate.','सर्टिफ़िकेट पर छपने वाला नाम लिखिए।')+'</p><input id="certName" maxlength="40" autocomplete="name" placeholder="'+t('Your full name','आपका पूरा नाम')+'" style="width:100%;padding:13px;border-radius:10px;font-size:17px;box-sizing:border-box"><div style="display:flex;gap:8px;margin-top:14px"><button class="btn primary" id="certGo" style="flex:1">'+t('Make certificate','सर्टिफ़िकेट बनाइए')+'</button><button class="btn" id="certX">'+t('Cancel','रद्द')+'</button></div></div>');
+ var inp=document.getElementById('certName');inp.value=demo?'':(state.profile||'');setTimeout(function(){inp.focus()},50);
+ document.getElementById('certX').onclick=emCloseCert;
+ var run=function(){var nm=inp.value.trim();if(!nm){inp.style.border='2px solid #cf2f35';inp.focus();return}
+  if(!demo){state.profile=nm;save()}
+  var sc=demo?10:score,xp=demo?150:lastXP,mod=demo?'Sample Module':(currentModule?currentModule.en:'Engineering Master');
+  emCertShow(nm,mod,sc,10,xp,demo)};
+ document.getElementById('certGo').onclick=run;inp.onkeydown=function(e){if(e.key==='Enter')run()};
+}
+function demoCertificate(){window.EM_DEMO=true;printCertificate()}
