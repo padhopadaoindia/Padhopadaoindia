@@ -7,6 +7,7 @@ RQ=['Kaunsa topic chahiye? Batao, hum banayenge','कौन सा टॉपि�
 ALL=['Saare guides dekho','सारे गाइड देखो','See all guides'];
 var T=[
  ['ISO 9001:2026','🆕','learn/iso-9001-2026.html',['Kya badla: clause-wise changes aur transition','क्या बदला: क्लॉज़-वाइज़ बदलाव और ट्रांज़िशन','What changed: clause-wise changes and transition']],
+ ['Material Finder','🔎','tools/material-finder.html',['Fe410C, EN8, SS304 ka matlab','Fe410C, EN8, SS304 का मतलब','What Fe410C, EN8, SS304 mean']],
  ['Pipe Bending Calc','🔧','tools/pipe-bending.html',['Pipe cut length, springback, torque','पाइप कट लेंथ, स्प्रिंगबैक, टॉर्क','Pipe cut length, springback, torque']],
  ['Bending Calculator','📐','tools/bending.html',['Cut length, bend allowance, press ton','कट लेंथ, बेंड अलाउंस, प्रेस टन','Cut length, bend allowance, press ton']],
  ['COPQ Format','💰','tools/copq.html',['Cost of Poor Quality: format + calculator','खराब क्वालिटी की लागत: फॉर्मेट + कैलकुलेटर','Cost of Poor Quality: format + calculator']],
