@@ -89,6 +89,7 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
 .how,.how *{color:#0c1829}.how .note{color:#5b6779}.how{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0}.how summary{cursor:pointer;padding:12px 14px;font:800 15.5px var(--fb);min-height:44px}.how>div{padding:0 14px 14px;font-size:14.5px}
 .how ol{margin:6px 0;padding-left:20px}.how li{margin:7px 0}.how code{background:#f3f6ef;border-radius:6px;padding:1px 6px;font:700 13.5px ui-monospace,Menlo,monospace;color:#0c1829}.how .big2{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
 @media print{.how{break-inside:avoid}}
+.incl{margin:12px 0;border:1px dashed var(--green);border-radius:14px;background:#fbfff8;padding:12px 14px}.incl,.incl *{color:#0c1829}.incl .note{color:#5b6779}.incl .row{display:flex;gap:8px;margin:8px 0}.incl input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:700 17px var(--fb);background:#fffdf3}.incr{font-weight:800;margin:4px 0}
 </style>
 </head>
 <body>
@@ -123,6 +124,7 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
  <label class="f" for="nb"><span data-k="lnb"></span><span class="row"><button class="auto" id="nbm" type="button" aria-label="-">−</button><input id="nb" type="number" inputmode="numeric" step="1" min="1" max="10"><button class="auto" id="nbp" type="button" aria-label="+">+</button></span><span class="hint" data-k="hnb"></span></label>
 </div>
 <div id="bends" class="bl"></div>
+<div class="incl noprint"><b data-ik="t"></b><p class="note" data-ik="d"></p><div class="row"><input id="inc" type="number" inputmode="decimal" min="10" max="179" step="1" placeholder="108" aria-label="Included angle"><button class="auto" id="incGo" type="button" data-ik="b"></button></div><p id="incR" class="incr"></p><p class="note" data-ik="sp"></p></div>
 <div class="rev">
  <label class="chk"><input type="checkbox" id="rev"> <span data-k="lrev"></span></label>
  <div id="revbox" hidden>
@@ -368,13 +370,30 @@ function renderHow(o){
   h+='<div class="big2"><div>'+th('ex')+'</div><div>BA = '+f2(BA)+' · OSSB = '+f2(SB)+' · BD = '+f2(BD)+'</div><div>100 + 50 − '+f2(BD)+' = <code>'+f2(150-BD)+' mm</code></div></div>'})();
  h+='<p class="note">'+th('tip')+'</p><p class="note">'+th('inn')+'</p>';
  $('how').innerHTML=h}
+var KI={
+t:['📐 Drawing me angle 108° likha hai? Bend kitne ka karna hai?','📐 ड्रॉइंग में एंगल 108° लिखा है? बेंड कितने का करना है?','📐 Drawing says 108°? What bend angle to set?'],
+d:['Drawing me aam taur par FLANGES ke beech ka angle (included angle) likha hota hai. Calculator me "Bend angle" wo hai jitna sheet SEEDHI line se mudti hai. Isliye: Bend angle = 180 − drawing ka angle.','ड्रॉइंग में आम तौर पर FLANGES के बीच का एंगल (included angle) लिखा होता है। कैलकुलेटर में "Bend angle" वह है जितना शीट सीधी लाइन से मुड़ती है। इसलिए: Bend angle = 180 − ड्रॉइंग का एंगल।','A drawing usually gives the angle BETWEEN the flanges (included angle). The calculator\'s "Bend angle" is how far the sheet turns from flat. So: Bend angle = 180 − drawing angle.'],
+b:['Sab bend par lagao','सब बेंड पर लगाएँ','Apply to all bends'],
+ph:['Drawing ka angle daalo (jaise 108).','ड्रॉइंग का एंगल डालिए (जैसे 108)।','Enter the drawing angle (e.g. 108).'],
+r:['{i}° (flanges ke beech) → Bend angle = 180 − {i} = {b}°','{i}° (flanges के बीच) → Bend angle = 180 − {i} = {b}°','{i}° (between flanges) → Bend angle = 180 − {i} = {b}°'],
+bad:['Angle 10 se 179 ke beech daalo.','एंगल 10 से 179 के बीच डालिए।','Enter an angle between 10 and 179.'],
+ok:['Lag gaya. Cut length neeche badal gayi.','लग गया। कट लेंथ नीचे बदल गई।','Applied. The cut length below has updated.'],
+sp:['Press brake par springback ke liye punch angle thoda kam rakhte hain (aam taur par 1° se 3° steel me). Kitna, ye machine aur material par hai, isliye trial piece bend karke naap lo. Calculation me bend angle wahi rakho jo drawing se aaya.','प्रेस ब्रेक पर springback के लिए पंच एंगल थोड़ा कम रखते हैं (आम तौर पर स्टील में 1° से 3°)। कितना, यह मशीन और मटेरियल पर है, इसलिए ट्रायल पीस बेंड करके नाप लीजिए। कैलकुलेशन में बेंड एंगल वही रखिए जो ड्रॉइंग से आया।','On the press brake the punch angle is set a little smaller to allow springback (typically 1° to 3° in steel). The exact amount depends on machine and material, so bend a trial piece and measure. Keep the calculation bend angle as derived from the drawing.']};
+function ti(k){return KI[k][LG]}
+function renderInc(){document.querySelectorAll('[data-ik]').forEach(function(e){e.textContent=ti(e.getAttribute('data-ik'))});var v=parseFloat($('inc').value),r=$('incR');
+ if(!$('inc').value){r.textContent=ti('ph');return}
+ if(!(v>=10&&v<=179)){r.textContent=ti('bad');return}
+ r.textContent=ti('r').replace(/\{i\}/g,v).replace('{b}',f2(180-v).replace(/\.00$/,''))}
+document.addEventListener('input',function(e){if(e.target.id==='inc')renderInc()});
+document.addEventListener('click',function(e){var b=e.target.closest('#incGo');if(!b)return;var v=parseFloat($('inc').value);if(!(v>=10&&v<=179)){renderInc();return}
+ var a=180-v;ST.bends.forEach(function(x){x[0]=a});ST.pre='X';buildSegs();render();$('incR').textContent=ti('ok')+' ('+a+'°)'});
 function render(){
  var o=calc(),mt=MATS[ST.mat],n=o.n;
  $('oFlat').textContent=f2(o.flat);
  var avg=o.BDsum/n,avgBA=o.b.reduce(function(a,x){return a+x.BA},0)/n;
  $('tiles').innerHTML=(o.rev?'<div><small>'+t('rfound')+'</small><b>'+f2(o.found)+' mm</b></div>':'')
   +'<div><small>'+t('tBA')+(n>1?' ×'+n:'')+'</small><b>'+f2(n>1?avgBA:o.b[0].BA)+' mm</b></div><div><small>'+t('tBD')+(n>1?' ×'+n:'')+'</small><b>'+f2(n>1?avg:o.b[0].BD)+' mm</b></div><div><small>'+t('tSB')+'</small><b>'+f2(o.b[0].SB)+' mm</b></div><div><small>'+t('tV')+'</small><b>'+o.V+' mm</b></div><div><small>'+t('tMF')+'</small><b>'+f1(o.mf)+' mm</b></div><div><small>'+t('tF')+'</small><b>'+f1(o.F*ST.len/1000/9.81)+' '+t('ton')+'</b></div>';
- $('fm').textContent=o.fm+' mm';renderHow(o);
+ $('fm').textContent=o.fm+' mm';renderHow(o);if(document.activeElement!==$('inc')&&$('incR').textContent.indexOf('Lag')!==0&&$('incR').textContent.indexOf('Applied')!==0)renderInc();else document.querySelectorAll('[data-ik]').forEach(function(e){e.textContent=ti(e.getAttribute('data-ik'))});
  var w='';
  if(ST.bends.some(function(b){return !(b[0]>=1&&b[0]<=165)}))w+='<div class="warn bad">'+t('w7')+'</div>';
  if(o.rev&&o.found<=0)w+='<div class="warn bad">'+t('w5')+'</div>';
