@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GD&amp;T Symbol Game | Padhopadao India</title>
+<meta name="description" content="Free GD&amp;T symbol game: learn flatness, position, runout, profile and all 14 geometric tolerance symbols with a quick quiz. Hinglish, Hindi, English. Padhopadao India.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/tools/gdt-game.html">
+<link rel="icon" href="../favicon-48x48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600;700&display=swap">
+<!-- © 2026 Padhopadao India (Quality Gyan). Founder: Ajay Yadav. All rights reserved. -->
+<style>
+:root{--bg:#f5f8f2;--card:#fff;--ink:#0c1829;--mute:#5b6779;--line:#dfe5da;--green:#2f8a1f;--green-d:#1d6b12;--gold:#f4b500;--gold-d:#b86a00;--red:#cf2f35;--navy:#0f1b2d;--soft:#eef5ea;--in:#fffdf3;--fh:"Baloo 2","Mukta",system-ui,sans-serif;--fb:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--fb)}
+.w{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.top{background:var(--navy);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px}
+.top img{width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:#fff}
+.top b{font:800 18px var(--fh);display:block;line-height:1.1}.top small{color:#c9d3e0;font-size:12.5px}
+.top a{margin-left:10px;color:var(--gold);font-weight:700;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.lg{margin-left:auto;display:flex;gap:4px}.lg button{border:1px solid #3a4a62;background:none;color:#dfe7f2;font:700 13px var(--fb);padding:0 11px;min-height:34px;border-radius:999px;cursor:pointer}
+.lg button.on{background:var(--gold);color:#0c1829;border-color:var(--gold)}
+.ph{display:none}.pf{display:none}
+h1{font:800 clamp(24px,5vw,34px)/1.1 var(--fh);margin:22px 0 6px;text-wrap:balance}
+h1:after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:8px;background:linear-gradient(90deg,var(--gold),var(--green))}
+h2{font:800 19px var(--fh);margin:0 0 8px}
+.lead{margin:8px 0 14px;color:var(--mute);max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}
+.shapes{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.shapes button{flex:1 1 90px;min-height:46px;border:2px solid var(--line);background:#fff;border-radius:12px;font:800 16px var(--fh);color:var(--ink);cursor:pointer}
+.shapes button.on{border-color:var(--green);background:var(--soft);color:var(--green-d)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label.f{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);min-width:0}
+.f input,.f select{width:100%;min-width:0;font:600 16px var(--fb);color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;margin-top:4px}
+.f .row{display:flex;gap:6px;align-items:flex-end}.f .row input{margin-top:4px}
+.auto{min-height:44px;margin-top:4px;border:1px solid var(--green);background:var(--soft);color:var(--green-d);font:700 12.5px var(--fb);border-radius:10px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.auto.is{background:var(--green);color:#fff}
+.bl{display:grid;gap:8px;margin-top:10px}.bl .br{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:end;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px}.bl .br b{font:800 15px var(--fh);align-self:center}.rev{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}.chk{font-weight:700;display:flex;gap:8px;align-items:center;cursor:pointer}.chk input{width:20px;height:20px}.f input:disabled{background:#e7f4e1;color:var(--green-d)}
+.ex{display:inline-block;background:#fff4d6;border:1px solid #efc95a;color:#7a4a00;font:700 12.5px var(--fb);border-radius:999px;padding:3px 12px;margin-bottom:8px}.st{font:800 16px var(--fh);margin:14px 0 8px;color:var(--green-d)}.adv{margin-top:16px;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}.adv summary{cursor:pointer;font-weight:800;min-height:36px;display:flex;align-items:center}.pbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}.pbig div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.pbig small{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}.pbig b{font:800 clamp(26px,7vw,38px)/1.1 var(--fh);color:var(--green-d);font-variant-numeric:tabular-nums}ol.how{padding-left:22px}ol.how li{margin:6px 0}
+.hint{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute);margin-top:2px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}
+.chips button{min-height:36px;min-width:46px;border:1px solid var(--line);background:#fff;border-radius:999px;font:700 13.5px var(--fb);cursor:pointer;padding:0 12px}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:16px;padding:16px;margin:0 0 16px}
+.res .big small{display:block;color:#c9d3e0;font-size:12.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.res .big b{font:800 clamp(34px,9vw,52px)/1.05 var(--fh);color:var(--gold);font-variant-numeric:tabular-nums}
+.res .big b i{font:600 18px var(--fb);font-style:normal;color:#fff;margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.tiles div{background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px}
+.tiles small{display:block;font-size:11.5px;color:#c9d3e0;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.tiles b{font:800 20px var(--fh);font-variant-numeric:tabular-nums}
+.fm{margin:12px 0 0;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 12px;font-weight:600;overflow-x:auto;white-space:nowrap}
+.strip{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:8px 0}
+.strip div{display:flex;align-items:center;justify-content:center;font:700 12px var(--fb);overflow:hidden;white-space:nowrap;min-width:0}
+.strip .fl{background:var(--soft);color:var(--green-d)}.strip .bd{background:var(--gold);color:#0c1829}
+.strip+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.mk{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.mk td,.mk th{padding:7px 8px;border-top:1px solid var(--line);text-align:left}
+.mk td:last-child,.mk th:last-child{text-align:right;font-weight:800}
+.warn{background:#fff4d6;border:1px solid #efc95a;border-left:5px solid var(--gold-d);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+.warn.bad{background:#fde8e9;border-color:#e9a1a4;border-left-color:var(--red)}
+.ok{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600}
+svg{max-width:100%;height:auto;display:block}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.tb{border-collapse:collapse;width:100%;min-width:640px;font-variant-numeric:tabular-nums}
+.tb th{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);text-align:right;padding:8px;background:var(--soft)}
+.tb td{padding:7px 8px;border-top:1px solid var(--line);text-align:right}
+.tb th:first-child,.tb td:first-child{text-align:left;font-weight:800}
+.tb tr{cursor:pointer}.tb tr:hover td{background:#fffbea}.tb tr.on td{background:#e7f4e1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.acts button{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 16px;font:700 14.5px var(--fb);cursor:pointer}
+.acts button.p{background:var(--green);color:#fff;border-color:var(--green)}
+ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
+.note{color:var(--mute);font-size:13.5px}
+.foot{margin-top:20px;text-align:center;font-size:12.5px;color:var(--mute)}
+@media(max-width:520px){.top>div:nth-child(2){display:none}.top{gap:8px}.top a{font-size:13px}.lg button{padding:0 9px;font-size:12.5px}}
+@media print{
+ .adv,.ex{display:none!important}
+ @page{size:A4;margin:12mm}
+ body{background:#fff;color:#000;font-size:12px}.top,.acts,.noprint,.chips,.auto,.shapes button:not(.on),.lg,.foot{display:none!important}
+ .ph{display:flex;align-items:center;gap:12px;border-bottom:3px solid #f4b500;padding-bottom:6px;margin-bottom:8px}.ph img{width:56px;height:56px}.ph b{font:800 18px var(--fh);display:block}
+ .pf{display:block;margin-top:12px;border-top:2px solid #f4b500;padding-top:5px;font-size:10.5px;text-align:center}
+ .w{max-width:none;padding:0}.card,.res{break-inside:avoid;border-color:#bbb}
+ .res{background:#fff;color:#000;border:1px solid #999}.res .big b{color:#b86a00}.res .big small,.tiles small{color:#444}.tiles div,.fm{background:#f3f3f3}
+ .strip .bd,.strip .fl,.tb th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .f input,.f select{border:0;background:none;padding:0;min-height:0;-webkit-appearance:none;appearance:none}
+}
+
+.gm{display:grid;gap:12px}
+.sym{display:grid;place-items:center;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;max-width:230px;margin:0 auto}
+.sym svg{width:120px;height:120px;stroke:var(--navy);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.fcf{display:inline-flex;border:2px solid var(--navy);border-radius:4px;background:#fff;font:700 17px var(--fb);margin:6px 0}
+.fcf span{padding:4px 12px;border-right:2px solid var(--navy)}.fcf span:last-child{border:0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:56px;border:2px solid var(--line);background:#fff;border-radius:14px;font:700 15.5px var(--fb);padding:8px 10px;cursor:pointer;color:var(--ink)}
+.opt:hover{border-color:var(--green)}.opt.ok{background:#e6f4e1;border-color:var(--green)}.opt.bad{background:#fdeaea;border-color:var(--red)}
+.bar{height:8px;background:#e8eee4;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));width:0;transition:width .3s}
+.fb2{min-height:48px;padding:10px 12px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:14.5px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-weight:700;color:var(--navy)}
+.cat{display:inline-block;background:#fff4d1;color:#8a5a00;border:1px solid var(--gold);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:800}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lib div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}.lib svg{width:56px;height:56px;stroke:var(--navy);stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}.lib b{display:block;font-size:14px}.lib small{color:var(--mute)}
+.cert{text-align:center}
+@media(max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India</b><small data-k="sub"></small></div><div class="lg" role="group" aria-label="Language"><button type="button" data-lg="0">Hinglish</button><button type="button" data-lg="1">हिन्दी</button><button type="button" data-lg="2">English</button></div><a href="../" data-k="home"></a></div>
+<div class="ph"><img src="../logo.png" alt="Padhopadao India logo"><div><b>Padhopadao India · GD&amp;T Symbol Game</b><span>www.padhopadaoindia.com</span></div></div>
+<h1 data-k="h1"></h1>
+<p class="lead" data-k="lead"></p>
+<div class="chips noprint" id="modes" role="tablist"></div>
+<section class="card gm" id="game" aria-live="polite">
+ <div class="stats"><span id="sq"></span><span id="ss"></span><span id="sx"></span></div>
+ <div class="bar"><i id="pb"></i></div>
+ <div id="qa"></div>
+ <div class="opts" id="opts"></div>
+ <div class="fb2" id="fb" hidden></div>
+ <div class="acts noprint"><button class="p" id="nx" hidden></button></div>
+</section>
+<section class="card" id="lib" hidden><h2 data-k="lh"></h2><div class="lib" id="libg"></div></section>
+<section class="card cert" id="end" hidden><h2 id="et"></h2><p id="es" class="note"></p><div class="acts" style="justify-content:center"><button class="p" id="again"></button><button id="pr"></button></div></section>
+<p class="note" data-k="disc"></p>
+<div class="pf" style="display:none">&copy; 2026 Padhopadao India &middot; Founder: Ajay Yadav &middot; www.padhopadaoindia.com</div>
+<div class="foot">&copy; 2026 Padhopadao India &middot; Founder: Ajay Yadav &middot; <a href="../">www.padhopadaoindia.com</a></div>
+</div>
+<script>
+var S=[{"id": "straightness", "name": "Straightness", "cat": "form", "dat": 0, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12H21\"/></svg>", "why": "Ek line ya axis kitni seedhi hai. Form tolerance, datum nahi chahiye."}, {"id": "flatness", "name": "Flatness", "cat": "form", "dat": 0, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 17L9 7H19L15 17Z\"/></svg>", "why": "Poori surface kitni sapaat hai. Form tolerance, datum nahi chahiye."}, {"id": "circularity", "name": "Circularity (Roundness)", "cat": "form", "dat": 0, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg>", "why": "Ek cross-section kitna gol hai. Form tolerance, datum nahi chahiye."}, {"id": "cylindricity", "name": "Cylindricity", "cat": "form", "dat": 0, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M5 19L10 7M14 17L19 5\"/></svg>", "why": "Poora cylinder kitna gol aur seedha hai. Form tolerance, datum nahi chahiye."}, {"id": "profline", "name": "Profile of a Line", "cat": "profile", "dat": 2, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 16A8 8 0 0 1 20 16\"/></svg>", "why": "Ek cross-section par line ka shape. Datum ke saath ya bina dono ho sakta hai."}, {"id": "profsurf", "name": "Profile of a Surface", "cat": "profile", "dat": 2, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 16A8 8 0 0 1 20 16Z\"/></svg>", "why": "Poori surface ka shape. Datum ke saath ya bina dono ho sakta hai."}, {"id": "perp", "name": "Perpendicularity", "cat": "orient", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5V19M5 19H19\"/></svg>", "why": "Surface ya axis datum se 90° par kitni hai. Datum zaroori."}, {"id": "angul", "name": "Angularity", "cat": "orient", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 19L17 5M5 19H20\"/></svg>", "why": "Datum se kisi diye hue angle (90° ke alawa) par kitni hai. Datum zaroori."}, {"id": "para", "name": "Parallelism", "cat": "orient", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 19L13 5M14 19L19 5\"/></svg>", "why": "Surface ya axis datum ke kitni parallel hai. Datum zaroori."}, {"id": "pos", "name": "Position", "cat": "loc", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"6.5\"/><path d=\"M12 3V21M3 12H21\"/></svg>", "why": "Feature (jaise hole) apni ideal location se kitna door ho sakta hai. Aam taur par datum zaroori."}, {"id": "conc", "name": "Concentricity", "cat": "loc", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg>", "why": "Axis ka datum axis se milna. ISO me hai, ASME Y14.5 me 2009 se hata diya gaya."}, {"id": "sym", "name": "Symmetry", "cat": "loc", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 8H19M3 12H21M5 16H19\"/></svg>", "why": "Feature datum plane ke dono taraf barabar hona. ISO me hai, ASME Y14.5 me 2009 se hata diya gaya."}, {"id": "crun", "name": "Circular Runout", "cat": "runout", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 18L18 6M18 6H11M18 6V13\"/></svg>", "why": "Ghumane par ek cross-section par wobble (ek arrow). Datum axis zaroori."}, {"id": "trun", "name": "Total Runout", "cat": "runout", "dat": 1, "svg": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 19L13 10M13 10H8M13 10V15M11 19L20 10M20 10H15M20 10V15\"/></svg>", "why": "Ghumane par poori surface par wobble (do arrow). Datum axis zaroori."}];
+var CATN={form:['Form','Form','Form'],profile:['Profile','Profile','Profile'],orient:['Orientation','Orientation','Orientation'],loc:['Location','Location','Location'],runout:['Runout','Runout','Runout']};
+var K={sub:['Quality Gyan · Game','क्वालिटी ज्ञान · गेम','Quality Gyan · Game'],home:['Home','होम','Home'],
+h1:['GD&T Symbol Game','GD&T सिंबल गेम','GD&T Symbol Game'],lead:['14 GD&T symbols khel-khel me seekho. 10 sawal, har jawab ke baad kaaran.','14 GD&T सिंबल खेल-खेल में सीखिए। 10 सवाल, हर जवाब के बाद कारण।','Learn the 14 GD&T symbols by playing. 10 questions, with the reason after every answer.'],
+m1:['Symbol pehchano','सिंबल पहचानो','Name the symbol'],m2:['Kaun sa group?','कौन सा ग्रुप?','Which group?'],m3:['Datum chahiye?','डेटम चाहिए?','Datum needed?'],m4:['Symbol library','सिंबल लाइब्रेरी','Symbol library'],
+q1:['Ye kaun sa GD&T symbol hai?','ये कौन सा GD&T सिंबल है?','Which GD&T symbol is this?'],q2:['Is symbol ka tolerance group kaun sa hai?','इस सिंबल का टॉलरेंस ग्रुप कौन सा है?','Which tolerance group is this symbol in?'],q3:['Is tolerance me datum reference chahiye?','इस टॉलरेंस में डेटम रेफरेंस चाहिए?','Does this tolerance need a datum reference?'],
+yes:['Haan, chahiye','हाँ, चाहिए','Yes, needed'],no:['Nahi chahiye','नहीं चाहिए','Not needed'],opt:['Kabhi-kabhi (dono)','कभी-कभी (दोनों)','Sometimes (both)'],
+ok:['Sahi! ','सही! ','Correct! '],bad:['Galat. Sahi jawab: ','गलत। सही जवाब: ','Wrong. Correct answer: '],nx:['Agla →','अगला →','Next →'],fin:['Result dekho','रिजल्ट देखिए','See result'],
+q:['Sawal','सवाल','Question'],sc:['Score','स्कोर','Score'],xp:['XP','XP','XP'],lh:['14 symbols ek nazar me','14 सिंबल एक नज़र में','14 symbols at a glance'],
+again:['Dobara khelo','दोबारा खेलिए','Play again'],pr:['Print result','रिज़ल्ट प्रिंट करें','Print result'],
+g1:['Zabardast! Aap GD&T ke master ban rahe ho.','शानदार! आप GD&T में माहिर हो रहे हैं।','Excellent! You are becoming a GD&T master.'],g2:['Achha! Library ek baar aur dekho aur dobara khelo.','अच्छा! लाइब्रेरी एक बार और देखिए और दोबारा खेलिए।','Good! Check the library once more and play again.'],g3:['Chalo practice karte hain. Library dekho aur dobara try karo.','चलिए प्रैक्टिस करते हैं। लाइब्रेरी देखिए और दोबारा कोशिश कीजिए।','Let us practise. Check the library and try again.'],
+disc:['Ye seekhne ke liye hai. Asli drawing me hamesha latest standard (ASME Y14.5 ya ISO 1101) aur drawing ke notes follow karein.','यह सीखने के लिए है। असली ड्रॉइंग में हमेशा लेटेस्ट स्टैंडर्ड (ASME Y14.5 या ISO 1101) और ड्रॉइंग के नोट्स फॉलो करें।','This is for learning. On real drawings always follow the latest standard (ASME Y14.5 or ISO 1101) and the drawing notes.']};
+var CATL={form:['Form (aakaar)','Form (आकार)','Form'],profile:['Profile','Profile','Profile'],orient:['Orientation','Orientation','Orientation'],loc:['Location (jagah)','Location (जगह)','Location'],runout:['Runout','Runout','Runout']};
+var DAT={0:'no',1:'yes',2:'opt'};
+var L=0;try{var q=JSON.parse(localStorage.getItem('qg')||'{}');if(q.l===0||q.l===1||q.l===2)L=q.l}catch(e){}
+var mode=1,qi=0,score=0,xp=0,locked=false,Q=[],best=0;
+function t(k){return K[k][L]}
+function $(i){return document.getElementById(i)}
+function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x}return a}
+function paintText(){document.documentElement.lang=L==1?'hi':L==2?'en':'hi-Latn';document.querySelectorAll('[data-k]').forEach(function(e){e.textContent=t(e.getAttribute('data-k'))});
+ document.querySelectorAll('[data-lg]').forEach(function(b){b.classList.toggle('on',+b.getAttribute('data-lg')===L)});
+ $('modes').innerHTML=[1,2,3,4].map(function(m){return '<button type="button" class="chip'+(m===mode?' on':'')+'" data-m="'+m+'">'+t('m'+m)+'</button>'}).join('');
+ $('nx').textContent=t('nx');$('again').textContent=t('again');$('pr').textContent=t('pr')}
+function build(){var pool=sh(S);Q=pool.slice(0,10);qi=0;score=0;xp=0;locked=false;$('end').hidden=true;$('game').hidden=false;$('lib').hidden=true;show()}
+function show(){var s=Q[qi];$('sq').textContent=t('q')+' '+(qi+1)+'/10';$('ss').textContent=t('sc')+' '+score;$('sx').textContent='⭐ '+xp+' '+t('xp');$('pb').style.width=(qi/10*100)+'%';
+ $('fb').hidden=true;$('nx').hidden=true;locked=false;var h='<div class="sym">'+s.svg+'</div><p style="margin:10px 0 0;text-align:center;font-weight:800;font-size:17px">'+t('q'+mode)+'</p>';
+ var o=[];
+ if(mode===1){var wr=sh(S.filter(function(x){return x.id!==s.id})).slice(0,3);o=sh([s].concat(wr)).map(function(x){return {l:x.name,ok:x.id===s.id}})}
+ else if(mode===2){var cs=['form','profile','orient','loc','runout'];o=cs.map(function(c){return {l:CATL[c][L],ok:c===s.cat}})}
+ else{o=[{l:t('yes'),ok:s.dat===1},{l:t('no'),ok:s.dat===0},{l:t('opt'),ok:s.dat===2}]}
+ $('qa').innerHTML=h;$('opts').innerHTML=o.map(function(x,i){return '<button type="button" class="opt" data-i="'+i+'" data-ok="'+(x.ok?1:0)+'">'+x.l+'</button>'}).join('')}
+function answer(b){if(locked)return;locked=true;var s=Q[qi],ok=b.getAttribute('data-ok')==='1';
+ document.querySelectorAll('.opt').forEach(function(x){if(x.getAttribute('data-ok')==='1')x.classList.add('ok')});if(!ok)b.classList.add('bad');
+ if(ok){score++;xp+=10}
+ var right=document.querySelector('.opt.ok').textContent;
+ $('fb').hidden=false;$('fb').innerHTML=(ok?t('ok'):t('bad')+'<b>'+right+'</b>. ')+'<b>'+s.name+'</b> ('+CATL[s.cat][L]+'): '+s.why;
+ $('ss').textContent=t('sc')+' '+score;$('sx').textContent='⭐ '+xp+' '+t('xp');
+ $('nx').hidden=false;$('nx').textContent=qi===9?t('fin'):t('nx')}
+function next(){if(qi===9){fin();return}qi++;show()}
+function fin(){$('game').hidden=true;$('end').hidden=false;$('pb').style.width='100%';
+ $('et').textContent=t('sc')+': '+score+' / 10 · ⭐ '+xp+' '+t('xp');$('es').textContent=score>=9?t('g1'):score>=6?t('g2'):t('g3');
+ try{var b=+localStorage.getItem('ppiGdtBest')||0;if(score>b)localStorage.setItem('ppiGdtBest',score)}catch(e){}}
+function lib(){$('game').hidden=true;$('end').hidden=true;$('lib').hidden=false;
+ $('libg').innerHTML=S.map(function(s){return '<div>'+s.svg+'<b>'+s.name+'</b><small>'+CATL[s.cat][L]+'</small><br><span class="cat">'+(s.dat===1?t('yes'):s.dat===0?t('no'):t('opt'))+'</span></div>'}).join('')}
+document.addEventListener('click',function(e){var b;
+ if(b=e.target.closest('[data-lg]')){L=+b.getAttribute('data-lg');try{var q=JSON.parse(localStorage.getItem('qg')||'{}');q.l=L;localStorage.setItem('qg',JSON.stringify(q))}catch(x){}paintText();if(mode===4)lib();else if(!$('game').hidden)show();return}
+ if(b=e.target.closest('[data-m]')){mode=+b.getAttribute('data-m');paintText();if(mode===4)lib();else build();return}
+ if(b=e.target.closest('.opt')){answer(b);return}
+ if(e.target.closest('#nx')){next();return}
+ if(e.target.closest('#again')){build();return}
+ if(e.target.closest('#pr')){window.print()}});
+paintText();build();
+</script>
+</body>
+</html>
