@@ -86,6 +86,9 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
  .strip .bd,.strip .fl,.tb th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .f input,.f select{border:0;background:none;padding:0;min-height:0;-webkit-appearance:none;appearance:none}
 }
+.how,.how *{color:#0c1829}.how .note{color:#5b6779}.how{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0}.how summary{cursor:pointer;padding:12px 14px;font:800 15.5px var(--fb);min-height:44px}.how>div{padding:0 14px 14px;font-size:14.5px}
+.how ol{margin:6px 0;padding-left:20px}.how li{margin:7px 0}.how code{background:#f3f6ef;border-radius:6px;padding:1px 6px;font:700 13.5px ui-monospace,Menlo,monospace;color:#0c1829}.how .big2{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:700}
+@media print{.how{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -137,6 +140,7 @@ ul.how{margin:6px 0 0;padding-left:20px}ul.how li{margin:4px 0}
  <div class="big"><small data-k="rflat"></small><b><span id="oFlat">0</span><i>mm</i></b></div>
  <div class="tiles" id="tiles"></div>
  <div class="fm" id="fm"></div>
+ <details class="how" id="howBox" open><summary data-howsum></summary><div id="how"></div></details>
 </section>
 <div id="warns"></div>
 
@@ -337,13 +341,40 @@ function svgProfile(o){
  var lab='';for(i=0;i<=o.n;i++){var a=pts[i],b=pts[i+1],mx=(+X(a)+ +X(b))/2,my=(+Y(a)+ +Y(b))/2,dx=+X(b)-+X(a),dy=+Y(b)-+Y(a),ln=Math.hypot(dx,dy)||1;lab+='<text x="'+(mx+(-dy/ln)*13).toFixed(1)+'" y="'+(my+(dx/ln)*13+4).toFixed(1)+'" text-anchor="middle" style="font:800 13px sans-serif;fill:#b86a00">'+letter(i)+'</text>'}
  var dots=pts.slice(1,-1).map(function(p){return '<circle cx="'+X(p)+'" cy="'+Y(p)+'" r="3" fill="#cf2f35"/>'}).join('');
  return '<svg viewBox="0 0 '+W+' '+H+'" width="320" role="img" aria-label="profile"><path d="'+d+'" stroke="#2f8a1f" stroke-width="'+Math.max(4,Math.min(10,ST.T*s)).toFixed(1)+'" fill="none" stroke-linejoin="round" stroke-linecap="butt"/>'+dots+lab+'</svg>'}
+var KH={
+ex:['✏️ Chhota example: A = 100, 90° bend, B = 50 (bahar ki size)','✏️ छोटा उदाहरण: A = 100, 90° बेंड, B = 50 (बाहर की साइज़)','✏️ Small example: A = 100, 90° bend, B = 50 (outside sizes)'],
+sum:['📘 Ye kaise nikla? Step-by-step formula','📘 ये कैसे निकला? स्टेप-बाय-स्टेप फ़ॉर्मूला','📘 How is this calculated? Step by step'],
+intro:['Drawing me BAHAR ki taraf ki size likhi hoti hai. Dono taraf ki size jodne par bend ke paas material do baar ginta hai, isliye bend ka "deduction" ghatate hain.','ड्रॉइंग में बाहर की तरफ़ की साइज़ लिखी होती है। दोनों तरफ़ की साइज़ जोड़ने पर बेंड के पास मटेरियल दो बार गिना जाता है, इसलिए बेंड का "डिडक्शन" घटाते हैं।','The drawing gives OUTSIDE dimensions. Adding the legs counts material twice near each bend, so we subtract the bend deduction.'],
+s1:['Bend Allowance (BA) = angle × (R + K × T)','Bend Allowance (BA) = angle × (R + K × T)','Bend Allowance (BA) = angle × (R + K × T)'],
+s2:['Outside Setback (OSSB) = tan(angle ÷ 2) × (R + T)','Outside Setback (OSSB) = tan(angle ÷ 2) × (R + T)','Outside Setback (OSSB) = tan(angle ÷ 2) × (R + T)'],
+s3:['Bend Deduction (BD) = 2 × OSSB − BA','Bend Deduction (BD) = 2 × OSSB − BA','Bend Deduction (BD) = 2 × OSSB − BA'],
+s4:['Flat (development) length = A + B + … − (sab BD ka jod)','Flat (डेवलपमेंट) लंबाई = A + B + … − (सब BD का जोड़)','Flat (development) length = A + B + … − (sum of all BD)'],
+ang:['angle radian me = degree × π ÷ 180','angle रेडियन में = degree × π ÷ 180','angle in radians = degrees × π ÷ 180'],
+wk:['Aapki drawing ke hisaab se (T = {T} mm, R = {R} mm, K = {K}):','आपकी ड्रॉइंग के हिसाब से (T = {T} mm, R = {R} mm, K = {K}):','For your drawing (T = {T} mm, R = {R} mm, K = {K}):'],
+bn:['Bend','Bend','Bend'],
+fin:['Flat length','Flat length','Flat length'],
+tip:['Thumb rule: 90° bend me BD lagbhag 1.5 × T ke aas-paas aata hai (R chhota ho to). Pakka number upar ke formula se hi nikalo.','थंब रूल: 90° बेंड में BD लगभग 1.5 × T के आसपास आता है (R छोटा हो तो)। पक्का नंबर ऊपर के फ़ॉर्मूले से ही निकालिए।','Rule of thumb: a 90° bend has BD of roughly 1.5 × T (small R). Always use the formula for the exact number.'],
+inn:['Agar drawing me ANDAR ki size ho: Flat = A + B + … + (BA − 2 × ISSB) har bend ke liye, jahan ISSB = tan(angle ÷ 2) × R. Agar size neutral line tak ho to setback = tan(angle ÷ 2) × (R + T/2).','अगर ड्रॉइंग में अंदर की साइज़ हो: Flat = A + B + … + (BA − 2 × ISSB) हर बेंड के लिए, जहाँ ISSB = tan(angle ÷ 2) × R। अगर साइज़ न्यूट्रल लाइन तक हो तो setback = tan(angle ÷ 2) × (R + T/2)।','If the drawing gives INSIDE dimensions: Flat = A + B + … + (BA − 2 × ISSB) per bend, where ISSB = tan(angle ÷ 2) × R. If dimensions go to the neutral line, setback = tan(angle ÷ 2) × (R + T/2).']
+};
+function th(k){return KH[k][LG]}
+function renderHow(o){
+ var sm=document.querySelector('[data-howsum]');if(sm)sm.textContent=th('sum');
+ var h='<p>'+th('intro')+'</p><div class="big2"><div>1) <code>'+th('s1')+'</code></div><div>2) <code>'+th('s2')+'</code></div><div>3) <code>'+th('s3')+'</code></div><div>4) <code>'+th('s4')+'</code></div></div><p class="note">'+th('ang')+'</p>';
+ h+='<p><b>'+th('wk').replace('{T}',f2(o.T)).replace('{R}',f2(o.R)).replace('{K}',f2(o.K))+'</b></p><ol>';
+ o.b.forEach(function(x,i){var th2=x.ang;
+  h+='<li><b>'+th('bn')+' '+(i+1)+' ('+th2+'°):</b><br>BA = '+(th2*Math.PI/180).toFixed(4)+' × ('+f2(o.R)+' + '+f2(o.K)+' × '+f2(o.T)+') = <code>'+f2(x.BA)+'</code><br>OSSB = tan('+th2+'° ÷ 2) × ('+f2(o.R)+' + '+f2(o.T)+') = <code>'+f2(x.SB)+'</code><br>BD = 2 × '+f2(x.SB)+' − '+f2(x.BA)+' = <code>'+f2(x.BD)+'</code></li>'});
+ h+='<li><b>'+th('fin')+':</b> '+o.fm.replace(/^= /,'')+' mm</li></ol>';
+ (function(){var R=o.R,T=o.T,K=o.K,BA=Math.PI/2*(R+K*T),SB=R+T,BD=2*SB-BA;
+  h+='<div class="big2"><div>'+th('ex')+'</div><div>BA = '+f2(BA)+' · OSSB = '+f2(SB)+' · BD = '+f2(BD)+'</div><div>100 + 50 − '+f2(BD)+' = <code>'+f2(150-BD)+' mm</code></div></div>'})();
+ h+='<p class="note">'+th('tip')+'</p><p class="note">'+th('inn')+'</p>';
+ $('how').innerHTML=h}
 function render(){
  var o=calc(),mt=MATS[ST.mat],n=o.n;
  $('oFlat').textContent=f2(o.flat);
  var avg=o.BDsum/n,avgBA=o.b.reduce(function(a,x){return a+x.BA},0)/n;
  $('tiles').innerHTML=(o.rev?'<div><small>'+t('rfound')+'</small><b>'+f2(o.found)+' mm</b></div>':'')
   +'<div><small>'+t('tBA')+(n>1?' ×'+n:'')+'</small><b>'+f2(n>1?avgBA:o.b[0].BA)+' mm</b></div><div><small>'+t('tBD')+(n>1?' ×'+n:'')+'</small><b>'+f2(n>1?avg:o.b[0].BD)+' mm</b></div><div><small>'+t('tSB')+'</small><b>'+f2(o.b[0].SB)+' mm</b></div><div><small>'+t('tV')+'</small><b>'+o.V+' mm</b></div><div><small>'+t('tMF')+'</small><b>'+f1(o.mf)+' mm</b></div><div><small>'+t('tF')+'</small><b>'+f1(o.F*ST.len/1000/9.81)+' '+t('ton')+'</b></div>';
- $('fm').textContent=o.fm+' mm';
+ $('fm').textContent=o.fm+' mm';renderHow(o);
  var w='';
  if(ST.bends.some(function(b){return !(b[0]>=1&&b[0]<=165)}))w+='<div class="warn bad">'+t('w7')+'</div>';
  if(o.rev&&o.found<=0)w+='<div class="warn bad">'+t('w5')+'</div>';
