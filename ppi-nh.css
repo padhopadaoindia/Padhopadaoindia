@@ -121,3 +121,9 @@ html.nh .fx-nav button span:not(:has(svg)){font-size:22px!important;line-height:
 .in-card{content-visibility:auto;contain-intrinsic-size:auto 250px}
 #p12 article.c2{content-visibility:auto;contain-intrinsic-size:auto 150px}
 #p10 .tg>.tc{content-visibility:auto;contain-intrinsic-size:auto 110px}
+
+/* app download card */
+html.nh .nh-app{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(120deg,#0f2a4a,#17436b 70%,#1d5a3a);color:#fff;border-radius:18px;padding:20px 22px}
+html.nh .nh-app h2{color:#fff;margin:0 0 4px;font-size:21px}html.nh .nh-app p{margin:0 0 6px;color:#dbe7f5}html.nh .nh-app small{display:block;color:#b9c9dc;max-width:560px}
+html.nh .nh-apb{display:flex;gap:10px;flex-wrap:wrap}html.nh .nh-apb .nh-b{min-height:46px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+html.nh .nh-apb .nh-b.p{background:#f4b500;color:#0c1829;border-color:#f4b500}html.nh .nh-apb button.nh-b{background:#fff;color:#0f2a4a}
