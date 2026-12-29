@@ -127,3 +127,10 @@ html.nh .nh-app{display:flex;gap:18px;align-items:center;justify-content:space-b
 html.nh .nh-app h2{color:#fff;margin:0 0 4px;font-size:21px}html.nh .nh-app p{margin:0 0 6px;color:#dbe7f5}html.nh .nh-app small{display:block;color:#b9c9dc;max-width:560px}
 html.nh .nh-apb{display:flex;gap:10px;flex-wrap:wrap}html.nh .nh-apb .nh-b{min-height:46px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
 html.nh .nh-apb .nh-b.p{background:#f4b500;color:#0c1829;border-color:#f4b500}html.nh .nh-apb button.nh-b{background:#fff;color:#0f2a4a}
+
+/* Quality Breaking News box */
+html.nh .nh-ft h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+html.nh .nh-lv{background:#cf2f35;color:#fff;border-radius:5px;padding:1px 7px;font-size:10.5px;letter-spacing:.1em;animation:nhp 1.6s infinite}
+@keyframes nhp{50%{opacity:.55}}@media(prefers-reduced-motion:reduce){html.nh .nh-lv{animation:none}}
+html.nh .nh-ft h2 .nh-as{flex-basis:100%;font-weight:500;letter-spacing:0;text-transform:none;font-size:12px;color:var(--mut)}
+html.nh .nh-fr em{font-style:normal;background:#fff4d1;color:#7a4a00;border-radius:99px;padding:1px 8px;font-size:11px;font-weight:700;margin-left:4px;white-space:nowrap}

@@ -45,10 +45,14 @@ var FOOT=[[['Library',10],['Instrument Study',16],['Quality Table',4],['Videos',
 function t(a,l){return a[l]}
 function link(x,txt,cls){return typeof x==='number'?'<a class="'+cls+'" href="#" data-t="'+x+'">'+txt+'</a>':'<a class="'+cls+'" href="'+x+'">'+txt+'</a>'}
 function build(l){
- var fe=[T.fr,T.fr2,T.fr3,T.fr4,T.fr5].map(function(r){return link(r[2],'<span><b>'+t(r[0],l)+(r[3]?' <em>'+t(T.new,l)+'</em>':'')+'</b><small>'+t(r[1],l)+'</small></span>'+ic('arrow',16),'nh-fr')}).join('');
+ var NW=window.PPI_NEWS,fe,fh;
+ if(NW&&NW.items&&NW.items.length){fh='<span class="nh-lv">LIVE</span>'+NW.hd[l]+'<small class="nh-as">'+NW.as[l]+NW.asof+'</small>';
+  fe=NW.items.slice(0,4).map(function(x){var s=x.p[l].replace(/\s+/g,' '),k=s.search(/[.।]\s/);s=(k>20&&k<150?s.slice(0,k+1):s.slice(0,110).replace(/\s\S*$/,'')+'…');
+   return '<a class="nh-fr" href="'+x.l+'" target="_blank" rel="noopener noreferrer"><span><b>'+x.b[l]+' <em>'+x.tg[l]+'</em></b><small>'+s+'</small></span>'+ic('arrow',16)+'</a>'}).join('')}
+ else{fh=t(T.ft,l);fe=[T.fr,T.fr2,T.fr3,T.fr4,T.fr5].map(function(r){return link(r[2],'<span><b>'+t(r[0],l)+(r[3]?' <em>'+t(T.new,l)+'</em>':'')+'</b><small>'+t(r[1],l)+'</small></span>'+ic('arrow',16),'nh-fr')}).join('')}
  var h='<section class="nh-hero"><div class="nh-hl"><p class="nh-eb">'+t(T.eb,l)+'</p><h1>'+t(T.h1,l)+'</h1><p class="nh-sub">'+t(T.sub,l)+'</p><div class="nh-cta"><a class="nh-b p" href="#" data-t="10">'+t(T.c1,l)+'</a><a class="nh-b" href="#" data-t="18">'+t(T.c2,l)+'</a></div>'
  +'<dl class="nh-st">'+[384,118,162,300].map(function(n,i){return'<div><dt>'+n+'</dt><dd>'+t(T.st[i],l)+'</dd></div>'}).join('')+'</dl></div>'
- +'<aside class="nh-ft"><h2>'+t(T.ft,l)+'</h2>'+fe+'</aside></section>'
+ +'<aside class="nh-ft"><h2>'+fh+'</h2>'+fe+'</aside></section>'
  +(inStd()?'':'<section class="nh-s nh-app"><div><h2>'+t(AP2.h,l)+'</h2><p>'+t(AP2.d,l)+'</p><small>'+t(AP2.n,l)+'</small></div><div class="nh-apb"><a class="nh-b p nh-apk" href="'+APKI.u+'" rel="noopener">'+t(AP2.a,l)+APKI.s+'</a><button type="button" class="nh-b" id="nhInst">'+t(AP2.i,l)+'</button></div></section>')
  +'<section class="nh-s"><h2>'+t(T.pt,l)+'</h2><div class="nh-g4">'+T.pc.map(function(p){return link(p[1],ic(p[0],26)+'<b>'+t(p[2],l)+'</b><small>'+t(p[3],l)+'</small><span class="nh-go">'+ic('arrow',16)+'</span>','nh-c')}).join('')+'</div></section>'
  +'<section class="nh-s"><div class="nh-sh"><div><h2>'+t(T.cm,l)+'</h2><p>'+t(T.cmx,l)+'</p></div><a class="nh-all" href="learn/">'+t(T.all,l)+' →</a></div><div class="nh-gl">'+GUIDES.map(function(g){return'<a href="learn/'+g[1]+'.html"><span>'+g[0]+'</span>'+ic('arrow',15)+'</a>'}).join('')+'</div></section>'
