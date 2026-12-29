@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP QM kya hai? Inspection Lot, T-codes aur Process Aasan Hinglish Me | Padhopadao India</title>
+<meta name="description" content="SAP QM (Quality Management) aasan Hinglish me: inspection lot, inspection plan, usage decision, QM notification, important T-codes aur process flow.">
+<link rel="canonical" href="https://www.padhopadaoindia.com/learn/sap-qm.html">
+<link rel="icon" href="https://www.padhopadaoindia.com/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="https://www.padhopadaoindia.com/favicon-192x192.png">
+<link rel="apple-touch-icon" href="https://www.padhopadaoindia.com/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Padhopadao India">
+<meta property="og:title" content="SAP QM kya hai? Inspection Lot, T-codes aur Process Aasan Hinglish Me">
+<meta property="og:description" content="SAP QM (Quality Management) aasan Hinglish me: inspection lot, inspection plan, usage decision, QM notification, important T-codes aur process flow.">
+<meta property="og:url" content="https://www.padhopadaoindia.com/learn/sap-qm.html">
+<meta property="og:image" content="https://www.padhopadaoindia.com/logo.png">
+<link rel="stylesheet" href="learn.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.padhopadaoindia.com/#org", "name": "Padhopadao India", "url": "https://www.padhopadaoindia.com/", "logo": "https://www.padhopadaoindia.com/logo.png"}, {"@type": "Article", "headline": "SAP QM kya hai? Inspection Lot, T-codes aur Process Aasan Hinglish Me", "description": "SAP QM (Quality Management) aasan Hinglish me: inspection lot, inspection plan, usage decision, QM notification, important T-codes aur process flow.", "author": {"@type": "Person", "name": "Ajay Yadav"}, "publisher": {"@id": "https://www.padhopadaoindia.com/#org"}, "mainEntityOfPage": "https://www.padhopadaoindia.com/learn/sap-qm.html", "dateModified": "2026-12-28", "inLanguage": "hi-Latn"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "SAP QM kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "SAP ERP ka module jo quality planning, inspection aur quality control ko purchase, production aur sales se jodta hai."}}, {"@type": "Question", "name": "Inspection lot kya hota hai?", "acceptedAnswer": {"@type": "Answer", "text": "Ek batch ya quantity ke inspection ka record. Isme plan, sample, results aur usage decision hote hain."}}, {"@type": "Question", "name": "Usage decision kya hai?", "acceptedAnswer": {"@type": "Answer", "text": "Inspection lot par accept ya reject ka aakhri faisla, jisse stock aage badhta hai."}}]}]}</script>
+<style>.flow{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px;counter-reset:s}.flow li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 50px;position:relative}.flow li:before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center}.flow b{display:block}.flow span{color:var(--mute);font-size:15px}</style></head>
+<body>
+<div class="ppi-wm"><img src="../logo.png" alt=""></div><table class="ppi-print"><thead><tr><td><div class="ppi-ph"><img src="../logo.png" alt="Padhopadao India logo"><b>PADHOPADAO INDIA</b><span>Quality Gyan &middot; www.padhopadaoindia.com</span></div></td></tr></thead><tfoot><tr><td><div class="ppi-pf">&copy; 2026 Padhopadao India &middot; Founder: Ajay Yadav &middot; www.padhopadaoindia.com &middot; Copyright protected, bina permission copy ya share na karein.</div></td></tr></tfoot><tbody><tr><td>
+<div class="top"><div class="in"><a href="https://www.padhopadaoindia.com/"><img src="../favicon-96x96.png" alt="Padhopadao India logo" width="42" height="42"></a><a class="brand" href="https://www.padhopadaoindia.com/">Padhopadao India<small>Quality Gyan · Learn, Grow, and Succeed</small></a><a class="cta" href="https://www.padhopadaoindia.com/">Website kholo</a></div></div>
+<main>
+<nav class="crumb"><a href="https://www.padhopadaoindia.com/">Home</a> › <a href="./">Quality Guides</a> › SAP QM</nav>
+<article>
+<h1>SAP QM kya hai? Inspection Lot, T-codes aur Process Aasan Hinglish Me</h1>
+<p class="meta">Likha: Ajay Yadav, Padhopadao India · Updated: 29 Dec 2026</p>
+<p class="lead">SAP QM company ke SAP system me quality ka kaam sambhalta hai: kya check karna hai, kab check karna hai, result kya aaya aur material accept hua ya reject.</p>
+<div class="box ans"><b>Short answer</b><b>SAP QM (Quality Management)</b> SAP ERP ka module hai. Ye inspection plan, inspection lot, results recording, usage decision aur quality notification ko purchase (MM), production (PP) aur sales (SD) se jodta hai.</div>
+<h2>SAP QM ka process flow</h2>
+<ol class="flow"><li><b>Master data</b><span>Material master (QM view), MIC, inspection plan, sampling procedure pehle set hote hain.</span></li><li><b>Inspection lot</b><span>Goods receipt ya production par lot apne aap banta hai (ya QA01 se manual).</span></li><li><b>Sample</b><span>Plan ke hisaab se sample nikalte hain.</span></li><li><b>Results recording</b><span>Har characteristic ka measured value ya OK / not OK bharte hain (QE51N).</span></li><li><b>Defect record</b><span>Problem mile to QM notification banta hai (QM01).</span></li><li><b>Usage decision</b><span>Lot accept ya reject (QA11). Stock QI stock se aage jaata hai.</span></li><li><b>Stock aur follow-up</b><span>Unrestricted, blocked ya scrap me posting. Zaroorat ho to corrective action.</span></li></ol>
+<h2>Master data: pehle ye set hota hai</h2>
+<div class="tw"><table><tr><th>Cheez</th><th>Kaam</th></tr>
+<tr><td>Material master (QM view)</td><td>Material ke liye inspection active karna aur inspection type chunna</td></tr>
+<tr><td>Master Inspection Characteristic (MIC)</td><td>Jo cheez check karni hai: jaise length, hardness, colour</td></tr>
+<tr><td>Inspection plan</td><td>Kaunse MIC, kis method se aur kitne sample ke saath check honge</td></tr>
+<tr><td>Sampling procedure</td><td>Kitne pieces check karne hain aur kaise</td></tr>
+<tr><td>Quality info record</td><td>Ek material aur vendor ke quality control ki setting</td></tr></table></div>
+<h2>Inspection lot kab banta hai</h2>
+<p>Material master me QM aur inspection type active ho to ye mauke inspection lot bana sakte hain: PO ke against goods receipt, production order ka goods receipt, ya manual (QA01). Jab tak usage decision nahi hota, material <b>Quality Inspection (QI) stock</b> me rehta hai aur use nahi ho sakta.</p>
+<h2>Usage decision (UD)</h2>
+<p>UD inspection ka aakhri faisla hai. Accept hua to stock unrestricted me jaata hai. Reject ya shak ho to blocked ya scrap me. Isse pehle result record hona zaroori hai.</p>
+<h2>QM notification</h2>
+<p>Defect ya complaint record karne ke liye. Standard types: <b>Q1</b> customer complaint, <b>Q2</b> vendor complaint, <b>Q3</b> internal problem. Isme cause aur corrective task bhi track hote hain.</p>
+<h2>Important T-codes</h2>
+<div class="tw"><table><tr><th>T-code</th><th>Kya karta hai</th></tr><tr><td><b>MM01 / MM02 / MM03</b></td><td>Material master banao / badlo / dekho. QM view me inspection setup (inspection type, QM active) yahin hota hai.</td></tr><tr><td><b>QS21 / QS22 / QS23</b></td><td>Master Inspection Characteristic (MIC) banao / badlo / dekho. Jaise length, hardness, colour check.</td></tr><tr><td><b>QP01 / QP02 / QP03</b></td><td>Inspection plan banao / badlo / dekho. Kya check karna hai, kaise aur kitna sample.</td></tr><tr><td><b>QI01 / QI02 / QI03</b></td><td>Quality info record (material-vendor ke liye quality control data) banao / badlo / dekho.</td></tr><tr><td><b>MIGO</b></td><td>Goods movement. PO ke against goods receipt (movement type 101) karne par inspection lot ban sakta hai.</td></tr><tr><td><b>QA01 / QA02 / QA03</b></td><td>Inspection lot haath se banao / badlo / dekho.</td></tr><tr><td><b>QA32</b></td><td>Inspection lots ki list. Date, plant, material se dhoondo.</td></tr><tr><td><b>QE01</b></td><td>Ek inspection lot ke liye results recording.</td></tr><tr><td><b>QE51N</b></td><td>Results recording worklist. Bahut saare lots ke results ek jagah se bharo.</td></tr><tr><td><b>QA11 / QA12 / QA13</b></td><td>Usage decision (UD) lo / badlo / dekho. Lot accept ya reject yahin hota hai.</td></tr><tr><td><b>QM01 / QM02 / QM03</b></td><td>Quality notification banao / badlo / dekho (complaint ya defect record).</td></tr></table></div>
+<p><a class="go" href="../tools/sap-qm.html">🧰 Poora T-code sheet, quiz aur interview sawal kholo →</a></p>
+<div class="box warn"><b>Dhyan rahe</b>Ye independent educational content hai. SAP SE ka trademark SAP hai; Padhopadao India SAP se juda nahi hai. T-code aur screen aapke SAP version aur company setup ke hisaab se alag ho sakte hain, isliye apne system me confirm karo.</div>
+<h2>Aksar pooche jaane wale sawaal (FAQ)</h2>
+<details><summary>SAP QM kya hai?</summary><p>SAP ERP ka module jo quality planning, inspection aur quality control ko purchase, production aur sales se jodta hai.</p></details><details><summary>Inspection lot kya hota hai?</summary><p>Ek batch ya quantity ke inspection ka record. Isme plan, sample, results aur usage decision hote hain.</p></details><details><summary>Usage decision kya hai?</summary><p>Inspection lot par accept ya reject ka aakhri faisla, jisse stock aage badhta hai.</p></details>
+</article>
+<h2>Ye guides bhi padho</h2>
+<div class="more"><a href="../tools/sap-qm.html">SAP QM T-codes<small>Sheet, quiz aur interview</small></a><a href="kaizen.html">Kaizen<small>Guide padho</small></a><a href="spc.html">SPC<small>Guide padho</small></a><a href="7-qc-tools.html">7 QC Tools<small>Guide padho</small></a><a href="8d.html">8D<small>Guide padho</small></a><a href="./">Saari Quality Guides<small>GD&amp;T, SPC, FMEA, PPAP, 8D, Lean…</small></a></div>
+<a class="go" style="background:#ff0000" href="https://www.youtube.com/@padhopadaoindia">▶ YouTube par video lessons dekho: @padhopadaoindia</a>
+</main>
+<footer>© 2026 Padhopadao India · Founder: Ajay Yadav · <a href="https://www.padhopadaoindia.com/">www.padhopadaoindia.com</a> · Ye learning guide hai; production/acceptance decision ke liye hamesha latest drawing, standard aur customer requirement follow karein.</footer>
+</td></tr></tbody></table>
+</body>
+</html>
