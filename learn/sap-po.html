@@ -37,6 +37,17 @@
 <h2>PO release hua ya nahi, kaise dekhte hain</h2>
 <ol class="flow"><li><b>ME23N kholo</b><span>PO number daalo (ya ME22N).</span></li><li><b>Header kholo</b><span>Header button dabao aur Release strategy tab chuno.</span></li><li><b>Status dekho</b><span>Release indicator aur Release status dekho: Released ya Not released.</span></li><li><b>Detail dekho</b><span>Release strategy button se dikhta hai kaun se release code baaki hain.</span></li><li><b>Kai PO ek saath</b><span>ME2N me list layout me release status ka column jodo.</span></li><li><b>Approve</b><span>ME29N me Release dabao (release code ka access ho to).</span></li></ol>
 <p>Kai companies me PO ek amount ke upar approval (release strategy) ke baad hi aage jaata hai. Release na ho to aam taur par PO vendor ko nahi bhejte aur goods receipt nahi hota. Ye company ki setting par depend karta hai.</p>
+<h2>Production order aur job work PO</h2>
+<div class="tw"><table><tr><th>Kaun sa</th><th>Kab</th><th>T-code</th></tr>
+<tr><td>Regular PO</td><td>Vendor se material kharidna</td><td>ME21N</td></tr>
+<tr><td>One-time vendor PO</td><td>Kabhi-kabhi ke vendor se, address PO me</td><td>ME21N</td></tr>
+<tr><td>Job work (subcontracting) PO</td><td>Vendor ko material dekar kaam karwana</td><td>ME21N, item category L</td></tr>
+<tr><td>Production order</td><td>Apne plant me banana</td><td>CO01</td></tr></table></div>
+<h3>Production order (apne plant me banana)</h3>
+<ol class="flow"><li><b>CO01</b><span>Material, plant, order type, quantity aur dates daalo. BOM aur routing apne aap aate hain.</span></li><li><b>Save</b><span>Order number milta hai (CRTD).</span></li><li><b>Release</b><span>CO02 me Release dabao (REL).</span></li><li><b>Components issue</b><span>MIGO me order ke against goods issue, movement 261.</span></li><li><b>Confirmation</b><span>CO11N me yield aur scrap bharo.</span></li><li><b>Goods receipt</b><span>MIGO me order ke against 101. Maal stock me aata hai.</span></li></ol>
+<p>Status: CRTD (bana), REL (release), PCNF (aadha confirm), CNF (confirm), DLV (maal aa gaya), TECO (technically complete). Order se pehle BOM (CS01) aur routing (CA01) tayyar honi chahiye. QM active ho to goods receipt par inspection lot bhi ban sakta hai.</p>
+<h3>Job work (subcontracting) PO</h3>
+<ol class="flow"><li><b>ME21N</b><span>Standard PO kholo aur vendor chuno.</span></li><li><b>Item category L</b><span>Item me material, quantity aur plant daalo, item category L chuno.</span></li><li><b>Job work charge</b><span>Net price me job work ka paisa daalo.</span></li><li><b>Components</b><span>Components tab me BOM se aaye components dekho.</span></li><li><b>Vendor ko material</b><span>ME2ON ya MIGO se components vendor ko bhejo (541).</span></li><li><b>Maal wapas</b><span>Goods receipt (101). Components apne aap consume (543) hote hain.</span></li></ol>
 <h2>PO print kaise lete hain</h2>
 <ol class="flow"><li><b>Print preview</b><span>Header ke Messages tab me output type (aam taur par NEU) chuno.</span></li><li><b>Medium</b><span>Print output ya email jaisa medium chuno aur printer ka naam daalo.</span></li><li><b>Save</b><span>PO save hone par output nikalta hai.</span></li><li><b>Dobara print</b><span>ME9F se PO number daal kar output dobara bhejo.</span></li></ol>
 <h2>Material ki details kaise dekhte hain</h2>
