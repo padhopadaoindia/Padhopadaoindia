@@ -1,9 +1,8 @@
+// ISO and ASQ feeds returned 403 to this bot (30 Dec 2026), so only IATF Global Oversight is read. Add feeds here only if they allow automated access.
 // Daily: reads official RSS/Atom feeds, keeps quality-related items, writes news-auto.json
 import fs from 'fs';
 const FEEDS=(process.env.NEWS_FEEDS_FILE?JSON.parse(fs.readFileSync(process.env.NEWS_FEEDS_FILE,'utf8')):[
- {name:'ISO',url:'https://www.iso.org/news.rss'},
- {name:'IATF Global Oversight',url:'https://www.iatfglobaloversight.org/feed/'},
- {name:'ASQ',url:'https://asq.org/rss/news'}]);
+ {name:'IATF Global Oversight',url:'https://www.iatfglobaloversight.org/feed/'}]);
 const KEY=/\b(iso 9001|iso 14001|iatf|16949|iso\/ts|iso 13485|as9100|six sigma|lean|quality management|apqp|ppap|fmea|spc|msa|customer.specific|csr|audit|certification|standard)\b/i;
 const OUT='news-auto.json',MAX=8,KEEP_DAYS=30;
 const dec=s=>s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/\s+/g,' ').trim();
