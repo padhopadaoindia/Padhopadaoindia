@@ -140,3 +140,7 @@ html.nh .nh-wa{display:flex;gap:18px;align-items:center;justify-content:space-be
 html.nh .nh-wa h2{margin:0 0 4px;font-size:21px;color:#0c1829}html.nh .nh-wa p{margin:0 0 4px;color:#24364d}html.nh .nh-wa small{color:#5b6779}
 html.nh .nh-wa .nh-b{min-height:46px;display:inline-flex;align-items:center;justify-content:center;background:#2f8a1f;color:#fff;border-color:#2f8a1f;text-decoration:none}
 html.nh .nh-wl{display:block;margin-top:6px;padding:10px 0 8px;border-top:1px solid var(--ln);font-weight:700;font-size:14px;color:#2f8a1f;text-decoration:none}
+
+/* copy for WhatsApp */
+html.nh .nh-cp{display:inline-flex;align-items:center;min-height:34px;margin:0 0 8px;padding:0 12px;border:1px solid #2f8a1f;background:#eaf7e6;color:#1f6a14;border-radius:99px;font:700 12.5px inherit;font-family:inherit;cursor:pointer}
+html.nh .nh-cp:hover{background:#dff1d8}
