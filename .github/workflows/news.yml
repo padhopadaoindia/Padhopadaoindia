@@ -1,0 +1,25 @@
+name: Daily quality news
+on:
+  schedule:
+    - cron: '30 2 * * *'   # 08:00 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/auto-news.mjs
+      - name: Commit and deploy if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$(git status --porcelain news-auto.json)" ]; then
+            git config user.name "news-bot"; git config user.email "news-bot@users.noreply.github.com"
+            git add news-auto.json; git commit -m "Auto news update"; git push
+            gh workflow run static.yml --ref main
+          fi
