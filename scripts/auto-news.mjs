@@ -2,7 +2,12 @@
 // Daily: reads official RSS/Atom feeds, keeps quality-related items, writes news-auto.json
 import fs from 'fs';
 const FEEDS=(process.env.NEWS_FEEDS_FILE?JSON.parse(fs.readFileSync(process.env.NEWS_FEEDS_FILE,'utf8')):[
- {name:'IATF Global Oversight',url:'https://www.iatfglobaloversight.org/feed/'}]);
+ {name:'IATF Global Oversight',url:'https://www.iatfglobaloversight.org/feed/'},
+ {name:'ANAB',url:'https://anab.ansi.org/feed/'},
+ {name:'Quality Digest',url:'https://www.qualitydigest.com/rss.xml'},
+ {name:'IAF',url:'https://iaf.nu/feed/'},
+ {name:'NIST',url:'https://www.nist.gov/news-events/news/rss.xml'},
+ {name:'AIAG',url:'https://www.aiag.org/feed'}]);
 const KEY=/\b(iso 9001|iso 14001|iatf|16949|iso\/ts|iso 13485|as9100|six sigma|lean|quality management|apqp|ppap|fmea|spc|msa|customer.specific|csr|audit|certification|standard)\b/i;
 const OUT='news-auto.json',MAX=8,KEEP_DAYS=30;
 const dec=s=>s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#0?39;/g,"'").replace(/\s+/g,' ').trim();
@@ -13,7 +18,7 @@ for(const f of FEEDS){
  try{
   const r=await fetch(f.url,{headers:{'user-agent':'PadhoPadaoIndia-news-bot'},signal:AbortSignal.timeout(20000)});
   if(!r.ok)throw new Error(r.status);const x=await r.text();
-  const its=x.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi)||[];
+  console.log('feed ok',f.name,x.length);const its=x.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi)||[];
   for(const it of its.slice(0,15)){
    const title=tag(it,'title');let link=tag(it,'link');
    if(!link){const m=it.match(/<link[^>]*href="([^"]+)"/i);link=m?m[1]:''}
