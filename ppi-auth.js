@@ -91,7 +91,7 @@ function dash(){
   (isOwner()?'<a class="pa-b gold full" style="display:block;text-align:center;text-decoration:none;margin:10px 0" href="owner.html">&#128081; Owner dashboard kholo (saare students)</a>':'')+
   '<div id="pd-body"><div class="pa-m o">Record load ho raha hai…</div></div>'+
   '<div class="pa-hr"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pa-b alt" type="button" data-a="out">Logout</button><button class="pa-b red" type="button" data-a="del">Mera data delete karo</button></div><div class="pa-m" id="pd-m"></div>'+
-  '<div class="pa-n">&copy; 2026 Padhopadao India &middot; Founder: Ajay Yadav</div></div>';
+  '<div class="pa-n">&copy; 2026–2027 Padhopadao India &middot; Founder: Ajay Yadav</div></div>';
  if(!F)return;var S=F.S;
  S.getDocs(S.collection(F.db,'users',user.uid,'tests')).then(function(q){
   var a=[];q.forEach(function(d){a.push(d.data())});a.sort(function(x,y){return (y.t||0)-(x.t||0)});tests=a;
